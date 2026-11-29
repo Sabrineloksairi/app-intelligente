@@ -64,7 +64,7 @@ CMD ["uvicorn", "maintai.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 | Build | Durée | Taille de l'image (`docker images`) |
 |---|---|---|
-| premier build | 95 s | 1.13 GB sur disque (259 MB de contenu) |
+| premier build (sans cache, mesuré après coup) | 167 s | 1.13 GB sur disque (259 MB de contenu) |
 | après une modification de `maintai/predict.py` | 6 s | 1.13 GB sur disque (259 MB de contenu) |
 
 Que signifie `CACHED` dans le journal du second build ?
