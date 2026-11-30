@@ -1,0 +1,19 @@
+# Ce qui n'entre jamais dans l'image : lourd, local ou secret
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.git/
+dist/
+build/
+*.egg-info/
+tests/
+# Les données et le modèle arrivent au lancement, par des volumes
+data/
+models/
+# Le secret arrive avec --env-file .env : jamais dans une image qu'on peut partager
+.env
+# Le suivi des entraînements et le cache DVC restent sur le PC
+mlflow.db
+mlruns/
+.dvc/
