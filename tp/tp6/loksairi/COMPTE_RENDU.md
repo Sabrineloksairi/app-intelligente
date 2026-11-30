@@ -199,9 +199,11 @@ Dans `docs/adr/005-image-docker.md`. Le modèle n'est **pas** dans l'image : il 
 
 ## 8. Le rendu Git
 
-- Lien de la pull request : à compléter après son ouverture
-- Le tag `tp6` existe sur GitHub : à compléter après la fusion
+- Lien de la pull request : https://github.com/Sabrineloksairi/app-intelligente/pull/6
+- Le tag `tp6` existe sur GitHub : oui, créé sur `main` juste après la fusion de la pull request #6
 - `git status` avant le commit : `.env`, `models/` ou `data/*.csv` apparaissaient-ils ? non
+- Relecture : Aya Haffari a relu `tp/tp6/loksairi/` et approuvé la pull request #6. Son commentaire : « Relecture de tp/tp6/loksairi : 38 passed sur mon PC (dataset + train + pytest). docker build puis docker compose up : api et ui Up, /health 200 avec model_loaded true, /v1/predict 401 sans clé, 422 avec le relevé invalide de releve.json (temperature_c à 500), interface sur http://localhost:8501 avec l'URL http://api:8000 et une prédiction affichée (95 %, alerte au-dessus du seuil 0.3). Aucun .env, modèle ni CSV dans le dossier (seulement des .gitkeep), ADR 005 et compte rendu présents. »
+- J'ai relu à mon tour `tp/tp6/haffari/` (dossier d'Aya) sur la même branche.
 
 ## 9. Ce qui reste flou
 
