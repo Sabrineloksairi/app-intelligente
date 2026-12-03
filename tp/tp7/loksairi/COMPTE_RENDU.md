@@ -1,6 +1,7 @@
 # Compte rendu · TP7 : intégration continue, surveillance et déploiement
 
-**Groupe :** Sabrine Loksairi, Aya Haffari, Mohamed Amine Farih, Yasser Rais  ·  **Membre :** Sabrine Loksairi  ·  **Date :** 03/12/2026
+**Groupe :** Sabrine Loksairi, Aya Haffari, Mohamed Amine Farih, Yasser Rais  ·  **Membre :** Sabrine Loksairi
+**Date :** jeudi 03/12/2026  ·  **Heure :** séance de 09h30 à 12h20 (rendu à 12h20)
 
 > Organisation : chaque membre travaille seul. Mon projet est dans `tp/tp7/loksairi` (code, tests, `Dockerfile`, `deploy/`, ce compte rendu et mes captures). Au début, je l'avais mis directement dans `tp/tp7` ; je l'ai déplacé dans mon dossier, et `ci.yml` pointe maintenant sur `tp/tp7/loksairi`. Le dépôt utilise des minuscules : c'est ce chemin exact qui est écrit dans `ci.yml`.
 
