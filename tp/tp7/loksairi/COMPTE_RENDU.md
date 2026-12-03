@@ -138,50 +138,85 @@ Pull request #7, commit `9fc2f24` : « All checks have passed », `ci / test` r�
 Le nom complet de l'image publiée (dernière ligne de l'étape « Publier l'image ») :
 
 ```
-ghcr.io/…/maintai:…
+Image publiée : ghcr.io/sabrineloksairi/maintai:v0.5.0
 ```
 
-Sur le PC de déploiement (prénom du membre : …), sortie de `docker compose ps` :
+Run du tag `v0.5.0` : run #4 (« Merge pull request #7 »), job `image` réussi en 1 min 8 s, étape « Publier l'image » exécutée (9 s), digest `sha256:2c1e2b03…`. Pour le push sur `main` (run #3), la même étape était « skipped » : seul un tag `v*` publie. Le paquet `maintai` a ensuite été passé en **Public** (« Package settings », « Change visibility »). Captures `07_image_publiee.png`.
+
+**Organisation.** Le prof a demandé que chacune travaille seule : j'ai donc joué les deux rôles. Le « PC de déploiement » est un dossier séparé de mon code, `D:\maintai-prod`, qui ne contient que `deploy/compose.yaml`, un `.env` écrit à la main et l'artefact `maintai-modele` du run du tag. L'« autre PC » est mon téléphone, sur le même Wi-Fi, qui joint l'API par l'adresse IPv4 Wi-Fi du PC (192.168.31.224), et non par `localhost`.
+
+Sur le PC de déploiement (prénom du membre : Sabrine, dossier `D:\maintai-prod`), sortie de `docker compose ps` :
 
 ```
-(collez ici)
+NAME                 IMAGE                                    COMMAND                  SERVICE   CREATED          STATUS          PORTS
+maintai-prod-api-1   ghcr.io/sabrineloksairi/maintai:v0.5.0   "uvicorn maintai.api…"   api       17 minutes ago   Up 17 minutes   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+maintai-prod-ui-1    ghcr.io/sabrineloksairi/maintai:v0.5.0   "python -m streamlit…"   ui        17 minutes ago   Up 17 minutes   0.0.0.0:8501->8501/tcp, [::]:8501->8501/tcp
 ```
 
-| Essai, depuis un **autre** PC | Adresse utilisée | Réponse |
+Au `docker compose up -d`, l'image n'a pas été construite mais téléchargée : `✔ Image ghcr.io/sabrineloksairi/maintai:v0.5.0 Pulled 29.6s` (capture `08_deploiement_compose_ps.png`).
+
+| Essai, depuis un **autre** appareil (téléphone, même Wi-Fi) | Adresse utilisée | Réponse |
 |---|---|---|
-| `GET /health` | `http://<IP>:8000/health` | |
-| l'interface Streamlit | `http://<IP>:8501` | |
-| `simulate --url ... --hotter 15` | | |
+| `GET /health` | `http://192.168.31.224:8000/health` | `{"status":"ok","model_loaded":true}` (capture `09_health_telephone.jpeg`) |
+| l'interface Streamlit | `http://192.168.31.224:8501` | « MaintAI · prédiction de panne », onglet Données : 5000 relevés, taux de panne 13.6 %, température moyenne 59.8 °C (capture `10_ui_telephone.jpeg`) |
+| `simulate --url ... --hotter 15` (lancé depuis mon dossier de code, vers l'IP) | `http://192.168.31.224:8000` | `50 relevés envoyés à http://192.168.31.224:8000 : 16 alertes` |
+
+Le titre de `/docs` : « MaintAI API 0.5.0 » (capture `11_docs_v0.5.0.png`).
 
 Sortie de `docker compose exec api python -m maintai.drift` sur le PC de déploiement :
 
 ```
-(collez ici)
+50 relevés reçus, comparés à 5000 relevés d'entraînement
+  temperature_c    écart  1.48   DÉRIVE
+  vibration_mm_s   écart  0.06   ok
+  load_pct         écart  0.02   ok
+  runtime_hours    écart  0.12   ok
+Dérive sur : temperature_c. Vérifiez les capteurs, puis réentraînez si besoin.
 ```
+
+(capture `12_drift_conteneur.png` ; le message « Debug this Compose error with Gordon » qui suit vient seulement du code de sortie 1 de `drift`.)
 
 Pourquoi l'écart de `temperature_c` est-il plus grand ici qu'au sprint 2, pour des relevés aussi chauds ?
 
-…
+Parce que le journal des prédictions n'a pas le même contenu. Au sprint 2, `logs/predictions.jsonl` contenait d'abord 50 relevés normaux, puis 50 relevés chauds : la moyenne des 100 relevés n'était décalée que d'environ 7,5 °C, d'où un écart de 0,76. Sur le PC de déploiement, le journal est neuf (dossier `logs/` vide au départ) et ne contient que les 50 relevés chauds : la moyenne est décalée de 15 °C, soit environ 1,5 écart-type (σ ≈ 10 °C), d'où 1,48. `drift` compare la moyenne de **tout** le journal : des relevés anciens « diluent » une dérive récente.
 
 Mise à jour puis retour arrière :
 
 | Étape | Valeur de `MAINTAI_IMAGE` | Version affichée dans `/docs` | Durée |
 |---|---|---|---|
-| version 1 | | | |
-| version 2 | | | |
-| retour arrière | | | |
+| version 1 | `ghcr.io/sabrineloksairi/maintai:v0.5.0` | 0.5.0 | non chronométrée : premier `up -d`, téléchargement de l'image 29,6 s puis démarrage des conteneurs en moins de 1 s |
+| version 2 | `ghcr.io/sabrineloksairi/maintai:v0.5.1` | 0.5.1 | 39 s (téléchargement de la nouvelle image 33,4 s, puis redémarrage) |
+| retour arrière | `ghcr.io/sabrineloksairi/maintai:v0.5.0` | 0.5.0 | 5 s (image déjà présente : seulement recréer les conteneurs) |
+
+La durée est mesurée de la commande `docker compose up -d` jusqu'à la première réponse `"ok"` de `/health` (boucle `curl.exe` toutes les secondes). La version 0.5.1 a suivi le même chemin que la 0.5.0 : `__version__ = "0.5.1"`, pull request #8 verte, fusion, tag `v0.5.1`, run qui publie l'image. Captures `13_docs_v0.5.1.png` et `14_docs_retour_v0.5.0.png`.
+
+Remarque : après le passage à 0.5.1, un test a échoué sur mon PC (`test_installed_version_matches_the_code` : `'0.5.0' == '0.5.1'`), car le package installé en mode éditable gardait l'ancienne version dans ses métadonnées. Un `pip install -e .` l'a corrigé (50 passed). La CI n'a pas ce problème : elle réinstalle tout à chaque run.
 
 Que faut-il sur le PC de déploiement ? Qu'est-ce qui n'y est **pas** ?
 
-…
+Il faut seulement Docker (et l'accès à ghcr.io), le fichier `compose.yaml` du dossier `deploy`, un `.env` écrit à la main (`MAINTAI_IMAGE` et la clé API), et les dossiers `models/` et `data/` de l'artefact `maintai-modele` produit par le run du tag ; `logs/` est créé par l'API. Il n'y a **ni** Python, **ni** environnement virtuel, **ni** code source, **ni** Git, **ni** `Dockerfile` : on ne construit rien, on télécharge l'image testée. La clé n'est pas dans l'image ni dans Git : seulement dans le `.env` de ce dossier.
 
 ## 5. Comparaison : MLflow + Docker + GitHub Actions, Kubeflow, Azure ML
 
-(à compléter)
+| Critère | Notre chaîne (MLflow, DVC, Docker, Actions) | Kubeflow | Azure ML |
+|---|---|---|---|
+| Où ça tourne | Sur nos PC (MLflow, DVC, Docker) et sur les machines prêtées par GitHub (Actions) ; image dans ghcr.io | Sur un cluster Kubernetes (chez soi ou dans un cloud) : chaque étape est un conteneur | Dans le cloud Microsoft Azure : espace de travail, clusters de calcul gérés par Azure |
+| Ce qu'il faut installer ou payer | Rien à payer pour un petit projet : outils gratuits, dépôt GitHub, minutes Actions offertes ; Docker Desktop sur les PC | Gratuit (open source) mais il faut installer et faire tourner un cluster Kubernetes, ce qui demande du temps et des compétences, et coûte des serveurs | Peu à installer (CLI `az ml`, SDK), mais on paie le calcul à la minute, le stockage et le service ; dépendance à Azure |
+| Suivi des expériences | MLflow : paramètres, métriques, modèles, `data_md5` ; DVC pour les versions des données | Kubeflow Pipelines garde les runs et artefacts ; souvent couplé à MLflow ou aux métadonnées du pipeline | Intégré : runs, métriques, registre de modèles (compatible MLflow), jeux de données versionnés |
+| Pipeline d'entraînement planifié | Pas vraiment : on lance `train` à la main ; Actions pourrait le faire (`schedule`), mais sans GPU ni gros volumes | Oui, c'est son cœur : pipelines Python (`@dsl.pipeline`), exécutions planifiées, étapes en parallèle sur le cluster | Oui : jobs (`az ml job create -f job.yml`) et pipelines planifiés sur des clusters qui démarrent et s'arrêtent tout seuls |
+| Mise en service du modèle | Image Docker publiée sur ghcr.io par un tag, lancée avec `docker compose` sur une machine ; retour arrière en changeant une ligne du `.env` | KServe / services Kubernetes : mise à l'échelle automatique, déploiements progressifs | Points de terminaison gérés (« online endpoints ») : déploiement, mise à l'échelle et répartition du trafic entre versions |
+| Surveillance | Journal des requêtes (`docker logs`), `/stats`, journal des prédictions et `python -m maintai.drift` écrits par nous | Outils Kubernetes (Prometheus, Grafana) à installer ; dérive à ajouter soi-même | Supervision intégrée (Azure Monitor) et surveillance de la dérive des données proposée par la plateforme |
+| Quand ça vaut la complexité | Une petite équipe, un ou quelques modèles, des données qui tiennent sur un PC, un entraînement rapide | Beaucoup de modèles, réentraînement planifié, gros volumes, GPU, plusieurs équipes, et quelqu'un pour faire tourner le cluster | L'entreprise est déjà sur Azure, personne ne veut gérer de serveurs, et elle accepte de payer le calcul à la minute |
+
+Pour MaintAI aujourd'hui, que recommandez-vous, et à partir de quand changeriez-vous d'avis ?
+
+Je recommande de garder notre chaîne : un seul modèle, 5 000 relevés, un entraînement de quelques secondes, une petite équipe. Elle est gratuite, tout est dans le dépôt, et elle donne déjà les trois garanties demandées (tests à chaque pull request, dérive visible, version testée remplaçable en quelques secondes). Je changerais d'avis si MaintAI devait suivre beaucoup de machines ou de sites avec un modèle par type de machine, réentraîner automatiquement (par exemple chaque semaine ou dès qu'une dérive est détectée), traiter des volumes qui ne tiennent plus sur un PC ou demander des GPU, ou garantir une haute disponibilité. Le choix entre Kubeflow et Azure ML dépendrait alors de l'entreprise : Azure ML si elle est déjà sur Azure et ne veut pas gérer de serveurs, Kubeflow si elle a déjà un cluster Kubernetes et une équipe pour l'exploiter.
 
 ## 6. Décision : l'ADR 006
 
-(à compléter)
+Dans `docs/adr/006-deploiement.md` : comment l'image et le modèle arrivent sur le PC de déploiement, et comment revenir en arrière. Résumez en deux phrases :
+
+L'image est construite et testée par la CI, publiée sur ghcr.io seulement pour un tag `v*`, puis téléchargée par `docker compose up -d` sur le PC de déploiement, tandis que le modèle et les données de référence arrivent à part, par l'artefact `maintai-modele` du même run, montés en lecture seule. Pour revenir en arrière, on remet l'ancien tag dans la ligne `MAINTAI_IMAGE` du `.env` et on relance `docker compose up -d` (5 s mesurées, car l'image est déjà sur la machine) ; ce choix coûte un registre public, une copie manuelle du modèle et une installation sur une seule machine sans redondance.
 
 ## 7. Questions de compréhension
 
@@ -196,11 +231,11 @@ Que faut-il sur le PC de déploiement ? Qu'est-ce qui n'y est **pas** ?
 
 ## 8. Le rendu Git
 
-- Lien de la pull request : …
-- La CI est verte sur la pull request : …
-- Le tag `tp7` existe sur GitHub : …
-- `git status` avant le commit : `.env`, `models/`, `logs/` ou `data/*.csv` apparaissaient-ils ? non
+- Pull requests du TP7 : #7 (starter, sprints 1 et 2 : https://github.com/Sabrineloksairi/app-intelligente/pull/7), #8 (projet déplacé dans `tp/tp7/loksairi`, version 0.5.1 : https://github.com/Sabrineloksairi/app-intelligente/pull/8), et la pull request finale (compte rendu complet et ADR 006) : à compléter après son ouverture
+- La CI est verte sur la pull request : oui (#7 après le sprint 2, #8)
+- Tags : `v0.5.0` et `v0.5.1` (images publiées sur ghcr.io) ; le tag `tp7` existe sur GitHub : à compléter après la fusion
+- `git status` avant le commit : `.env`, `models/`, `logs/` ou `data/*.csv` apparaissaient-ils ? non (ni `mlflow.db`, ni `.venv` ; le `.env` de déploiement est dans `D:\maintai-prod`, hors du dépôt)
 
 ## 9. Ce qui reste flou
 
-(à compléter)
+Je ne sais pas encore bien comment faire arriver le modèle automatiquement sur la machine de déploiement : ici je télécharge l'artefact à la main, et il expire au bout de quelques semaines ; il faudrait peut-être le mettre dans un registre de modèles (MLflow) ou dans un stockage, et le récupérer au démarrage. Je me demande aussi comment déclencher un réentraînement quand `drift` signale une dérive, et comment remettre le journal des prédictions à zéro après, puisque des relevés anciens diluent une dérive récente. Enfin, la clé API est la même partout et écrite à la main dans `.env` : je ne vois pas encore comment la gérer proprement en production, ni comment éviter que l'API soit joignable par n'importe qui sur le Wi-Fi.
