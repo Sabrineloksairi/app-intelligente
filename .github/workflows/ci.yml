@@ -13,7 +13,7 @@ on:
 
 defaults:
   run:
-    working-directory: tp/tp7          # le projet est dans ce dossier du dépôt (minuscules, comme notre dépôt)
+    working-directory: tp/tp7/loksairi   # mon projet est dans ce dossier du dépôt
 
 jobs:
   test:
@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-          cache-dependency-path: tp/tp7/requirements.txt
+          cache-dependency-path: tp/tp7/loksairi/requirements.txt
       - run: pip install -r requirements.txt   # 3. les bibliothèques (versions figées)...
       - run: pip install -e .                  #    ... puis le package maintai, en mode éditable
       - run: ruff check maintai tests ui       # 4. le style
@@ -35,8 +35,8 @@ jobs:
         with:
           name: maintai-modele
           path: |
-            tp/tp7/models/
-            tp/tp7/data/sensors.csv
+            tp/tp7/loksairi/models/
+            tp/tp7/loksairi/data/sensors.csv
 
   image:
     needs: test                        # ne démarre que si le job test est vert
