@@ -231,9 +231,9 @@ L'image est construite et testée par la CI, publiée sur ghcr.io seulement pour
 
 ## 8. Le rendu Git
 
-- Pull requests du TP7 : #7 (starter, sprints 1 et 2 : https://github.com/Sabrineloksairi/app-intelligente/pull/7), #8 (projet déplacé dans `tp/tp7/loksairi`, version 0.5.1 : https://github.com/Sabrineloksairi/app-intelligente/pull/8), et la pull request finale (compte rendu complet et ADR 006) : à compléter après son ouverture
-- La CI est verte sur la pull request : oui (#7 après le sprint 2, #8)
-- Tags : `v0.5.0` et `v0.5.1` (images publiées sur ghcr.io) ; le tag `tp7` existe sur GitHub : à compléter après la fusion
+- Pull requests du TP7 : #7 (starter, sprints 1 et 2 : https://github.com/Sabrineloksairi/app-intelligente/pull/7), #8 (projet déplacé dans `tp/tp7/loksairi`, version 0.5.1 : https://github.com/Sabrineloksairi/app-intelligente/pull/8), et la pull request finale #9 (compte rendu complet et ADR 006) : https://github.com/Sabrineloksairi/app-intelligente/pull/9
+- La CI est verte sur la pull request : oui (#7 après le sprint 2, #8 et #9)
+- Tags : `v0.5.0` et `v0.5.1` (images publiées sur ghcr.io) ; le tag `tp7` existe sur GitHub : oui, créé sur `main` juste après la fusion de la pull request #9
 - `git status` avant le commit : `.env`, `models/`, `logs/` ou `data/*.csv` apparaissaient-ils ? non (ni `mlflow.db`, ni `.venv` ; le `.env` de déploiement est dans `D:\maintai-prod`, hors du dépôt)
 
 ## 9. Ce qui reste flou
