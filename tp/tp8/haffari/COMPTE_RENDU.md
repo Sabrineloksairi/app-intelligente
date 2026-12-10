@@ -188,7 +188,8 @@ Branche, commits, lien de la pull request, état de la CI (verte ?) :
 
 - Dépôt : https://github.com/eyahaf2/maintai-tp8
 - Pull request des sprints 1 et 2 : https://github.com/eyahaf2/maintai-tp8/pull/1 (CI verte : `ci/test` en 1 min 30, `ci/image` en 57 s)
-- - Branche `exos` et dépôt du groupe : voir plus bas (à compléter après le dépôt)
+- Branche `exos` : pull request #2 (https://github.com/eyahaf2/maintai-tp8/pull/2), fusionnée dans `sprints` ; PR #1 (sprints) fusionnée dans `main` ; tag `tp8`. CI verte à chaque fois.
+- Dépôt du groupe : dossier `tp/tp8/haffari/` et workflow `ci-haffari-tp8.yml`, pull request #13 (https://github.com/Sabrineloksairi/app-intelligente/pull/13), CI verte (`ci-haffari-tp8/test` et `ci-haffari-tp8/image`).
 
 ## 7. Ce qui reste flou
 
