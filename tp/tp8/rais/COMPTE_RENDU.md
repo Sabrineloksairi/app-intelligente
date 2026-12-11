@@ -1,6 +1,6 @@
 # Compte rendu · TP8, partie 1 : un LLM dans MaintAI, et la recherche par le sens
 
-**Groupe :** 1 ·  **Nom complet  :** HAITAM Salah-Eddine  ·  **Date :** 10/12/2026
+**Groupe :** 1 ·  **Nom complet  :** YASSER RAIS  ·  **Date :** 10/12/2026
 
 ## 1. Mise en place (dans `TP/TP8`)
 
