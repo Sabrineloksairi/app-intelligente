@@ -10,6 +10,7 @@ Dépôt de groupe du module **Développement et déploiement d'applications inte
 | Aya Haffari | `haffari/` |
 | Mohamed Amine Farih | `farih/` |
 | Yasser Rais | `rais/` |
+| Abderrahmane Elfarouki | `elfarouki/` |
 
 ## Organisation du dépôt
 
@@ -24,11 +25,11 @@ app-intelligente/
     │   ├── loksairi/
     │   ├── haffari/
     │   ├── farih/
-    │   └── rais/
+    │   ├── rais/
+    │   └── elfarouki/
     ├── tp1/   (mêmes dossiers)
-    ├── tp2/   (mêmes dossiers)
-    ├── tp3/   (mêmes dossiers)
-    └── tp4/   (mêmes dossiers)
+    ├── …
+    └── tp8/   (mêmes dossiers)
 ```
 
 ## Règles de dépôt
@@ -89,7 +90,7 @@ git push -u origin tp3
 
 ### Rendre le TP
 
-Quand les quatre membres ont déposé leur travail sur la branche :
+Quand les cinq membres ont déposé leur travail sur la branche :
 
 1. Sur GitHub, un membre ouvre **une pull request** de `tp3` vers `main`.
 2. Un autre membre lance les tests, relit les changements, écrit au moins un commentaire et clique sur **Approve**.
