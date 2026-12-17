@@ -266,6 +266,8 @@ Voir `docs/adr/008-reponses-et-citations.md` : k = 3, seuil `SCORE_MIN` = 0,35, 
 - Commits : « TP9 : starter » (sur `main`), puis sur `tp9` : sprints 1 et 2 (answer.py, rôles, routes), sprint 3 (index.py), puis compte rendu, ADR 008 et capture.
 - CI : `ci/test` et `ci/image` verts sur la pull request (102 tests).
 - `git status` : ni `.venv`, ni `.env`, ni `index/` dans les fichiers suivis (contrôle du § 5).
+- Tag `tp9` posé sur `main` de mon dépôt personnel après la fusion de la pull request (poussé avec `git push origin refs/tags/tp9`, car une branche portait déjà ce nom).
+- Dépôt du groupe : dossier `tp/tp9/haffari/` et workflow `ci-haffari-tp9.yml`, pull request #16 (https://github.com/Sabrineloksairi/app-intelligente/pull/16), CI verte (les 8 vérifications, dont `ci-haffari-tp9/test` et `ci-haffari-tp9/image`).
 
 ## 9. Ce qui reste flou
 
