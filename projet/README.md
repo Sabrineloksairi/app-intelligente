@@ -19,9 +19,9 @@ pip install -e .
 
 Le CSV (environ 90 Mo) n'est pas dans Git.
 
-1. Télécharger le jeu DataCo Smart Supply Chain sur [Mendeley Data](https://data.mendeley.com/datasets/8gx2fvg2k6/5) (licence CC BY 4.0).
+1. Télécharger le jeu DataCo Smart Supply Chain sur [Mendeley Data](https://data.mendeley.com/datasets/8gx2fvg2k6/5) (licence CC BY 4.0) ou sur [Kaggle](https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-data-analysis), où le fichier est identique.
 2. Placer `DataCoSupplyChainDataset.csv` dans `projet/data/`.
-3. La première fois, le suivre avec DVC : `dvc add data/DataCoSupplyChainDataset.csv`, puis commiter le fichier `.dvc` créé.
+3. Vérifier que c'est la bonne version : `dvc status` ne doit pas signaler ce fichier comme modifié. Le fichier `.dvc` commité contient son empreinte ; aucun stockage DVC partagé n'est configuré, donc `dvc pull` ne le télécharge pas.
 
 Sans ce fichier, on peut tout essayer avec des données inventées. Leurs scores n'ont aucune valeur pour le rapport :
 
@@ -33,7 +33,8 @@ python -m livrai.train --demo
 ## Entraîner
 
 ```bash
-python -m livrai.train                     # gradient boosting
+dvc repro                                  # gradient boosting, seulement si les données ou le code ont changé
+python -m livrai.train                     # la même chose, à chaque fois
 python -m livrai.train --modele logreg     # régression logistique
 mlflow ui --backend-store-uri sqlite:///mlflow.db     # comparer les runs : http://localhost:5000
 ```

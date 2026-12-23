@@ -71,7 +71,7 @@ Sujet n° 7 : *Prédiction de retard de livraison* (composant ML obligatoire). A
 ## 5. Métriques, baseline et critères d'acceptation
 
 - **Baseline et son résultat** : **règle « majorité par mode d'envoi »**. Pour chaque `Shipping Mode`, on prédit la classe la plus fréquente observée sur l'ensemble d'entraînement (par exemple *First Class* → retard). Elle se calcule en une ligne (`groupby('Shipping Mode')['Late_delivery_risk'].mean() > 0.5`) et s'évalue sur l'ensemble de **test chronologique**.
-  - Résultat sur le test : **F2 = [à reporter après exécution de `src/baseline.py`]**, rappel = […], précision = [...].
+  - Résultat sur le test : **F2 = 0,587**, rappel = 0,545, précision = 0,849 (`src/baseline.py`, 24 369 lignes de commande).
   - On reporte aussi une seconde baseline triviale : « tout est en retard », qui donne un rappel de 1 mais une précision d'environ 0,55.
 - **Métrique principale et pourquoi** : **F2-score sur la classe « retard »**.
   - Le F2 donne **2 fois plus de poids au rappel qu'à la précision**, ce qui reflète le coût des erreurs de la section 2 : un retard raté (FN, environ 15 €) coûte environ 3 fois plus qu'une fausse alerte (FP, environ 4 €).
