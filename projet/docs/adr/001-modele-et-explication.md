@@ -16,4 +16,4 @@ L'étude de conception prévoit LightGBM et SHAP, avec un seuil qui minimise le 
 ## Conséquences
 
 - La limite de 60 % est respectée sur la validation ; le taux peut être un peu différent sur le test.
-- Si le groupe garde ces choix, les sections 3 et 7 de l'étude de conception sont à mettre à jour.
+- Les écarts avec l'étude de conception sont listés dans sa section 10.
