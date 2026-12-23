@@ -1,0 +1,33 @@
+# L'API (8000) et l'interface (8501). Lancer : docker compose up --build
+# Avec MLflow (5000) en plus :          docker compose --profile suivi up --build
+services:
+  api:
+    build: .
+    image: livrai:0.1.0
+    env_file: .env
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - ./models:/app/models:ro
+      - ./logs:/app/logs
+
+  ui:
+    image: livrai:0.1.0
+    command: ["python", "-m", "streamlit", "run", "ui/app.py",
+              "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
+    environment:
+      LIVRAI_API_URL: http://api:8000
+    ports: ["127.0.0.1:8501:8501"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8501/_stcore/health')"]
+    depends_on:
+      api:
+        condition: service_healthy
+
+  mlflow:
+    image: python:3.11-slim
+    profiles: [suivi]
+    working_dir: /suivi
+    command: ["sh", "-c", "pip install -q mlflow==3.18.0 && mlflow ui --host 0.0.0.0 --backend-store-uri sqlite:///mlflow.db"]
+    ports: ["127.0.0.1:5000:5000"]
+    volumes:
+      - .:/suivi

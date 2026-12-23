@@ -1,3 +1,83 @@
-# Projet
+# LivrAI – prédiction de retard de livraison
 
-Ce dossier contient le travail commun du groupe pour le projet du module.
+Projet du groupe (sujet 7). Chaque matin, le planificateur importe les commandes du jour. LivrAI estime le risque de retard de chacune et propose une action. Le planificateur accepte ou refuse.
+
+Document de référence : [docs/etude-de-conception.md](docs/etude-de-conception.md). Le fichier `etude-de-conception.md` de ce dossier est l'ancienne étude des TP et ne concerne pas ce projet.
+
+## Installer
+
+Avec Python 3.11, depuis `projet/` :
+
+```bash
+python -m venv .venv
+.venv\Scripts\Activate.ps1          # Linux / macOS : source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e .
+```
+
+## Données
+
+Le CSV (environ 90 Mo) n'est pas dans Git.
+
+1. Télécharger le jeu DataCo Smart Supply Chain sur [Mendeley Data](https://data.mendeley.com/datasets/8gx2fvg2k6/5) (licence CC BY 4.0).
+2. Placer `DataCoSupplyChainDataset.csv` dans `projet/data/`.
+3. La première fois, le suivre avec DVC : `dvc add data/DataCoSupplyChainDataset.csv`, puis commiter le fichier `.dvc` créé.
+
+Sans ce fichier, on peut tout essayer avec des données inventées. Leurs scores n'ont aucune valeur pour le rapport :
+
+```bash
+python -m livrai.demo
+python -m livrai.train --demo
+```
+
+## Entraîner
+
+```bash
+python -m livrai.train                     # gradient boosting
+python -m livrai.train --modele logreg     # régression logistique
+mlflow ui --backend-store-uri sqlite:///mlflow.db     # comparer les runs : http://localhost:5000
+```
+
+Chaque entraînement remplace le contenu de `models/` : terminer par le modèle à servir. `models/metrics.json` donne les mesures sur le test, les deux baselines et les critères C1 à C3. `python src/baseline.py` recalcule les baselines seules.
+
+## Lancer
+
+```bash
+cp .env.example .env                       # Windows : copy ; puis changer la clé
+docker compose up --build                  # API : 8000, interface : 8501
+```
+
+Sans Docker, dans deux terminaux :
+
+```bash
+uvicorn livrai.api.main:app --reload --env-file .env
+python -m streamlit run ui/app.py
+```
+
+L'interface accepte `exemples/commandes_du_jour.csv` (données inventées). Déploiement complet : [docs/deploiement.md](docs/deploiement.md).
+
+| Route | Clé `X-API-Key` | Rôle |
+|---|---|---|
+| `GET /health` | non | état de l'API et du modèle |
+| `POST /v1/predict` | oui | une commande |
+| `POST /v1/predict/batch` | oui | 500 commandes au maximum |
+| `POST /v1/decisions` | oui | garder la décision du planificateur |
+
+## Tester
+
+```bash
+ruff check livrai tests ui
+pytest                                     # sans le vrai CSV
+```
+
+## Organisation
+
+```
+livrai/     config, data (préparation), metrics (coût, seuil, critères), train, tracking (MLflow),
+            predict (action et explication), api/, client, bench (critère C4), demo (données inventées)
+ui/         interface Streamlit
+src/        script des baselines de la conception
+docs/       conception, déploiement, décisions (adr/)
+```
+
+Données : Constante, F., Silva, F., Pereira, A. (2019). *DataCo SMART SUPPLY CHAIN FOR BIG DATA ANALYSIS*. Mendeley Data, V5. doi:10.17632/8gx2fvg2k6.5 – licence CC BY 4.0.
