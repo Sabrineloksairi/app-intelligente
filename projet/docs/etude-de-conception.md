@@ -231,11 +231,10 @@ Les sections 1 à 9 décrivent ce qui était prévu. Ce tableau liste ce qui a c
 | Variable « proximité d'un jour férié » (section 4) | Jour de la semaine, mois et heure de la commande | L'heure compte beaucoup en Same Day ; les jours fériés dépendent du pays et n'ont pas été ajoutés. |
 | Routes `/predict`, `/predict/batch`, `/ask` | `/v1/predict`, `/v1/predict/batch`, `/v1/question`, et `/v1/decisions` pour accepter ou refuser | Routes versionnées. |
 | L'API charge le modèle « Production » du registre MLflow | L'API lit `models/model.joblib`. Le registre ne reçoit un modèle, avec l'alias `production`, que si C1, C2 et C3 sont atteints | Le modèle actuel n'est pas promu : le registre est vide. |
+| Test de non-régression du score : F2 ≥ seuil (section 7) | `tests/test_score.py` vérifie le F2 et le ROC-AUC, avec une baisse tolérée de 0,05. La CI le fait sur des données **inventées** ; le test sur le vrai CSV ne tourne que sur un PC qui a le fichier | Le CSV n'est pas dans Git. Le ROC-AUC est ajouté car le F2 monte dès qu'on signale plus de commandes. |
 | `docker compose up` lance aussi MLflow | MLflow est dans un profil à part (`--profile suivi`), écrit mais pas encore essayé | L'API n'en a pas besoin pour répondre. |
 
-**Prévu et pas encore fait** :
-- le test de non-régression du score (section 7) ;
-- la surveillance de la dérive et le réentraînement automatique (section 8, question 4).
+**Prévu une fois en service, pas encore fait** : la surveillance de la dérive et le réentraînement si le F2 baisse de plus de 0,05 (section 8, question 4).
 
 **À noter** : dans la section 5, « 24 369 commandes » et « 125 200 commandes » comptent des **lignes** de commande, comme dans la section 4. Les 24 369 lignes de test correspondent à 13 670 commandes.
 
