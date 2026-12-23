@@ -48,7 +48,7 @@ def decider(p: dict, decision: str) -> None:
         st.session_state.decisions[p["id_commande"]] = decision
 
 
-onglet_jour, onglet_une = st.tabs(["Commandes du jour", "Commande isolée"])
+onglet_jour, onglet_une, onglet_aide = st.tabs(["Commandes du jour", "Commande isolée", "Procédures"])
 
 with onglet_jour:
     fichier = st.file_uploader("Fichier CSV des commandes du jour", type="csv")
@@ -117,3 +117,18 @@ with onglet_une, st.form("commande"):
             st.metric("Risque de retard", f"{p['probabilite']:.0%}")
             (st.warning if p["alerte"] else st.success)(f"Action proposée : {p['action']}")
             st.caption("Pourquoi : " + raisons(p))
+
+with onglet_aide:
+    with st.form("question"):
+        texte = st.text_input("Votre question sur une procédure logistique", max_chars=500)
+        poser = st.form_submit_button("Demander", type="primary")
+    if poser and len(texte.strip()) < 3:
+        st.warning("Écrivez d'abord une question.")
+    elif poser:
+        with st.spinner("Recherche dans les procédures..."):
+            rep = appeler(api.question, texte)
+        if rep:
+            st.info(rep["reponse"])
+            st.caption("Sources : " + (", ".join(rep["sources"]) or "aucune"))
+            if rep["sources"]:
+                st.caption("L'assistant peut se tromper : vérifiez dans le document cité.")

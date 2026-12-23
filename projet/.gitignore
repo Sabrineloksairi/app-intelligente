@@ -6,6 +6,7 @@ __pycache__/
 data/*.csv
 models/
 logs/
+index/
 mlflow.db
 mlruns/
 mlartifacts/

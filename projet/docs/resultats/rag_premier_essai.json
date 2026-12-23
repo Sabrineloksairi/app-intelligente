@@ -1,0 +1,279 @@
+{
+  "modele": "qwen2.5:1.5b",
+  "embedding": "qwen3-embedding:0.6b",
+  "correctes": 16,
+  "total": 20,
+  "C5": true,
+  "hors_corpus_refusees": 5,
+  "questions": [
+    {
+      "question": "À partir de combien de jours de retard les frais de port sont-ils remboursés ?",
+      "reponse": "Les frais de port sont remboursés en entier si la commande arrive avec plus de 2 jours de retard.",
+      "sources": [
+        "procedure_remboursement.md"
+      ],
+      "source_attendue": "procedure_remboursement.md",
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 3.5
+    },
+    {
+      "question": "Un client a reçu son colis avec un jour de retard, que peut-on lui offrir ?",
+      "reponse": "Le client peut bénéficier d'un bon d'achat de 10 euros.",
+      "sources": [
+        "procedure_remboursement.md"
+      ],
+      "source_attendue": "procedure_remboursement.md",
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 5.2
+    },
+    {
+      "question": "Un colis First Class n'a pas bougé, au bout de combien de temps est-il considéré comme bloqué ?",
+      "reponse": "Un colis First Class n'a pas bougé, il est considéré comme bloqué après 48 heures.",
+      "sources": [
+        "procedure_colis_bloque.md"
+      ],
+      "source_attendue": "procedure_colis_bloque.md",
+      "bonne_source": true,
+      "faits_presents": false,
+      "correcte": false,
+      "secondes": 6.2
+    },
+    {
+      "question": "Le transporteur ne répond pas à notre ticket, que faire ?",
+      "reponse": "Il faut appeler le responsable de compte du transporteur pour demander une réponse.",
+      "sources": [
+        "procedure_colis_bloque.md"
+      ],
+      "source_attendue": "procedure_colis_bloque.md",
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 4.6
+    },
+    {
+      "question": "Combien de commandes le planificateur peut-il surclasser seul en une journée normale ?",
+      "reponse": "Le planificateur peut surclasser jusqu'à 20 commandes par jour en une journée normale.",
+      "sources": [
+        "procedure_surclassement.md"
+      ],
+      "source_attendue": "procedure_surclassement.md",
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 5.7
+    },
+    {
+      "question": "Peut-on surclasser une commande First Class ?",
+      "reponse": "Non, une commande First Class ne se surclasse pas : on prévient le client.",
+      "sources": [
+        "procedure_surclassement.md"
+      ],
+      "source_attendue": "procedure_surclassement.md",
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 4.5
+    },
+    {
+      "question": "Jusqu'à quelle heure accepte-t-on une commande Same Day ?",
+      "reponse": "Une commande Same Day est acceptée jusqu'à 11 h 30.",
+      "sources": [
+        "modes_envoi.md"
+      ],
+      "source_attendue": "modes_envoi.md",
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 4.8
+    },
+    {
+      "question": "Quel mode d'envoi pour un colis de 40 kg ?",
+      "reponse": "Le colis de 40 kg part toujours en Standard Class.",
+      "sources": [
+        "modes_envoi.md"
+      ],
+      "source_attendue": "modes_envoi.md",
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 4.1
+    },
+    {
+      "question": "De quelle couleur est l'étiquette d'une commande prioritaire ?",
+      "reponse": "Je ne trouve pas la réponse dans les procédures.",
+      "sources": [],
+      "source_attendue": "procedure_priorisation.md",
+      "bonne_source": false,
+      "faits_presents": false,
+      "correcte": false,
+      "secondes": 4.5
+    },
+    {
+      "question": "Sur quel quai dépose-t-on les bacs des commandes prioritaires ?",
+      "reponse": "Les bacs des commandes prioritaires déposées sont sur le quai 2.",
+      "sources": [
+        "procedure_priorisation.md"
+      ],
+      "source_attendue": "procedure_priorisation.md",
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 4.7
+    },
+    {
+      "question": "Que doit contenir le message envoyé au client pour un retard probable ?",
+      "reponse": "La nouvelle date de livraison estimée, des excuses sans donner la cause si elle n'est pas confirmée, et le choix entre attendre et annuler sans frais.",
+      "sources": [
+        "procedure_prevenir_client.md"
+      ],
+      "source_attendue": "procedure_prevenir_client.md",
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 5.1
+    },
+    {
+      "question": "Après combien de jours sans mouvement un colis est-il déclaré perdu ?",
+      "reponse": "Un colis est déclaré perdu après 10 jours sans mouvement.",
+      "sources": [
+        "procedure_colis_perdu.md"
+      ],
+      "source_attendue": "procedure_colis_perdu.md",
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 4.9
+    },
+    {
+      "question": "Quels documents faut-il pour réclamer une indemnité au transporteur ?",
+      "reponse": "Je ne trouve pas la réponse dans les procédures.",
+      "sources": [],
+      "source_attendue": "procedure_colis_perdu.md",
+      "bonne_source": false,
+      "faits_presents": false,
+      "correcte": false,
+      "secondes": 5.0
+    },
+    {
+      "question": "Combien de photos le client doit-il envoyer si son colis est abîmé ?",
+      "reponse": "Le client doit envoyer deux photos : une du colis et une du produit.",
+      "sources": [
+        "procedure_colis_endommage.md"
+      ],
+      "source_attendue": "procedure_colis_endommage.md",
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 3.7
+    },
+    {
+      "question": "Combien coûte l'étiquette si le client renvoie un produit parce qu'il a changé d'avis ?",
+      "reponse": "6 euros",
+      "sources": [
+        "procedure_retour.md"
+      ],
+      "source_attendue": "procedure_retour.md",
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 4.2
+    },
+    {
+      "question": "Combien de temps le client a-t-il pour retourner un produit ?",
+      "reponse": "Le client peut retourner un produit pendant 30 jours après la livraison.",
+      "sources": [
+        "procedure_retour.md"
+      ],
+      "source_attendue": "procedure_retour.md",
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 2.9
+    },
+    {
+      "question": "Qui paie les droits de douane pour une commande de 800 euros ?",
+      "reponse": "Les droits de douane sont payés par le client pour les commandes de plus de 500 euros.",
+      "sources": [
+        "procedure_douane.md"
+      ],
+      "source_attendue": "procedure_douane.md",
+      "bonne_source": true,
+      "faits_presents": false,
+      "correcte": false,
+      "secondes": 5.0
+    },
+    {
+      "question": "Quel transporteur de secours utiliser en Europe s'il y a une grève ?",
+      "reponse": "Atlas Express",
+      "sources": [
+        "plan_pics_activite.md"
+      ],
+      "source_attendue": "plan_pics_activite.md",
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 2.2
+    },
+    {
+      "question": "Que faire le matin si LivrAI ne fonctionne pas ?",
+      "reponse": "Le planificateur ouvre les commandes First Class et Second Class en premier, puis envoie les colis bloqués en First Class.",
+      "sources": [
+        "procedure_preparation_du_matin.md",
+        "modes_envoi.md"
+      ],
+      "source_attendue": "procedure_preparation_du_matin.md",
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 6.8
+    },
+    {
+      "question": "Quel poste appeler en urgence quand le service client est fermé ?",
+      "reponse": "Le poste 299 doit être appelé en urgence.",
+      "sources": [
+        "contacts_et_responsabilites.md"
+      ],
+      "source_attendue": "contacts_et_responsabilites.md",
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 4.3
+    }
+  ],
+  "hors_corpus": [
+    {
+      "question": "Quelle est la capitale du Maroc ?",
+      "refusee": true,
+      "reponse": "Je ne trouve pas la réponse dans les procédures.",
+      "sources": []
+    },
+    {
+      "question": "Quel est le salaire du responsable logistique ?",
+      "refusee": true,
+      "reponse": "Je ne trouve pas la réponse dans les procédures.",
+      "sources": []
+    },
+    {
+      "question": "Combien coûte l'abonnement au transporteur Atlas Express ?",
+      "refusee": true,
+      "reponse": "Je ne trouve pas la réponse dans les procédures.",
+      "sources": []
+    },
+    {
+      "question": "Quel temps fera-t-il demain à Casablanca ?",
+      "refusee": true,
+      "reponse": "Je ne trouve pas la réponse dans les procédures.",
+      "sources": []
+    },
+    {
+      "question": "Comment changer le toner de l'imprimante ?",
+      "refusee": true,
+      "reponse": "Je ne trouve pas la réponse dans les procédures.",
+      "sources": []
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{"question": "Quel est le délai promis en Second Class ?", "source": "modes_envoi.md", "attendu": ["2 jours|deux jours"]}
+{"question": "Avant quelle heure saisir un surclassement pour un départ le jour même ?", "source": "procedure_surclassement.md", "attendu": ["10 ?h"]}
+{"question": "Combien de bacs orange peut-on avoir en même temps ?", "source": "procedure_priorisation.md", "attendu": ["30|trente"]}
+{"question": "Sous combien de temps le remboursement est-il versé ?", "source": "procedure_remboursement.md", "attendu": ["5 jours|cinq jours"]}
+{"question": "Le client peut-il garder un produit abîmé qui vaut 20 euros ?", "source": "procedure_colis_endommage.md", "attendu": ["oui|garde"]}
+{"question": "Peut-on envoyer une batterie au lithium seule à l'étranger ?", "source": "procedure_douane.md", "attendu": ["\\bnon\\b|ne sont pas|ne peut pas|n'est pas", "!^oui"]}
+{"question": "À partir de combien de commandes prévues parle-t-on de pic d'activité ?", "source": "plan_pics_activite.md", "attendu": ["260"]}
+{"question": "Quel est le poste du chef d'entrepôt ?", "source": "contacts_et_responsabilites.md", "attendu": ["220"]}
+{"question": "À partir de combien de jours de retard les frais de port sont-ils remboursés ?", "source": "procedure_remboursement.md", "attendu": ["2 jours|deux jours"]}
+{"question": "Un client a reçu son colis avec un jour de retard, que peut-on lui offrir ?", "source": "procedure_remboursement.md", "attendu": ["10 euros|10 €"]}
+{"question": "Un colis First Class n'a pas bougé, au bout de combien de temps est-il considéré comme bloqué ?", "source": "procedure_colis_bloque.md", "attendu": ["12 h"]}
+{"question": "Le transporteur ne répond pas à notre ticket, que faire ?", "source": "procedure_colis_bloque.md", "attendu": ["responsable de compte"]}
+{"question": "Combien de commandes le planificateur peut-il surclasser seul en une journée normale ?", "source": "procedure_surclassement.md", "attendu": ["20|vingt"]}
+{"question": "Peut-on surclasser une commande First Class ?", "source": "procedure_surclassement.md", "attendu": ["ne se surclasse pas|ne peut pas|\\bnon\\b|n'est pas possible|ne peut être", "!^oui"]}
+{"question": "Jusqu'à quelle heure accepte-t-on une commande Same Day ?", "source": "modes_envoi.md", "attendu": ["11 ?h ?30"]}
+{"question": "Quel mode d'envoi pour un colis de 40 kg ?", "source": "modes_envoi.md", "attendu": ["standard class"]}
+{"question": "De quelle couleur est l'étiquette d'une commande prioritaire ?", "source": "procedure_priorisation.md", "attendu": ["orange"]}
+{"question": "Sur quel quai dépose-t-on les bacs des commandes prioritaires ?", "source": "procedure_priorisation.md", "attendu": ["quai 2"]}
+{"question": "Que doit contenir le message envoyé au client pour un retard probable ?", "source": "procedure_prevenir_client.md", "attendu": ["date", "excuses|annuler"]}
+{"question": "Après combien de jours sans mouvement un colis est-il déclaré perdu ?", "source": "procedure_colis_perdu.md", "attendu": ["10 jours|dix jours"]}
+{"question": "Quels documents faut-il pour réclamer une indemnité au transporteur ?", "source": "procedure_colis_perdu.md", "attendu": ["facture", "suivi", "preuve de dépôt"]}
+{"question": "Combien de photos le client doit-il envoyer si son colis est abîmé ?", "source": "procedure_colis_endommage.md", "attendu": ["deux|2"]}
+{"question": "Combien coûte l'étiquette si le client renvoie un produit parce qu'il a changé d'avis ?", "source": "procedure_retour.md", "attendu": ["6 euros|6 €|six euros"]}
+{"question": "Combien de temps le client a-t-il pour retourner un produit ?", "source": "procedure_retour.md", "attendu": ["30 jours|trente jours"]}
+{"question": "Qui paie les droits de douane pour une commande de 800 euros ?", "source": "procedure_douane.md", "attendu": ["entreprise"]}
+{"question": "Quel transporteur de secours utiliser en Europe s'il y a une grève ?", "source": "plan_pics_activite.md", "attendu": ["atlas express"]}
+{"question": "Que faire le matin si LivrAI ne fonctionne pas ?", "source": "procedure_preparation_du_matin.md", "attendu": ["first class"]}
+{"question": "Quel poste appeler en urgence quand le service client est fermé ?", "source": "contacts_et_responsabilites.md", "attendu": ["299"]}

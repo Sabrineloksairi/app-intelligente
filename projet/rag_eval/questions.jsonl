@@ -1,0 +1,20 @@
+{"question": "À quelle heure au plus tard transmet-on la liste des modes d'envoi à l'entrepôt ?", "source": "procedure_preparation_du_matin.md", "attendu": ["8 ?h ?15"]}
+{"question": "Faut-il justifier le refus d'une action proposée par LivrAI ?", "source": "procedure_preparation_du_matin.md", "attendu": ["\\bnon\\b|pas besoin|n'est pas nécessaire", "!^oui"]}
+{"question": "Quel est le délai promis pour un envoi Standard Class ?", "source": "modes_envoi.md", "attendu": ["4 jours|quatre jours"]}
+{"question": "Un colis de 15 kg peut-il partir en Same Day ?", "source": "modes_envoi.md", "attendu": ["\\bnon\\b|ne peut pas|moins de 10", "!^oui"]}
+{"question": "Dans quel mode passe une commande Standard Class que l'on surclasse ?", "source": "procedure_surclassement.md", "attendu": ["second class"]}
+{"question": "Qui doit donner son accord pour surclasser 25 commandes un jour normal ?", "source": "procedure_surclassement.md", "attendu": ["responsable logistique"]}
+{"question": "En combien de temps un bac orange doit-il être préparé ?", "source": "procedure_priorisation.md", "attendu": ["heure"]}
+{"question": "Combien de temps après la décision du planificateur le client doit-il être prévenu, au maximum ?", "source": "procedure_prevenir_client.md", "attendu": ["2 heures|deux heures"]}
+{"question": "Peut-on promettre un remboursement dans le message de retard ?", "source": "procedure_prevenir_client.md", "attendu": ["\\bnon\\b|ne promet|ne peut pas|jamais|ne faut pas", "!^oui"]}
+{"question": "Combien de bons d'achat un même client peut-il recevoir en un an ?", "source": "procedure_remboursement.md", "attendu": ["trois|3"]}
+{"question": "Peut-on cumuler un bon d'achat et le remboursement des frais de port ?", "source": "procedure_remboursement.md", "attendu": ["\\bnon\\b|ne se cumulent pas|ne peu\\w+ pas", "!^oui"]}
+{"question": "Que se passe-t-il si un colis est toujours bloqué 3 jours après l'ouverture du ticket ?", "source": "procedure_colis_bloque.md", "attendu": ["nouvelle commande", "first class"]}
+{"question": "Qui déclare officiellement qu'un colis est perdu ?", "source": "procedure_colis_perdu.md", "attendu": ["responsable logistique"]}
+{"question": "Dans quel délai réclamer l'indemnité au transporteur pour un colis perdu ?", "source": "procedure_colis_perdu.md", "attendu": ["21 jours|vingt et un jours"]}
+{"question": "Combien de jours le client a-t-il pour signaler un produit abîmé à la livraison ?", "source": "procedure_colis_endommage.md", "attendu": ["3 jours|trois jours"]}
+{"question": "À quel quai arrivent les retours ?", "source": "procedure_retour.md", "attendu": ["quai 5"]}
+{"question": "Combien d'exemplaires de la facture commerciale faut-il hors de l'Union européenne ?", "source": "procedure_douane.md", "attendu": ["trois|3"]}
+{"question": "Pendant un pic d'activité, combien de commandes le planificateur peut-il surclasser par jour ?", "source": "plan_pics_activite.md", "attendu": ["35"]}
+{"question": "Quels sont les horaires de la deuxième équipe pendant un pic d'activité ?", "source": "plan_pics_activite.md", "attendu": ["14 ?h", "21 ?h"]}
+{"question": "À quel poste joindre le service client ?", "source": "contacts_et_responsabilites.md", "attendu": ["230"]}

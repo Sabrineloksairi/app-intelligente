@@ -14,7 +14,7 @@ Depuis `projet/` :
 cp .env.example .env        # Windows : copy .env.example .env
 # ouvrir .env et remplacer LIVRAI_API_KEY par une vraie clé, par exemple celle affichée par :
 python -c "import secrets; print(secrets.token_urlsafe(32))"
-mkdir -p logs               # Windows : mkdir logs
+mkdir -p logs index         # Windows : mkdir logs, puis mkdir index
 docker compose up --build -d
 ```
 
@@ -31,6 +31,10 @@ curl http://localhost:8000/health       # "modele_charge": true
 - Temps de réponse (critère C4), avec les bibliothèques Python installées : `LIVRAI_API_KEY=... python -m livrai.bench`
 
 Les ports ne sont ouverts que sur la machine elle-même. Pour un accès depuis le réseau, passer par un serveur HTTPS devant l'API et l'interface.
+
+## Assistant sur les procédures (facultatif)
+
+Installer Ollama sur la machine, télécharger les deux modèles et construire l'index (voir le [README](../README.md)), puis `docker compose restart api`. `/health` doit indiquer `"procedures_indexees": true`. Sous Linux, Ollama doit accepter les connexions des conteneurs : le lancer avec `OLLAMA_HOST=0.0.0.0` et bloquer le port 11434 depuis l'extérieur avec le pare-feu.
 
 ## Mettre à jour le modèle
 

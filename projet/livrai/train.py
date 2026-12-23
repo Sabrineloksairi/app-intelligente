@@ -119,8 +119,8 @@ def main(argv: list[str] | None = None) -> dict:
         "criteres": crit,
         "par_marche": par_marche(test, alerte),
     })
-    # La conception fusionnée fait foi ; un modèle de démonstration n'est jamais promu
-    promouvoir = not args.demo and all(crit["conception"].values())
+    # Un modèle de démonstration n'est jamais promu
+    promouvoir = not args.demo and all(crit.values())
     info = {
         "modele": args.modele,
         "features": FEATURES,

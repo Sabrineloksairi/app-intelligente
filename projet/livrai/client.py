@@ -15,7 +15,7 @@ class APIError(Exception):
 class LivraiClient:
     def __init__(self, url: str = "http://localhost:8000", api_key: str | None = None,
                  http: httpx.Client | None = None):
-        self.http = http or httpx.Client(base_url=url, timeout=30.0)
+        self.http = http or httpx.Client(base_url=url, timeout=200.0)
         self.entetes = {"X-API-Key": api_key} if api_key else {}
 
     def _post(self, chemin: str, corps: dict) -> dict:
@@ -37,6 +37,9 @@ class LivraiClient:
         for i in range(0, len(commandes), MAX_LOT):
             sorties += self._post("/v1/predict/batch", {"commandes": commandes[i:i + MAX_LOT]})["predictions"]
         return sorties
+
+    def question(self, texte: str) -> dict:
+        return self._post("/v1/question", {"question": texte})
 
     def decision(self, **corps) -> dict:
         return self._post("/v1/decisions", corps)

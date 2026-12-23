@@ -46,12 +46,20 @@ def test_baselines():
     assert b["B2_tout_signaler"]["rappel"] == 1.0
 
 
-def test_les_deux_versions_des_criteres_sur_les_chiffres_de_la_passation():
-    # Premier essai de Sabrine et baselines, tels que notés dans la passation du 23/12/2026
-    f2 = lambda r, p: 5 * p * r / (4 * p + r)  # noqa: E731
-    modele = {"rappel": 0.782, "precision": 0.674, "f2": f2(0.782, 0.674), "roc_auc": 0.776,
-              "cout_eur": 64202, "taux_alerte": 0.639}
-    base = {"B1_mode_envoi": {"f2": f2(0.545, 0.849), "cout_eur": 96963}, "B2_tout_signaler": {"cout_eur": 43756}}
-    c = criteres(modele, base)
-    assert list(c["conception"].values()) == [True, False, True]
-    assert list(c["passation"].values()) == [False, False, False]
+BASE = {"B2_tout_signaler": {"cout_eur": 43756}}
+BON = {"rappel": 0.86, "precision": 0.79, "roc_auc": 0.81, "cout_eur": 43000, "taux_alerte": 0.60}
+
+
+def test_criteres_atteints():
+    assert list(criteres(BON, BASE).values()) == [True, True, True]
+
+
+@pytest.mark.parametrize("champ, valeur, attendu", [
+    ("cout_eur", 43756, [False, True, True]),                # il faut faire mieux que « tout signaler »
+    ("taux_alerte", 0.61, [False, True, True]),
+    ("precision", 0.69, [True, False, True]),
+    ("rappel", 0.79, [True, False, True]),
+    ("roc_auc", 0.79, [True, True, False]),
+])
+def test_chaque_critere_peut_echouer(champ, valeur, attendu):
+    assert list(criteres(BON | {champ: valeur}, BASE).values()) == attendu

@@ -29,6 +29,7 @@ def env(dossier):
     mp.setenv("LIVRAI_DATA_PATH", str(dossier / "commandes.csv"))
     mp.setenv("LIVRAI_MODELS_DIR", str(dossier / "models"))
     mp.setenv("LIVRAI_LOG_DIR", str(dossier / "logs"))
+    mp.setenv("LIVRAI_INDEX_DIR", str(dossier / "index"))
     mp.setenv("LIVRAI_API_KEY", CLE)
     mp.setenv("MLFLOW_TRACKING_URI", f"sqlite:///{(dossier / 'mlflow.db').as_posix()}")
     os.chdir(dossier)

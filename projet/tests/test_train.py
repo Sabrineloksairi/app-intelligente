@@ -20,7 +20,7 @@ def test_artefacts(entraine):
 def test_mlflow_ne_promeut_que_si_les_criteres_sont_atteints(entraine):
     runs = mlflow.search_runs(experiment_names=["livrai"])
     assert runs["metrics.test_cout_eur"].iloc[-1] == entraine["test"]["cout_eur"]
-    atteints = all(entraine["criteres"]["conception"].values())
+    atteints = all(entraine["criteres"].values())
     inscrits = [m.name for m in mlflow.MlflowClient().search_registered_models()]
     assert inscrits == ([MODELE] if atteints else [])
 

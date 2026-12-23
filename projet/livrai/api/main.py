@@ -1,7 +1,9 @@
 """API LivrAI. Lancement : uvicorn livrai.api.main:app --reload --env-file .env"""
 import time
 from contextlib import asynccontextmanager
+from typing import Annotated
 
+import httpx
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -13,12 +15,16 @@ from livrai.api.schemas import (
     Lot,
     LotOut,
     Prediction,
+    QuestionIn,
     en_tableau,
 )
 from livrai.api.security import exiger_cle
 from livrai.config import get_settings
 from livrai.monitoring import journaliser, logger
 from livrai.predict import Predictor
+from livrai.rag import answer
+from livrai.rag.index import Embedder, Index
+from livrai.rag.ollama import generer, vecteurs
 
 state: dict = {}
 
@@ -29,6 +35,10 @@ async def lifespan(app: FastAPI):
         state["predictor"] = Predictor.load(get_settings())     # une seule fois, au démarrage
     except FileNotFoundError:
         state["predictor"] = None                               # l'API démarre ; /health le signale
+    try:
+        state["index"] = Index.charger(get_settings().index_dir)
+    except FileNotFoundError:
+        state["index"] = None                                   # l'assistant est facultatif
     yield
     state.clear()
 
@@ -75,7 +85,8 @@ def predire(commandes: list[Commande]) -> list[Prediction]:
 @app.get("/health", response_model=HealthOut)
 def health() -> HealthOut:
     p = state.get("predictor")
-    return HealthOut(status="ok", modele_charge=p is not None, donnees_modele=p.donnees if p else None)
+    return HealthOut(status="ok", modele_charge=p is not None,
+                     procedures_indexees=state.get("index") is not None, donnees_modele=p.donnees if p else None)
 
 
 router = APIRouter(prefix="/v1", dependencies=[Depends(exiger_cle)])
@@ -98,6 +109,27 @@ def decision(d: DecisionIn) -> dict:
     """Garde la décision du planificateur, pour analyser ensuite les refus."""
     journaliser(get_settings().decisions_log, [d.model_dump()])
     return {"enregistree": True}
+
+
+# Les modèles passent par des fonctions : les tests les remplacent par des faux
+def get_embed() -> Embedder:
+    return vecteurs
+
+
+def get_llm() -> answer.LLM:
+    return generer
+
+
+@router.post("/question", response_model=answer.Reponse)
+def question(q: QuestionIn, embed: Annotated[Embedder, Depends(get_embed)],
+             llm: Annotated[answer.LLM, Depends(get_llm)]) -> answer.Reponse:
+    """Bonus : une réponse tirée des procédures, avec ses sources, ou un refus."""
+    if state.get("index") is None:
+        raise HTTPException(503, "Pas d'index : lancez python -m livrai.rag.index puis redémarrez l'API")
+    try:
+        return answer.repondre(q.question, state["index"], embed, llm)
+    except httpx.HTTPError as e:
+        raise HTTPException(503, "Ollama ne répond pas : est-il lancé, avec ses deux modèles ?") from e
 
 
 app.include_router(router)

@@ -8,6 +8,9 @@
 data/
 models/
 logs/
+index/
+corpus/
+rag_eval/
 mlflow.db
 mlruns/
 tests/

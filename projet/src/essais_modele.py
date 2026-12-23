@@ -146,6 +146,7 @@ def main() -> None:
         "auc_test_regle_mode_et_midi": float(roc_auc_score(d.test[TARGET], groupe(d.test).map(taux))),
         "test_precision_a_rappel_0.80": float(precision[rappel >= 0.80].max()),
         "test_rappel_a_precision_0.70": float(rappel[precision >= 0.70].max()),
+        "test_60pct_signalees": mesurer(d.test[TARGET], p["test"] >= np.quantile(p["test"], 0.40)),
         "repere_groupes_seuls_test": repere(d.train, d.test),
         "delai_reel_entrainement": {m: {str(k): float(v) for k, v in r.items()} for m, r in delais.iterrows()},
     })

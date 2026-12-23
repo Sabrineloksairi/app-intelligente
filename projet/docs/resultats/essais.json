@@ -99,6 +99,15 @@
   "auc_test_regle_mode_et_midi": 0.763,
   "test_precision_a_rappel_0.80": 0.6631,
   "test_rappel_a_precision_0.70": 0.7351,
+  "test_60pct_signalees": {
+    "rappel": 0.7509,
+    "precision": 0.6898,
+    "f2": 0.7378,
+    "fn": 3345,
+    "fp": 4536,
+    "cout_eur": 68319,
+    "taux_alerte": 0.6
+  },
   "repere_groupes_seuls_test": {
     "precision_a_rappel_0.80": 0.6481,
     "taux_alerte": 0.6803,

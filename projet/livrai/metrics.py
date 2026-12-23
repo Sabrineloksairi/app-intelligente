@@ -66,24 +66,11 @@ def baselines(train: pd.DataFrame, test: pd.DataFrame) -> dict:
 
 
 def criteres(modele: dict, base: dict) -> dict:
-    """Les critères C1 à C3, dans les deux versions qui existent aujourd'hui.
-
-    « conception » : projet/docs/etude-de-conception.md, section 5 (la version fusionnée dans main).
-    « passation »  : le document de passation du 23/12/2026, plus strict sur C1 et C3.
-    """
-    b1, b2 = base["B1_mode_envoi"], base["B2_tout_signaler"]
-    c2 = modele["rappel"] >= 0.80 and modele["precision"] >= 0.70
+    """Les critères d'acceptation C1 à C3, mesurés sur le test."""
     return {
-        "conception": {
-            "C1_f2_b1_plus_0.05": modele["f2"] >= b1["f2"] + 0.05,
-            "C2_rappel_0.80_precision_0.70": c2,
-            "C3_cout_85pct_b1": modele["cout_eur"] <= 0.85 * b1["cout_eur"],
-        },
-        "passation": {
-            "C1_cout_sous_b2_et_60pct_alertes": (
-                modele["cout_eur"] < b2["cout_eur"] and modele["taux_alerte"] <= TAUX_ALERTE_MAX
-            ),
-            "C2_rappel_0.80_precision_0.70": c2,
-            "C3_roc_auc_0.80": modele["roc_auc"] >= 0.80,
-        },
+        "C1_cout_sous_b2_et_60pct_alertes": (
+            modele["cout_eur"] < base["B2_tout_signaler"]["cout_eur"] and modele["taux_alerte"] <= TAUX_ALERTE_MAX
+        ),
+        "C2_rappel_0.80_precision_0.70": modele["rappel"] >= 0.80 and modele["precision"] >= 0.70,
+        "C3_roc_auc_0.80": modele["roc_auc"] >= 0.80,
     }

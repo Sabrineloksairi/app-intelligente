@@ -10,7 +10,7 @@ COPY livrai ./livrai
 COPY ui ./ui
 COPY .streamlit ./.streamlit
 
-ENV PYTHONPATH=/app LIVRAI_MODELS_DIR=/app/models LIVRAI_LOG_DIR=/app/logs
+ENV PYTHONPATH=/app LIVRAI_MODELS_DIR=/app/models LIVRAI_LOG_DIR=/app/logs LIVRAI_INDEX_DIR=/app/index
 
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \

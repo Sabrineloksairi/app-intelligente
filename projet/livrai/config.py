@@ -54,6 +54,12 @@ class Settings:
     log_dir: Path
     api_key: str | None = None
     cors_origins: tuple[str, ...] = ()
+    # Bonus RAG : les procédures, et Ollama en local
+    corpus_dir: Path = ROOT / "corpus"
+    index_dir: Path = ROOT / "index"
+    llm_url: str = "http://localhost:11434"
+    llm_model: str = "qwen2.5:3b"
+    embed_model: str = "qwen3-embedding:0.6b"
 
     @property
     def model_path(self) -> Path:
@@ -85,4 +91,9 @@ def get_settings() -> Settings:
         log_dir=Path(os.getenv("LIVRAI_LOG_DIR", str(ROOT / "logs"))),
         api_key=os.getenv("LIVRAI_API_KEY") or None,
         cors_origins=tuple(o.strip() for o in origines.split(",") if o.strip()),
+        corpus_dir=Path(os.getenv("LIVRAI_CORPUS_DIR", str(ROOT / "corpus"))),
+        index_dir=Path(os.getenv("LIVRAI_INDEX_DIR", str(ROOT / "index"))),
+        llm_url=os.getenv("LIVRAI_LLM_URL", "http://localhost:11434"),
+        llm_model=os.getenv("LIVRAI_LLM_MODEL", "qwen2.5:3b"),
+        embed_model=os.getenv("LIVRAI_EMBED_MODEL", "qwen3-embedding:0.6b"),
     )

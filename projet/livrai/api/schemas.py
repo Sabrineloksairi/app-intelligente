@@ -90,9 +90,15 @@ class DecisionIn(BaseModel):
     decision: Literal["acceptée", "refusée"]
 
 
+class QuestionIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    question: str = Field(min_length=3, max_length=500, description="Une question sur les procédures logistiques")
+
+
 class HealthOut(BaseModel):
     status: str
     modele_charge: bool
+    procedures_indexees: bool = Field(description="L'assistant (bonus) a son index")
     donnees_modele: str | None = Field(description="Les données d'entraînement (démonstration ou DataCo)")
 
 

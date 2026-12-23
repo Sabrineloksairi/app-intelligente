@@ -63,6 +63,21 @@ L'interface accepte `exemples/commandes_du_jour.csv` (données inventées). Dép
 | `POST /v1/predict` | oui | une commande |
 | `POST /v1/predict/batch` | oui | 500 commandes au maximum |
 | `POST /v1/decisions` | oui | garder la décision du planificateur |
+| `POST /v1/question` | oui | bonus : une question sur les procédures |
+
+## Assistant sur les procédures (bonus)
+
+L'onglet « Procédures » répond à partir des 13 documents fictifs de `corpus/` et cite ses sources. Il faut [Ollama](https://ollama.com), lancé sur le PC. Le reste de l'application fonctionne sans lui.
+
+```bash
+ollama pull qwen2.5:3b
+ollama pull qwen3-embedding:0.6b
+python -m livrai.rag.index                 # après chaque changement de corpus/, puis redémarrer l'API
+python -m livrai.rag.answer "Que faire si un colis First Class est bloqué ?"
+python -m livrai.rag.evaluate              # critère C5
+```
+
+Un autre modèle se choisit avec `LIVRAI_LLM_MODEL` dans `.env`.
 
 ## Tester
 
@@ -75,9 +90,10 @@ pytest                                     # sans le vrai CSV
 
 ```
 livrai/     config, data (préparation), metrics (coût, seuil, critères), train, tracking (MLflow),
-            predict (action et explication), api/, client, bench (critère C4), demo (données inventées)
+            predict (action et explication), api/, rag/ (assistant), client, bench (critère C4), demo (données inventées)
 ui/         interface Streamlit
 src/        scripts d'analyse : baselines de la conception, essais d'amélioration du modèle
+corpus/     procédures logistiques fictives · rag_eval/ : questions de test
 docs/       conception, rapport, déploiement, décisions (adr/), résultats des essais
 ```
 

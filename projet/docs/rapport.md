@@ -7,7 +7,9 @@ Mesures du 23/12/2026, modèle entraîné à 19 h 56 (UTC) · Version à relire 
 
 LivrAI estime, avant l'expédition, le risque de retard de chaque commande et propose une action au planificateur. L'application complète fonctionne : modèle, API sécurisée, interface, tests, Docker et intégration continue.
 
-Le modèle fait mieux que la règle par mode d'envoi : le coût des erreurs passe de 96 963 € à 61 816 € sur le test. **Il atteint les critères C1 et C3 de l'étude de conception, mais pas C2** : sa précision est de 0,662 au lieu de 0,70. Il n'est donc pas promu en « Production » dans MLflow. Nos essais montrent que la limite vient surtout des données : dans deux modes d'envoi sur quatre, le délai réel semble tiré au hasard.
+Le modèle fait mieux que la règle par mode d'envoi : le coût des erreurs passe de 96 963 € à 61 816 € sur le test. **Mais il n'atteint aucun des critères C1, C2 et C3**, et « tout signaler » reste moins cher (43 756 €). Il n'est donc pas promu en « Production » dans MLflow. Nos essais montrent que la limite vient surtout des données : dans deux modes d'envoi sur quatre, le délai réel semble tiré au hasard.
+
+L'assistant sur les procédures (bonus) fonctionne et cite toujours ses sources, mais il donne 15 bonnes réponses sur 20 au lieu des 16 demandées par C5.
 
 ## 2. Contexte
 
@@ -51,20 +53,20 @@ Chaque entraînement est enregistré dans MLflow avec l'empreinte des données. 
 
 La limite de 60 % est respectée sur la validation, mais le modèle signale 67 % des lignes du test.
 
-| Critère de la conception | Résultat | Atteint |
+| Critère | Résultat | Atteint |
 |---|---|---|
-| C1 : F2 ≥ F2 de B1 + 0,05, soit 0,637 | 0,770 | oui |
+| C1 : coût < 43 756 € (celui de B2) avec 60 % de lignes signalées au plus | 61 816 € et 67 % | **non** |
 | C2 : rappel ≥ 0,80 et précision ≥ 0,70 | 0,803 et 0,662 | **non** |
-| C3 : coût ≤ 85 % de celui de B1, soit 82 419 € | 61 816 € | oui |
+| C3 : ROC-AUC ≥ 0,80 | 0,777 | **non** |
 | C4 : une commande < 300 ms (95e centile), lot de 200 < 5 s | 44 ms et 0,31 s | oui |
 
-C4 a été mesuré sur l'API dans un conteneur Docker local.
+C4 a été mesuré sur l'API dans un conteneur Docker local. Même en signalant exactement 60 % des lignes du test, le coût du modèle serait de 68 319 €, toujours au-dessus de B2.
 
 **« Tout signaler » coûte moins cher que notre modèle.** C'est une conséquence des coûts choisis : signaler devient rentable dès 21 % de risque, et même les commandes Standard Class sont en retard dans 38 % des cas. Mais une liste qui contient tout n'aide pas le planificateur à choisir ses priorités, et le coût de 4 € suppose qu'il peut traiter toutes les alertes. Le modèle garde donc un intérêt pour trier, pas pour minimiser ce coût à lui seul.
 
 Le rappel dépend aussi du marché : 0,816 en Europe et 0,759 en Asie-Pacifique. Les clients d'Asie-Pacifique seraient donc un peu moins souvent prévenus.
 
-## 6. Pourquoi C2 n'est pas atteint
+## 6. Pourquoi ces critères ne sont pas atteints
 
 ### Essais d'amélioration
 
@@ -81,7 +83,7 @@ Nous avons comparé des variantes sur la validation, avec des variables connues 
 
 Aucune variante n'apporte de gain net : les écarts sont de quelques millièmes. Nous gardons donc le modèle le plus simple à expliquer, celui de départ.
 
-Sur le test, aucun seuil n'atteint C2 non plus. Avec un rappel de 0,80, la précision ne dépasse pas 0,663. Avec une précision de 0,70, le rappel ne dépasse pas 0,735.
+Le ROC-AUC reste sous les 0,80 demandés par C3. Sur le test, aucun seuil n'atteint C2 non plus. Avec un rappel de 0,80, la précision ne dépasse pas 0,663. Avec une précision de 0,70, le rappel ne dépasse pas 0,735.
 
 ![Précision et rappel du modèle sur le test, avec la zone demandée par C2](resultats/rappel_precision.png)
 
@@ -97,7 +99,7 @@ Sur le test, aucun seuil n'atteint C2 non plus. Avec un rappel de 0,80, la préc
 
 Un ROC-AUC de 0,50 correspond au hasard. En Second Class et Standard Class, le modèle ne sait presque pas dire quelle commande sera en retard : le délai réel est réparti également entre 2 et 6 jours, sans lien visible avec nos variables. Une telle régularité est étonnante pour de vraies livraisons, et elle suggère que cette partie du jeu est simulée.
 
-Pour trouver 80 % des retards, il faut signaler une partie des commandes Standard Class, presque au hasard. Si les retards étaient totalement imprévisibles à l'intérieur de chaque mode, la précision attendue serait de 0,648 pour ce rappel. Notre modèle atteint 0,663, à peine mieux. **Avec ces données et sans fuite, le seuil de 0,70 nous paraît hors de portée.**
+Pour trouver 80 % des retards, il faut signaler une partie des commandes Standard Class, presque au hasard. Si les retards étaient totalement imprévisibles à l'intérieur de chaque mode, la précision attendue serait de 0,648 pour ce rappel. Notre modèle atteint 0,663, à peine mieux. **Avec ces données et sans fuite, C2 nous paraît hors de portée.** C1 l'est encore plus : avec 60 % de lignes signalées, il demande environ 0,85 de rappel et 0,78 de précision.
 
 Ajouter le délai réel ou le statut de livraison donnerait un score presque parfait, mais le modèle serait inutilisable : ces informations n'existent pas encore quand le planificateur décide.
 
@@ -106,23 +108,45 @@ Ajouter le délai réel ou le statut de livraison donnerait un score presque par
 - **API (FastAPI)** : `/v1/predict` pour une commande, `/v1/predict/batch` pour 500 au maximum, `/v1/decisions` pour garder les choix du planificateur. Une clé est obligatoire (401 sans clé). Toute colonne inconnue ou interdite est refusée (422).
 - **Explication** : chaque prédiction donne les trois éléments les plus influents.
 - **Interface (Streamlit)** : import du CSV du jour, liste triée par risque, boutons accepter et refuser.
-- **Tests** : 34 tests automatiques, sans le vrai CSV. GitHub Actions les relance à chaque pull request, construit l'image Docker et vérifie que l'API répond.
+- **Tests** : 51 tests automatiques, sans le vrai CSV. GitHub Actions les relance à chaque pull request, construit l'image Docker et vérifie que l'API répond.
 - **Déploiement** : Docker Compose, voir [deploiement.md](deploiement.md).
 
 ![Interface avec le modèle entraîné et des commandes d'exemple inventées](captures/interface.png)
 
-## 8. Limites et suites
+## 8. Bonus : assistant sur les procédures
+
+L'assistant répond aux questions du planificateur à partir de 13 procédures fictives, écrites pour le projet. Il cherche les trois passages les plus proches, les donne à un LLM local (`qwen2.5:3b`, avec Ollama) et vérifie les sources citées. Aucune question ne sort de la machine.
+
+| Mesure de C5 sur 20 questions | Résultat | Atteint |
+|---|---|---|
+| Au moins 16 bonnes réponses avec la bonne source | 15 | **non** |
+| Aucune réponse sans source | 0 | oui |
+
+Une réponse compte si elle cite le bon document et contient les faits attendus. Les 5 questions hors sujet ont toutes été refusées. Le temps médian est de 12 secondes par question, sur 4 cœurs et sans carte graphique.
+
+- **Quatre erreurs sont des refus** : l'assistant dit qu'il ne trouve pas, alors que la réponse est dans le corpus. Ce sont toutes des questions fermées, comme « Peut-on cumuler un bon d'achat et le remboursement ? ».
+- **Une erreur est une procédure fausse** : pendant un pic d'activité, il annonce 20 surclassements par jour au lieu de 35. Il a lu la règle générale, pas l'exception.
+- **À la relecture, une réponse comptée juste contient un détail inventé** : ouvrir un « nouveau ticket » pour un colis bloqué. Une notation stricte donnerait 14 sur 20.
+
+Un premier essai avec un modèle plus petit (`qwen2.5:1.5b`) avait donné 16 sur 20 sur d'autres questions. Nous ne le retenons pas : à la relecture, une des 16 réponses contenait un fait inventé, et deux des erreurs étaient des procédures fausses. Ces questions ont ensuite servi à choisir le modèle, donc la note finale porte sur 20 questions nouvelles. Détail des réponses : `resultats/rag.json` et `resultats/rag_premier_essai.json`.
+
+L'interface rappelle donc de vérifier la réponse dans le document cité.
+
+![Réponse de l'assistant avec sa source](captures/assistant.png)
+
+## 9. Limites et suites
 
 - Les données datent de 2015 à 2018 et viennent d'une seule entreprise. Elles semblent en partie simulées.
 - Il manque le transporteur, la météo et la charge de l'entrepôt. Ce sont les premières informations à collecter pour améliorer le modèle.
 - Le modèle ne remplace pas la décision du planificateur et ne doit pas servir à écarter un client ou une région.
 - Les coûts de 15 € et 4 € sont à vérifier avec le métier, car ils décident du seuil.
-- L'assistant sur les procédures (bonus RAG, critère C5) n'est pas encore réalisé.
+- L'assistant peut donner une procédure fausse avec une source réelle. Il faut améliorer ses réponses aux questions fermées, puis le noter sur de nouvelles questions.
 
-## 9. Refaire les mesures
+## 10. Refaire les mesures
 
 ```bash
 dvc repro                          # entraînement et mesures : models/metrics.json
 python -m livrai.train --modele logreg     # remplace models/ : relancer ensuite python -m livrai.train
 python src/essais_modele.py        # section 6 : docs/resultats/
+python -m livrai.rag.evaluate      # section 8, avec Ollama lancé
 ```

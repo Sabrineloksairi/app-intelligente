@@ -46,3 +46,13 @@ def test_erreur_de_cle_affichee(ui, monkeypatch):
     at = ui.run()
     at.button[0].click().run()
     assert "401" in at.error[0].value
+
+
+def test_question_sur_une_procedure(ui, monkeypatch):
+    rep = {"reponse": "30 jours.", "sources": ["procedure_retour.md"]}
+    monkeypatch.setattr(LivraiClient, "question", lambda self, q: rep)
+    at = ui.run()
+    next(t for t in at.text_input if "procédure" in t.label).input("Quel délai de retour ?")
+    next(b for b in at.button if b.label == "Demander").click().run()
+    assert at.info[0].value == "30 jours."
+    assert any("procedure_retour.md" in c.value for c in at.caption)
