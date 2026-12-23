@@ -1,0 +1,145 @@
+{
+  "variantes_validation": {
+    "modèle retenu": {
+      "rappel": 0.7393,
+      "precision": 0.666,
+      "f2": 0.7233,
+      "fn": 4362,
+      "fp": 6203,
+      "cout_eur": 90242,
+      "taux_alerte": 0.6,
+      "roc_auc": 0.7543,
+      "precision_a_rappel_0.80": 0.6325
+    },
+    "arbres plus simples": {
+      "rappel": 0.7394,
+      "precision": 0.6662,
+      "f2": 0.7235,
+      "fn": 4359,
+      "fp": 6197,
+      "cout_eur": 90173,
+      "taux_alerte": 0.5999,
+      "roc_auc": 0.7543,
+      "precision_a_rappel_0.80": 0.6296
+    },
+    "arbres plus profonds": {
+      "rappel": 0.7397,
+      "precision": 0.6666,
+      "f2": 0.7238,
+      "fn": 4355,
+      "fp": 6188,
+      "cout_eur": 90077,
+      "taux_alerte": 0.5997,
+      "roc_auc": 0.7537,
+      "precision_a_rappel_0.80": 0.6352
+    },
+    "+ taille de la commande": {
+      "rappel": 0.7332,
+      "precision": 0.6605,
+      "f2": 0.7174,
+      "fn": 4463,
+      "fp": 6304,
+      "cout_eur": 92161,
+      "taux_alerte": 0.6,
+      "roc_auc": 0.752,
+      "precision_a_rappel_0.80": 0.626
+    },
+    "+ retards passés par pays et région": {
+      "rappel": 0.7392,
+      "precision": 0.6667,
+      "f2": 0.7235,
+      "fn": 4363,
+      "fp": 6183,
+      "cout_eur": 90177,
+      "taux_alerte": 0.5993,
+      "roc_auc": 0.7527,
+      "precision_a_rappel_0.80": 0.6293
+    },
+    "+ toutes ces variables": {
+      "rappel": 0.7376,
+      "precision": 0.6653,
+      "f2": 0.7219,
+      "fn": 4389,
+      "fp": 6209,
+      "cout_eur": 90671,
+      "taux_alerte": 0.5993,
+      "roc_auc": 0.7514,
+      "precision_a_rappel_0.80": 0.6251
+    }
+  },
+  "auc_dans_chaque_mode": {
+    "First Class": {
+      "train": 0.9856,
+      "validation": 0.8814,
+      "test": 0.8776
+    },
+    "Same Day": {
+      "train": 0.9994,
+      "validation": 0.9918,
+      "test": 0.9932
+    },
+    "Second Class": {
+      "train": 0.7894,
+      "validation": 0.5361,
+      "test": 0.5535
+    },
+    "Standard Class": {
+      "train": 0.7057,
+      "validation": 0.5131,
+      "test": 0.5302
+    }
+  },
+  "taux_retard_entrainement": {
+    "First Class": 0.9562,
+    "Same Day (après midi)": 0.9656,
+    "Same Day (avant midi)": 0.0,
+    "Second Class": 0.7692,
+    "Standard Class": 0.3817
+  },
+  "auc_test_regle_mode_et_midi": 0.763,
+  "test_precision_a_rappel_0.80": 0.6631,
+  "test_rappel_a_precision_0.70": 0.7351,
+  "repere_groupes_seuls_test": {
+    "precision_a_rappel_0.80": 0.6481,
+    "taux_alerte": 0.6803,
+    "dernier_groupe": "Standard Class"
+  },
+  "delai_reel_entrainement": {
+    "First Class": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 1.0,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.0
+    },
+    "Same Day": {
+      "0": 0.5455,
+      "1": 0.4545,
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.0
+    },
+    "Second Class": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.2009,
+      "3": 0.2019,
+      "4": 0.197,
+      "5": 0.2021,
+      "6": 0.198
+    },
+    "Standard Class": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.2011,
+      "3": 0.2022,
+      "4": 0.1987,
+      "5": 0.195,
+      "6": 0.203
+    }
+  }
+}

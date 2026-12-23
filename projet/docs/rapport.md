@@ -1,0 +1,128 @@
+# Rapport – LivrAI : prédiction de retard de livraison
+
+Groupe : Sabrine Loksairi, Aya Haffari, Mohamed Amine Farih, Yasser Rais · Sujet 7
+Mesures du 23/12/2026, modèle entraîné à 19 h 56 (UTC) · Version à relire par le groupe
+
+## 1. Résumé
+
+LivrAI estime, avant l'expédition, le risque de retard de chaque commande et propose une action au planificateur. L'application complète fonctionne : modèle, API sécurisée, interface, tests, Docker et intégration continue.
+
+Le modèle fait mieux que la règle par mode d'envoi : le coût des erreurs passe de 96 963 € à 61 816 € sur le test. **Il atteint les critères C1 et C3 de l'étude de conception, mais pas C2** : sa précision est de 0,662 au lieu de 0,70. Il n'est donc pas promu en « Production » dans MLflow. Nos essais montrent que la limite vient surtout des données : dans deux modes d'envoi sur quatre, le délai réel semble tiré au hasard.
+
+## 2. Contexte
+
+Chaque matin, le planificateur des expéditions d'un distributeur e-commerce prépare 150 à 200 commandes. Pour chacune, il peut ne rien changer, prioriser l'envoi ou prévenir le client. Un retard non prévu coûte environ 15 €, une fausse alerte environ 4 €. Ces montants sont des estimations du groupe.
+
+## 3. Données
+
+Nous utilisons DataCo Smart Supply Chain (Mendeley Data, licence CC BY 4.0) : 180 519 lignes et 53 colonnes. **Chaque ligne est un article commandé, pas une commande** : le fichier contient 65 752 commandes, et toutes les lignes d'une commande ont la même étiquette. Les scores et les coûts de ce rapport sont donc comptés par ligne.
+
+- **Données personnelles** : nom, e-mail, adresse, coordonnées GPS et identifiants du client ne sont jamais lus.
+- **Fuites** : délai réel, statut de livraison, date d'expédition et statut de la commande sont exclus du modèle, car ils ne sont connus qu'après l'expédition.
+- **Variables** : 12 colonnes connues à la commande, plus le jour de la semaine, le mois et l'heure.
+
+Le découpage suit les dates, pour ne pas apprendre du futur :
+
+| Partie | Période | Lignes |
+|---|---|---|
+| Entraînement | 2015 et 2016 | 125 200 |
+| Validation | janvier à juin 2017 | 30 950 |
+| Test | juillet 2017 à janvier 2018 | 24 369 |
+
+Le test contient 13 670 commandes, dont 55,1 % des lignes en retard. Elles viennent seulement d'Europe et d'Asie-Pacifique : nous ne savons pas mesurer le modèle sur les autres marchés pour cette période.
+
+## 4. Méthode
+
+1. Deux baselines : B1 prédit la classe majoritaire de chaque mode d'envoi, B2 signale toutes les commandes.
+2. Deux modèles scikit-learn : une régression logistique et un gradient boosting (`HistGradientBoostingClassifier`).
+3. Le seuil est choisi sur la validation. Il minimise 15 € × retards ratés + 4 € × fausses alertes, avec 60 % de lignes signalées au plus. Sans cette limite, le calcul conduit presque à tout signaler, ce qui n'aide pas à trier.
+4. Le test sert à mesurer, pas à choisir les réglages.
+
+Chaque entraînement est enregistré dans MLflow avec l'empreinte des données. Les données sont suivies par DVC.
+
+## 5. Résultats sur le test
+
+| | Rappel | Précision | F2 | ROC-AUC | Coût | Lignes signalées |
+|---|---|---|---|---|---|---|
+| B1, règle par mode d'envoi | 0,545 | 0,849 | 0,587 | – | 96 963 € | 35 % |
+| B2, tout signaler | 1,000 | 0,551 | 0,860 | – | 43 756 € | 100 % |
+| Régression logistique | 0,746 | 0,673 | 0,730 | 0,752 | 70 569 € | 61 % |
+| **Gradient boosting (retenu)** | **0,803** | **0,662** | **0,770** | **0,777** | **61 816 €** | **67 %** |
+
+La limite de 60 % est respectée sur la validation, mais le modèle signale 67 % des lignes du test.
+
+| Critère de la conception | Résultat | Atteint |
+|---|---|---|
+| C1 : F2 ≥ F2 de B1 + 0,05, soit 0,637 | 0,770 | oui |
+| C2 : rappel ≥ 0,80 et précision ≥ 0,70 | 0,803 et 0,662 | **non** |
+| C3 : coût ≤ 85 % de celui de B1, soit 82 419 € | 61 816 € | oui |
+| C4 : une commande < 300 ms (95e centile), lot de 200 < 5 s | 44 ms et 0,31 s | oui |
+
+C4 a été mesuré sur l'API dans un conteneur Docker local.
+
+**« Tout signaler » coûte moins cher que notre modèle.** C'est une conséquence des coûts choisis : signaler devient rentable dès 21 % de risque, et même les commandes Standard Class sont en retard dans 38 % des cas. Mais une liste qui contient tout n'aide pas le planificateur à choisir ses priorités, et le coût de 4 € suppose qu'il peut traiter toutes les alertes. Le modèle garde donc un intérêt pour trier, pas pour minimiser ce coût à lui seul.
+
+Le rappel dépend aussi du marché : 0,816 en Europe et 0,759 en Asie-Pacifique. Les clients d'Asie-Pacifique seraient donc un peu moins souvent prévenus.
+
+## 6. Pourquoi C2 n'est pas atteint
+
+### Essais d'amélioration
+
+Nous avons comparé des variantes sur la validation, avec des variables connues au moment de la commande. Les taux de retard passés n'utilisent que les mois précédents.
+
+| Variante | ROC-AUC | Précision quand le rappel vaut 0,80 |
+|---|---|---|
+| Modèle retenu | 0,754 | 0,633 |
+| Arbres plus simples | 0,754 | 0,630 |
+| Arbres plus profonds | 0,754 | 0,635 |
+| + taille de la commande | 0,752 | 0,626 |
+| + retards passés par pays et région | 0,753 | 0,629 |
+| + toutes ces variables | 0,751 | 0,625 |
+
+Aucune variante n'apporte de gain net : les écarts sont de quelques millièmes. Nous gardons donc le modèle le plus simple à expliquer, celui de départ.
+
+Sur le test, aucun seuil n'atteint C2 non plus. Avec un rappel de 0,80, la précision ne dépasse pas 0,663. Avec une précision de 0,70, le rappel ne dépasse pas 0,735.
+
+![Précision et rappel du modèle sur le test, avec la zone demandée par C2](resultats/rappel_precision.png)
+
+### Ce que contiennent les données
+
+| Mode d'envoi | Délai promis | Délai réel (entraînement) | Taux de retard | ROC-AUC dans ce mode (test) |
+|---|---|---|---|---|
+| First Class | 1 jour | toujours 2 jours | 96 % | 0,88 |
+| Same Day, avant midi | 0 jour | 0 jour | 0 % | 0,99 (matin et après-midi) |
+| Same Day, après midi | 0 jour | 1 jour | 97 % | |
+| Second Class | 2 jours | 2 à 6 jours, environ 20 % chacun | 77 % | 0,55 |
+| Standard Class | 4 jours | 2 à 6 jours, environ 20 % chacun | 38 % | 0,53 |
+
+Un ROC-AUC de 0,50 correspond au hasard. En Second Class et Standard Class, le modèle ne sait presque pas dire quelle commande sera en retard : le délai réel est réparti également entre 2 et 6 jours, sans lien visible avec nos variables. Une telle régularité est étonnante pour de vraies livraisons, et elle suggère que cette partie du jeu est simulée.
+
+Pour trouver 80 % des retards, il faut signaler une partie des commandes Standard Class, presque au hasard. Si les retards étaient totalement imprévisibles à l'intérieur de chaque mode, la précision attendue serait de 0,648 pour ce rappel. Notre modèle atteint 0,663, à peine mieux. **Avec ces données et sans fuite, le seuil de 0,70 nous paraît hors de portée.**
+
+Ajouter le délai réel ou le statut de livraison donnerait un score presque parfait, mais le modèle serait inutilisable : ces informations n'existent pas encore quand le planificateur décide.
+
+## 7. Application
+
+- **API (FastAPI)** : `/v1/predict` pour une commande, `/v1/predict/batch` pour 500 au maximum, `/v1/decisions` pour garder les choix du planificateur. Une clé est obligatoire (401 sans clé). Toute colonne inconnue ou interdite est refusée (422).
+- **Explication** : chaque prédiction donne les trois éléments les plus influents.
+- **Interface (Streamlit)** : import du CSV du jour, liste triée par risque, boutons accepter et refuser.
+- **Tests** : 34 tests automatiques, sans le vrai CSV. GitHub Actions les relance à chaque pull request, construit l'image Docker et vérifie que l'API répond.
+- **Déploiement** : Docker Compose, voir [deploiement.md](deploiement.md).
+
+![Interface avec le modèle entraîné et des commandes d'exemple inventées](captures/interface.png)
+
+## 8. Limites et suites
+
+- Les données datent de 2015 à 2018 et viennent d'une seule entreprise. Elles semblent en partie simulées.
+- Il manque le transporteur, la météo et la charge de l'entrepôt. Ce sont les premières informations à collecter pour améliorer le modèle.
+- Le modèle ne remplace pas la décision du planificateur et ne doit pas servir à écarter un client ou une région.
+- Les coûts de 15 € et 4 € sont à vérifier avec le métier, car ils décident du seuil.
+- L'assistant sur les procédures (bonus RAG, critère C5) n'est pas encore réalisé.
+
+## 9. Refaire les mesures
+
+```bash
+dvc repro                          # entraînement et mesures : models/metrics.json
+python -m livrai.train --modele logreg     # remplace models/ : relancer ensuite python -m livrai.train
+python src/essais_modele.py        # section 6 : docs/resultats/
+```

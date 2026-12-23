@@ -39,7 +39,7 @@ python -m livrai.train --modele logreg     # régression logistique
 mlflow ui --backend-store-uri sqlite:///mlflow.db     # comparer les runs : http://localhost:5000
 ```
 
-Chaque entraînement remplace le contenu de `models/` : terminer par le modèle à servir. `models/metrics.json` donne les mesures sur le test, les deux baselines et les critères C1 à C3. `python src/baseline.py` recalcule les baselines seules.
+Chaque entraînement remplace le contenu de `models/` : terminer par le modèle à servir. `models/metrics.json` donne les mesures sur le test, les deux baselines et les critères C1 à C3. `python src/baseline.py` recalcule les baselines seules. `python src/essais_modele.py` refait les essais d'amélioration et la figure du [rapport](docs/rapport.md).
 
 ## Lancer
 
@@ -67,7 +67,7 @@ L'interface accepte `exemples/commandes_du_jour.csv` (données inventées). Dép
 ## Tester
 
 ```bash
-ruff check livrai tests ui
+ruff check livrai tests ui src
 pytest                                     # sans le vrai CSV
 ```
 
@@ -77,8 +77,8 @@ pytest                                     # sans le vrai CSV
 livrai/     config, data (préparation), metrics (coût, seuil, critères), train, tracking (MLflow),
             predict (action et explication), api/, client, bench (critère C4), demo (données inventées)
 ui/         interface Streamlit
-src/        script des baselines de la conception
-docs/       conception, déploiement, décisions (adr/)
+src/        scripts d'analyse : baselines de la conception, essais d'amélioration du modèle
+docs/       conception, rapport, déploiement, décisions (adr/), résultats des essais
 ```
 
 Données : Constante, F., Silva, F., Pereira, A. (2019). *DataCo SMART SUPPLY CHAIN FOR BIG DATA ANALYSIS*. Mendeley Data, V5. doi:10.17632/8gx2fvg2k6.5 – licence CC BY 4.0.
