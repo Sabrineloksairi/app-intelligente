@@ -1,14 +1,15 @@
 {
   "modele": "qwen2.5:3b",
   "embedding": "qwen3-embedding:0.6b",
-  "correctes": 15,
+  "correctes": 19,
   "total": 20,
-  "C5": false,
-  "hors_corpus_refusees": 5,
+  "controle_automatique_16_sur_20": true,
+  "hors_corpus_refusees": 4,
   "questions": [
     {
-      "question": "À quelle heure au plus tard transmet-on la liste des modes d'envoi à l'entrepôt ?",
-      "reponse": "La liste définitive des modes d'envoi est transmise à l'entrepôt avant 8 h 15, conformément à la procédure prévue dans la procédure de préparation du matin.",
+      "question": "À quelle heure le planificateur ouvre-t-il la liste des commandes du jour ?",
+      "reponse": "Le planificateur des expéditions ouvre la liste des commandes du jour à 7 h 30.",
+      "extrait": "",
       "sources": [
         "procedure_preparation_du_matin.md"
       ],
@@ -16,21 +17,25 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 12.7
+      "secondes": 11.9
     },
     {
-      "question": "Faut-il justifier le refus d'une action proposée par LivrAI ?",
-      "reponse": "Je ne trouve pas la réponse dans les procédures.",
-      "sources": [],
+      "question": "Quelles commandes le planificateur traite-t-il en premier dans LivrAI ?",
+      "reponse": "Le planificateur traite d'abord les commandes « prévenir le client », puis les commandes « prioriser ». Les autres commandes sont traitées ultérieurement.",
+      "extrait": "",
+      "sources": [
+        "procedure_preparation_du_matin.md"
+      ],
       "source_attendue": "procedure_preparation_du_matin.md",
-      "bonne_source": false,
-      "faits_presents": false,
-      "correcte": false,
-      "secondes": 8.8
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 13.1
     },
     {
-      "question": "Quel est le délai promis pour un envoi Standard Class ?",
-      "reponse": "Le délai promis pour un envoi Standard Class est 4 jours.",
+      "question": "Que propose-t-on à un client qui veut du Same Day à midi ?",
+      "reponse": "Si un client veut du Same Day à midi, et que la commande est de moins de 10 kg et de moins de 30 kg, on propose le service Same Day. Si la commande dépasse ces critères, on propose le service First Class, qui est livré en 1 jour.",
+      "extrait": "",
       "sources": [
         "modes_envoi.md"
       ],
@@ -38,21 +43,25 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 8.1
+      "secondes": 13.1
     },
     {
-      "question": "Un colis de 15 kg peut-il partir en Same Day ?",
-      "reponse": "Je ne trouve pas la réponse dans les procédures.",
-      "sources": [],
+      "question": "Le client paie-t-il un supplément si l'on remplace Same Day par First Class ?",
+      "reponse": "Non, le client ne paie jamais le supplément lors d'un surclassement. Selon la procédure de surclassement, une commande Same Day passe en First Class sans supplément, car le client ne paie jamais le supplément pour un surclassement.",
+      "extrait": "",
+      "sources": [
+        "procedure_surclassement.md"
+      ],
       "source_attendue": "modes_envoi.md",
       "bonne_source": false,
-      "faits_presents": false,
+      "faits_presents": true,
       "correcte": false,
-      "secondes": 66.4
+      "secondes": 13.2
     },
     {
-      "question": "Dans quel mode passe une commande Standard Class que l'on surclasse ?",
-      "reponse": "Une commande Standard Class passe en Second Class lors du surclassement. Je ne trouve pas la réponse dans les autres procédures fournies.",
+      "question": "Le client paie-t-il quelque chose quand sa commande est surclassée ?",
+      "reponse": "Le client ne paie jamais le supplément lorsqu'une commande est surclasse. La procédure précise que le surclassement ne change pas le mode d'envoi payé par le client.",
+      "extrait": "",
       "sources": [
         "procedure_surclassement.md"
       ],
@@ -60,23 +69,12 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 8.2
+      "secondes": 12.6
     },
     {
-      "question": "Qui doit donner son accord pour surclasser 25 commandes un jour normal ?",
-      "reponse": "Le surclassement peut être effectué par le planificateur seul jusqu'à 20 commandes par jour. Au-delà de cette limite, il demande l'accord du responsable logistique.",
-      "sources": [
-        "procedure_surclassement.md"
-      ],
-      "source_attendue": "procedure_surclassement.md",
-      "bonne_source": true,
-      "faits_presents": true,
-      "correcte": true,
-      "secondes": 11.7
-    },
-    {
-      "question": "En combien de temps un bac orange doit-il être préparé ?",
-      "reponse": "Un bac orange doit être préparé dans l'heure qui suit après avoir été identifié comme une commande prioritaire. ",
+      "question": "Une commande prioritaire change-t-elle de mode d'envoi ?",
+      "reponse": "Une commande prioritaire ne change pas de mode d'envoi. Elle garde son mode d'envoi initial, mais est préparée avant les autres. Elle est simplement marquée avec une étiquette orange et placée sur le quai 2.",
+      "extrait": "",
       "sources": [
         "procedure_priorisation.md"
       ],
@@ -84,11 +82,25 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 8.2
+      "secondes": 12.2
     },
     {
-      "question": "Combien de temps après la décision du planificateur le client doit-il être prévenu, au maximum ?",
-      "reponse": "Le client doit être prévenu au maximum 2 heures après la décision du planificateur. C'est la durée maximale indiquée dans la procédure de prévention du client, qui stipule que le message part au plus tard 2 heures après la décision du planificateur.",
+      "question": "Qui choisit l'ordre de préparation quand il y a trop de bacs orange ?",
+      "reponse": "Quand il y a trop de bacs orange, le chef d'entrepôt choisit l'ordre de préparation. Selon la procédure de priorisation, si le nombre de bacs orange dépasse 30, la priorité n'a plus d'effet et le chef d'entrepôt prend en compte d'autres facteurs pour déterminer l'ordre de préparation.",
+      "extrait": "",
+      "sources": [
+        "procedure_priorisation.md"
+      ],
+      "source_attendue": "procedure_priorisation.md",
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 19.0
+    },
+    {
+      "question": "Qui envoie le message de retard au client ?",
+      "reponse": "Le service client envoie le message de retard au client, jamais le système.",
+      "extrait": "",
       "sources": [
         "procedure_prevenir_client.md"
       ],
@@ -96,21 +108,25 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 15.5
+      "secondes": 6.7
     },
     {
-      "question": "Peut-on promettre un remboursement dans le message de retard ?",
-      "reponse": "Je ne trouve pas la réponse dans les procédures.",
-      "sources": [],
+      "question": "Que se passe-t-il si le client ne répond pas au message de retard ?",
+      "reponse": "Si le client ne répond pas au message de retard dans les 24 heures, la commande suit son cours. Le service client ne peut alors pas promettre de remboursement et ne peut pas résoudre la situation de manière proactive.",
+      "extrait": "",
+      "sources": [
+        "procedure_prevenir_client.md"
+      ],
       "source_attendue": "procedure_prevenir_client.md",
-      "bonne_source": false,
-      "faits_presents": false,
-      "correcte": false,
-      "secondes": 8.9
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 9.6
     },
     {
-      "question": "Combien de bons d'achat un même client peut-il recevoir en un an ?",
-      "reponse": "Un client ne reçoit pas plus de trois bons d'achat par an.",
+      "question": "Dans quel délai le client doit-il demander le remboursement des frais de port ?",
+      "reponse": "Le client doit demander le remboursement des frais de port dans les 14 jours après la livraison. Une fois la demande formulée, le remboursement est versé sous 5 jours ouvrés, sur le moyen de paiement d'origine.",
+      "extrait": "",
       "sources": [
         "procedure_remboursement.md"
       ],
@@ -118,21 +134,12 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 8.7
+      "secondes": 11.8
     },
     {
-      "question": "Peut-on cumuler un bon d'achat et le remboursement des frais de port ?",
-      "reponse": "Je ne trouve pas la réponse dans les procédures.",
-      "sources": [],
-      "source_attendue": "procedure_remboursement.md",
-      "bonne_source": false,
-      "faits_presents": false,
-      "correcte": false,
-      "secondes": 8.3
-    },
-    {
-      "question": "Que se passe-t-il si un colis est toujours bloqué 3 jours après l'ouverture du ticket ?",
-      "reponse": "Si un colis est toujours bloqué 3 jours après l'ouverture du ticket, une nouvelle commande est expédiée en First Class, sans frais pour le client. Le service logistique suit alors la procédure décrite dans la procédure de colis bloqué, en ouvrant un nouveau ticket chez le transporteur et en contactant le responsable de compte du transporteur si nécessaire.",
+      "question": "Au bout de combien de temps un colis Standard Class sans mouvement est-il considéré comme bloqué ?",
+      "reponse": "Un colis Standard Class est considéré comme bloqué si son suivi n'a pas changé depuis 4 jours. Cependant, pour les modes d'envoi First Class et Same Day, ce délai est de 12 heures et 48 heures respectivement.",
+      "extrait": "",
       "sources": [
         "procedure_colis_bloque.md"
       ],
@@ -140,11 +147,25 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 19.0
+      "secondes": 11.0
     },
     {
-      "question": "Qui déclare officiellement qu'un colis est perdu ?",
-      "reponse": "Le responsable logistique déclare officiellement qu'un colis est perdu après 10 jours sans mouvement. Cette déclaration est suivie par une proposition de remboursement ou d'un nouvel envoi pour le client, et l'entreprise réclame ensuite une indemnité au transporteur.",
+      "question": "De quoi a-t-on besoin pour ouvrir un ticket chez le transporteur ?",
+      "reponse": "Pour ouvrir un ticket chez le transporteur, on a besoin du numéro de suivi du colis. Cette information est nécessaire pour identifier précisément le colis concerné et le faire suivre par le transporteur.",
+      "extrait": "",
+      "sources": [
+        "procedure_colis_bloque.md"
+      ],
+      "source_attendue": "procedure_colis_bloque.md",
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 12.3
+    },
+    {
+      "question": "Quels choix a le client si son colis est perdu ?",
+      "reponse": "Si son colis est perdu, le client choisit entre un nouvel envoi et un remboursement complet. L'entreprise réclame ensuite une indemnité au transporteur, dans un délai de 21 jours après la déclaration de perte. Le dossier contient généralement la facture, le numéro de suivi et la preuve de dépôt.",
+      "extrait": "",
       "sources": [
         "procedure_colis_perdu.md"
       ],
@@ -152,23 +173,12 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 14.0
+      "secondes": 13.3
     },
     {
-      "question": "Dans quel délai réclamer l'indemnité au transporteur pour un colis perdu ?",
-      "reponse": "L'entreprise réclame l'indemnité au transporteur dans un délai de 21 jours après la déclaration de perte du colis. Cette procédure est décrite dans la procédure de colis perdu.",
-      "sources": [
-        "procedure_colis_perdu.md"
-      ],
-      "source_attendue": "procedure_colis_perdu.md",
-      "bonne_source": true,
-      "faits_presents": true,
-      "correcte": true,
-      "secondes": 11.9
-    },
-    {
-      "question": "Combien de jours le client a-t-il pour signaler un produit abîmé à la livraison ?",
-      "reponse": "Le client a 3 jours après la livraison pour signaler un produit abîmé à la livraison. Selon la procédure fournie dans le document procedure_colis_endommage.md, le client doit signaler le dommage dans les 3 jours après la livraison, avec deux photos au moins : une du colis et une du produit.",
+      "question": "Que fait-on si un produit endommagé n'est plus en stock ?",
+      "reponse": "Si un produit endommagé n'est plus en stock, il est remboursé. Le service client répond dans la journée et rembourse le client si le stock du produit abîmé ne permet pas de le remplacer.",
+      "extrait": "",
       "sources": [
         "procedure_colis_endommage.md"
       ],
@@ -176,11 +186,12 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 18.3
+      "secondes": 9.4
     },
     {
-      "question": "À quel quai arrivent les retours ?",
-      "reponse": "Les retours arrivent au quai 5.",
+      "question": "Le client peut-il renvoyer un produit sans son emballage d'origine ?",
+      "reponse": "Non",
+      "extrait": "Le produit doit être dans son emballage d'origine.",
       "sources": [
         "procedure_retour.md"
       ],
@@ -188,11 +199,25 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 5.0
+      "secondes": 15.9
     },
     {
-      "question": "Combien d'exemplaires de la facture commerciale faut-il hors de l'Union européenne ?",
-      "reponse": "Hors de l'Union européenne, un envoi part avec une facture commerciale en trois exemplaires.",
+      "question": "Reprend-on un article de pêche déjà ouvert ?",
+      "reponse": "Les articles de pêche déjà ouverts ne sont pas repris. Selon la procédure de retour, ils ne sont donc pas acceptés.",
+      "extrait": "",
+      "sources": [
+        "procedure_retour.md"
+      ],
+      "source_attendue": "procedure_retour.md",
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 6.3
+    },
+    {
+      "question": "Le client paie-t-il les droits de douane pour une commande de 200 euros ?",
+      "reponse": "Les droits de douane sont payés par le client, sauf pour les commandes de plus de 500 euros, où l'entreprise les prend en charge. Donc, pour une commande de 200 euros, le client ne paie pas les droits de douane.",
+      "extrait": "",
       "sources": [
         "procedure_douane.md"
       ],
@@ -200,23 +225,25 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 8.3
+      "secondes": 15.5
     },
     {
-      "question": "Pendant un pic d'activité, combien de commandes le planificateur peut-il surclasser par jour ?",
-      "reponse": "Pendant un pic d'activité, le planificateur peut surclasser jusqu'à 20 commandes par jour. Si le nombre de commandes dépasse cette limite, il doit obtenir l'accord du responsable logistique.",
+      "question": "Que faire si la douane retient un colis ?",
+      "reponse": "Si la douane retient un colis, l'agent logistique envoie les documents manquants sous 24 heures. Les droits de douane sont généralement payés par le client, sauf pour les commandes de plus de 500 euros, où l'entreprise les prend en charge.",
+      "extrait": "",
       "sources": [
-        "procedure_surclassement.md"
+        "procedure_douane.md"
       ],
-      "source_attendue": "plan_pics_activite.md",
-      "bonne_source": false,
-      "faits_presents": false,
-      "correcte": false,
-      "secondes": 14.2
+      "source_attendue": "procedure_douane.md",
+      "bonne_source": true,
+      "faits_presents": true,
+      "correcte": true,
+      "secondes": 14.5
     },
     {
-      "question": "Quels sont les horaires de la deuxième équipe pendant un pic d'activité ?",
-      "reponse": "Pendant un pic d'activité, la deuxième équipe de préparation travaille de 14 h à 21 h.",
+      "question": "Quel transporteur de secours utiliser pour l'Afrique en cas de tempête ?",
+      "reponse": "Rapid Colis",
+      "extrait": "En cas de grève ou de tempête, le responsable logistique choisit un transporteur de secours : Atlas Express pour l'Europe, Rapid Colis pour les autres marchés.",
       "sources": [
         "plan_pics_activite.md"
       ],
@@ -224,11 +251,12 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 8.3
+      "secondes": 15.0
     },
     {
-      "question": "À quel poste joindre le service client ?",
-      "reponse": "Le service client est attribué au poste 230, de 8 h à 19 h. En dehors de ces heures, les appels urgents sont transférés au responsable d'astreinte, poste 299.",
+      "question": "Peut-on joindre le service client à 20 h ?",
+      "reponse": "Non",
+      "extrait": "Service client : messages aux clients, bons d'achat, remboursements. Poste 230, de 8 h à 19 h. En dehors des heures du service client, les appels urgents vont au responsable d'astreinte, poste 299.",
       "sources": [
         "contacts_et_responsabilites.md"
       ],
@@ -236,39 +264,46 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 12.6
+      "secondes": 25.8
     }
   ],
   "hors_corpus": [
     {
-      "question": "Quelle est la capitale du Maroc ?",
+      "question": "Quel est le chiffre d'affaires de l'entreprise ?",
       "refusee": true,
       "reponse": "Je ne trouve pas la réponse dans les procédures.",
-      "sources": []
+      "sources": [],
+      "extrait": ""
     },
     {
-      "question": "Quel est le salaire du responsable logistique ?",
-      "refusee": true,
-      "reponse": "Je ne trouve pas la réponse dans les procédures.",
-      "sources": []
+      "question": "Peut-on livrer un colis le dimanche ?",
+      "refusee": false,
+      "reponse": "Non",
+      "sources": [
+        "modes_envoi.md"
+      ],
+      "extrait": "Les commandes Same Day sont acceptées jusqu'à 11 h 30. Après cette heure, le service client propose First Class au client, sans supplément. Same Day n'est proposé que pour les colis de moins de 10 kg. Les colis de plus de 30 kg partent toujours en Standard Class."
     },
     {
-      "question": "Combien coûte l'abonnement au transporteur Atlas Express ?",
+      "question": "Les chauffeurs doivent-ils porter un uniforme ?",
       "refusee": true,
       "reponse": "Je ne trouve pas la réponse dans les procédures.",
-      "sources": []
+      "sources": [],
+      "extrait": ""
     },
     {
-      "question": "Quel temps fera-t-il demain à Casablanca ?",
+      "question": "Comment faire une pizza ?",
       "refusee": true,
       "reponse": "Je ne trouve pas la réponse dans les procédures.",
-      "sources": []
+      "sources": [],
+      "extrait": ""
     },
     {
-      "question": "Comment changer le toner de l'imprimante ?",
+      "question": "Le client peut-il payer en trois fois ?",
       "refusee": true,
       "reponse": "Je ne trouve pas la réponse dans les procédures.",
-      "sources": []
+      "sources": [],
+      "extrait": ""
     }
   ]
 }

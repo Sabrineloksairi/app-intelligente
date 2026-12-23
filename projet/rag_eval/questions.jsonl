@@ -1,20 +1,20 @@
-{"question": "À quelle heure au plus tard transmet-on la liste des modes d'envoi à l'entrepôt ?", "source": "procedure_preparation_du_matin.md", "attendu": ["8 ?h ?15"]}
-{"question": "Faut-il justifier le refus d'une action proposée par LivrAI ?", "source": "procedure_preparation_du_matin.md", "attendu": ["\\bnon\\b|pas besoin|n'est pas nécessaire", "!^oui"]}
-{"question": "Quel est le délai promis pour un envoi Standard Class ?", "source": "modes_envoi.md", "attendu": ["4 jours|quatre jours"]}
-{"question": "Un colis de 15 kg peut-il partir en Same Day ?", "source": "modes_envoi.md", "attendu": ["\\bnon\\b|ne peut pas|moins de 10", "!^oui"]}
-{"question": "Dans quel mode passe une commande Standard Class que l'on surclasse ?", "source": "procedure_surclassement.md", "attendu": ["second class"]}
-{"question": "Qui doit donner son accord pour surclasser 25 commandes un jour normal ?", "source": "procedure_surclassement.md", "attendu": ["responsable logistique"]}
-{"question": "En combien de temps un bac orange doit-il être préparé ?", "source": "procedure_priorisation.md", "attendu": ["heure"]}
-{"question": "Combien de temps après la décision du planificateur le client doit-il être prévenu, au maximum ?", "source": "procedure_prevenir_client.md", "attendu": ["2 heures|deux heures"]}
-{"question": "Peut-on promettre un remboursement dans le message de retard ?", "source": "procedure_prevenir_client.md", "attendu": ["\\bnon\\b|ne promet|ne peut pas|jamais|ne faut pas", "!^oui"]}
-{"question": "Combien de bons d'achat un même client peut-il recevoir en un an ?", "source": "procedure_remboursement.md", "attendu": ["trois|3"]}
-{"question": "Peut-on cumuler un bon d'achat et le remboursement des frais de port ?", "source": "procedure_remboursement.md", "attendu": ["\\bnon\\b|ne se cumulent pas|ne peu\\w+ pas", "!^oui"]}
-{"question": "Que se passe-t-il si un colis est toujours bloqué 3 jours après l'ouverture du ticket ?", "source": "procedure_colis_bloque.md", "attendu": ["nouvelle commande", "first class"]}
-{"question": "Qui déclare officiellement qu'un colis est perdu ?", "source": "procedure_colis_perdu.md", "attendu": ["responsable logistique"]}
-{"question": "Dans quel délai réclamer l'indemnité au transporteur pour un colis perdu ?", "source": "procedure_colis_perdu.md", "attendu": ["21 jours|vingt et un jours"]}
-{"question": "Combien de jours le client a-t-il pour signaler un produit abîmé à la livraison ?", "source": "procedure_colis_endommage.md", "attendu": ["3 jours|trois jours"]}
-{"question": "À quel quai arrivent les retours ?", "source": "procedure_retour.md", "attendu": ["quai 5"]}
-{"question": "Combien d'exemplaires de la facture commerciale faut-il hors de l'Union européenne ?", "source": "procedure_douane.md", "attendu": ["trois|3"]}
-{"question": "Pendant un pic d'activité, combien de commandes le planificateur peut-il surclasser par jour ?", "source": "plan_pics_activite.md", "attendu": ["35"]}
-{"question": "Quels sont les horaires de la deuxième équipe pendant un pic d'activité ?", "source": "plan_pics_activite.md", "attendu": ["14 ?h", "21 ?h"]}
-{"question": "À quel poste joindre le service client ?", "source": "contacts_et_responsabilites.md", "attendu": ["230"]}
+{"question": "À quelle heure le planificateur ouvre-t-il la liste des commandes du jour ?", "source": "procedure_preparation_du_matin.md", "attendu": ["7 ?h ?30"]}
+{"question": "Quelles commandes le planificateur traite-t-il en premier dans LivrAI ?", "source": "procedure_preparation_du_matin.md", "attendu": ["prévenir le client"]}
+{"question": "Que propose-t-on à un client qui veut du Same Day à midi ?", "source": "modes_envoi.md", "attendu": ["first class"]}
+{"question": "Le client paie-t-il un supplément si l'on remplace Same Day par First Class ?", "source": "modes_envoi.md", "attendu": ["\\bnon\\b|sans supplément|ne paie pas", "!^oui"]}
+{"question": "Le client paie-t-il quelque chose quand sa commande est surclassée ?", "source": "procedure_surclassement.md", "attendu": ["\\bnon\\b|ne paie jamais|ne paie pas", "!^oui"]}
+{"question": "Une commande prioritaire change-t-elle de mode d'envoi ?", "source": "procedure_priorisation.md", "attendu": ["\\bnon\\b|garde son mode|ne change pas", "!^oui"]}
+{"question": "Qui choisit l'ordre de préparation quand il y a trop de bacs orange ?", "source": "procedure_priorisation.md", "attendu": ["chef d'entrepôt"]}
+{"question": "Qui envoie le message de retard au client ?", "source": "procedure_prevenir_client.md", "attendu": ["service client"]}
+{"question": "Que se passe-t-il si le client ne répond pas au message de retard ?", "source": "procedure_prevenir_client.md", "attendu": ["suit son cours"]}
+{"question": "Dans quel délai le client doit-il demander le remboursement des frais de port ?", "source": "procedure_remboursement.md", "attendu": ["14 jours|quatorze jours"]}
+{"question": "Au bout de combien de temps un colis Standard Class sans mouvement est-il considéré comme bloqué ?", "source": "procedure_colis_bloque.md", "attendu": ["48 h"]}
+{"question": "De quoi a-t-on besoin pour ouvrir un ticket chez le transporteur ?", "source": "procedure_colis_bloque.md", "attendu": ["numéro de suivi"]}
+{"question": "Quels choix a le client si son colis est perdu ?", "source": "procedure_colis_perdu.md", "attendu": ["nouvel envoi", "remboursement"]}
+{"question": "Que fait-on si un produit endommagé n'est plus en stock ?", "source": "procedure_colis_endommage.md", "attendu": ["rembours"]}
+{"question": "Le client peut-il renvoyer un produit sans son emballage d'origine ?", "source": "procedure_retour.md", "attendu": ["\\bnon\\b|ne peut pas|ne peuvent pas|n'est pas|ne sont pas|doit être dans son emballage", "!^oui"]}
+{"question": "Reprend-on un article de pêche déjà ouvert ?", "source": "procedure_retour.md", "attendu": ["\\bnon\\b|ne peut pas|ne peuvent pas|n'est pas|ne sont pas|ne reprend pas", "!^oui"]}
+{"question": "Le client paie-t-il les droits de douane pour une commande de 200 euros ?", "source": "procedure_douane.md", "attendu": ["\\boui\\b|payés par le client|client paie", "!^non"]}
+{"question": "Que faire si la douane retient un colis ?", "source": "procedure_douane.md", "attendu": ["documents", "24 h"]}
+{"question": "Quel transporteur de secours utiliser pour l'Afrique en cas de tempête ?", "source": "plan_pics_activite.md", "attendu": ["rapid colis"]}
+{"question": "Peut-on joindre le service client à 20 h ?", "source": "contacts_et_responsabilites.md", "attendu": ["\\bnon\\b|ne peut pas|ne peuvent pas|n'est pas|ne sont pas|8 h à 19 h", "!^oui"]}

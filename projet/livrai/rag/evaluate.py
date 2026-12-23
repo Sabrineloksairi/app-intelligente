@@ -1,7 +1,8 @@
 """Mesure du critère C5 : au moins 16 bonnes réponses sur 20 avec la bonne source, aucune réponse sans source.
 
 Une réponse compte si elle cite le bon document ET contient les faits attendus. Ce contrôle automatique
-peut se tromper : relire les réponses dans docs/resultats/rag.json.
+laisse passer des réponses fausses : la note de C5 est celle de la relecture à la main de
+docs/resultats/rag.json (voir la section 8 du rapport).
 
 Usage : python -m livrai.rag.evaluate                 les 20 questions de C5, puis les questions hors corpus
         python -m livrai.rag.evaluate --jeu reglage   les questions de réglage, sans rien écrire
@@ -34,13 +35,14 @@ def faits_presents(reponse: str, attendu: list[str]) -> bool:
 def juger(q: dict, rep: Reponse) -> dict:
     source = q["source"] in rep.sources
     faits = faits_presents(rep.reponse, q["attendu"])
-    return {"question": q["question"], "reponse": rep.reponse, "sources": rep.sources,
+    return {"question": q["question"], "reponse": rep.reponse, "extrait": rep.extrait, "sources": rep.sources,
             "source_attendue": q["source"], "bonne_source": source, "faits_presents": faits,
             "correcte": source and faits}
 
 
 def afficher(ok: bool, question: str, rep: Reponse) -> None:
-    print(f"{'OK ' if ok else 'NON'} {question}\n      {rep.reponse}  {rep.sources}", flush=True)
+    print("OK " if ok else "NON", question, flush=True)
+    print(f"      {rep.reponse}  {rep.sources}\n      > {rep.extrait}", flush=True)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -67,7 +69,7 @@ def main(argv: list[str] | None = None) -> int:
         afficher(not rep.sources, "(hors corpus) " + q["question"], rep)
     SORTIE.write_text(json.dumps({
         "modele": s.llm_model, "embedding": s.embed_model, "correctes": bonnes, "total": len(lignes),
-        "C5": bonnes >= 16, "hors_corpus_refusees": sum(h["refusee"] for h in hors),
+        "controle_automatique_16_sur_20": bonnes >= 16, "hors_corpus_refusees": sum(h["refusee"] for h in hors),
         "questions": lignes, "hors_corpus": hors}, ensure_ascii=False, indent=2), "utf-8")
     return 0 if bonnes >= 16 else 1
 

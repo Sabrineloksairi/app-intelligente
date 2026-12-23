@@ -129,6 +129,8 @@ with onglet_aide:
             rep = appeler(api.question, texte)
         if rep:
             st.info(rep["reponse"])
+            if rep["extrait"]:
+                st.markdown("> " + rep["extrait"].replace("\n", " "))
             st.caption("Sources : " + (", ".join(rep["sources"]) or "aucune"))
             if rep["sources"]:
                 st.caption("L'assistant peut se tromper : vérifiez dans le document cité.")

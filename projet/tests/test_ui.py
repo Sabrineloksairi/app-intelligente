@@ -49,10 +49,11 @@ def test_erreur_de_cle_affichee(ui, monkeypatch):
 
 
 def test_question_sur_une_procedure(ui, monkeypatch):
-    rep = {"reponse": "30 jours.", "sources": ["procedure_retour.md"]}
+    rep = {"reponse": "30 jours.", "sources": ["procedure_retour.md"], "extrait": "Le client a 30 jours."}
     monkeypatch.setattr(LivraiClient, "question", lambda self, q: rep)
     at = ui.run()
     next(t for t in at.text_input if "procédure" in t.label).input("Quel délai de retour ?")
     next(b for b in at.button if b.label == "Demander").click().run()
     assert at.info[0].value == "30 jours."
+    assert any("Le client a 30 jours." in m.value for m in at.markdown)
     assert any("procedure_retour.md" in c.value for c in at.caption)

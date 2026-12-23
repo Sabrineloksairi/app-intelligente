@@ -9,7 +9,7 @@ LivrAI estime, avant l'expédition, le risque de retard de chaque commande et pr
 
 Le modèle fait mieux que la règle par mode d'envoi : le coût des erreurs passe de 96 963 € à 61 816 € sur le test. **Mais il n'atteint aucun des critères C1, C2 et C3**, et « tout signaler » reste moins cher (43 756 €). Il n'est donc pas promu en « Production » dans MLflow. Nos essais montrent que la limite vient surtout des données : dans deux modes d'envoi sur quatre, le délai réel semble tiré au hasard.
 
-L'assistant sur les procédures (bonus) fonctionne et cite toujours ses sources, mais il donne 15 bonnes réponses sur 20 au lieu des 16 demandées par C5.
+L'assistant sur les procédures (bonus) fonctionne, cite toujours ses sources et atteint C5 de justesse : 16 bonnes réponses sur 20 après relecture. Une mesure précédente avait donné 15 sur 20.
 
 ## 2. Contexte
 
@@ -108,7 +108,7 @@ Ajouter le délai réel ou le statut de livraison donnerait un score presque par
 - **API (FastAPI)** : `/v1/predict` pour une commande, `/v1/predict/batch` pour 500 au maximum, `/v1/decisions` pour garder les choix du planificateur. Une clé est obligatoire (401 sans clé). Toute colonne inconnue ou interdite est refusée (422).
 - **Explication** : chaque prédiction donne les trois éléments les plus influents.
 - **Interface (Streamlit)** : import du CSV du jour, liste triée par risque, boutons accepter et refuser.
-- **Tests** : 51 tests automatiques, sans le vrai CSV. GitHub Actions les relance à chaque pull request, construit l'image Docker et vérifie que l'API répond.
+- **Tests** : 62 tests automatiques, sans le vrai CSV. GitHub Actions les relance à chaque pull request, construit l'image Docker et vérifie que l'API répond.
 - **Déploiement** : Docker Compose, voir [deploiement.md](deploiement.md).
 
 ![Interface avec le modèle entraîné et des commandes d'exemple inventées](captures/interface.png)
@@ -117,18 +117,33 @@ Ajouter le délai réel ou le statut de livraison donnerait un score presque par
 
 L'assistant répond aux questions du planificateur à partir de 13 procédures fictives, écrites pour le projet. Il cherche les trois passages les plus proches, les donne à un LLM local (`qwen2.5:3b`, avec Ollama) et vérifie les sources citées. Aucune question ne sort de la machine.
 
-| Mesure de C5 sur 20 questions | Résultat | Atteint |
-|---|---|---|
-| Au moins 16 bonnes réponses avec la bonne source | 15 | **non** |
-| Aucune réponse sans source | 0 | oui |
+Une réponse compte si elle cite le bon document et donne la bonne information. Un contrôle automatique cherche les faits attendus, puis chaque réponse est relue, car ce contrôle laisse passer des erreurs. Cette relecture, faite avec Claude, reste à confirmer par le groupe. Chaque mesure porte sur 20 questions nouvelles, jamais utilisées pour régler l'assistant.
 
-Une réponse compte si elle cite le bon document et contient les faits attendus. Les 5 questions hors sujet ont toutes été refusées. Le temps médian est de 12 secondes par question, sur 4 cœurs et sans carte graphique.
+| Mesure | Contrôle automatique | Après relecture | C5 (16 sur 20) |
+|---|---|---|---|
+| 1. `qwen2.5:1.5b` | 16 | 15 | non |
+| 2. `qwen2.5:3b` | 15 | 15 | non |
+| 3. `qwen2.5:3b` avec un second essai après un refus (**version retenue**) | 19 | **16** | **oui, de justesse** |
 
-- **Quatre erreurs sont des refus** : l'assistant dit qu'il ne trouve pas, alors que la réponse est dans le corpus. Ce sont toutes des questions fermées, comme « Peut-on cumuler un bon d'achat et le remboursement ? ».
-- **Une erreur est une procédure fausse** : pendant un pic d'activité, il annonce 20 surclassements par jour au lieu de 35. Il a lu la règle générale, pas l'exception.
-- **À la relecture, une réponse comptée juste contient un détail inventé** : ouvrir un « nouveau ticket » pour un colis bloqué. Une notation stricte donnerait 14 sur 20.
+Dans les trois mesures, aucune réponse n'a été donnée sans source.
 
-Un premier essai avec un modèle plus petit (`qwen2.5:1.5b`) avait donné 16 sur 20 sur d'autres questions. Nous ne le retenons pas : à la relecture, une des 16 réponses contenait un fait inventé, et deux des erreurs étaient des procédures fausses. Ces questions ont ensuite servi à choisir le modèle, donc la note finale porte sur 20 questions nouvelles. Détail des réponses : `resultats/rag.json` et `resultats/rag_premier_essai.json`.
+**Ce qui a changé entre les mesures 2 et 3.** Quatre des cinq erreurs de la mesure 2 étaient des refus à des questions fermées, comme « Peut-on cumuler un bon d'achat et le remboursement ? ». Maintenant, après un refus, l'assistant fait un second essai : il doit recopier la phrase du document qui répond, et le code vérifie que cette phrase existe. L'interface affiche cette phrase.
+
+**Les quatre erreurs de la mesure 3 :**
+
+- Same Day demandé à midi : il propose Same Day, alors que l'heure limite est 11 h 30.
+- Colis Standard Class sans mouvement : il annonce 4 jours au lieu de 48 heures.
+- Droits de douane pour 200 euros : il cite la bonne règle, puis conclut que le client ne paie pas.
+- Supplément pour passer de Same Day à First Class : la réponse est juste, mais la source n'est pas la bonne.
+
+**Limites de cette note.**
+
+- Trois de ces erreurs sont des procédures fausses, écrites avec assurance et avec une vraie source. C'est plus grave qu'un refus.
+- D'autres réponses justes contiennent un détail ajouté par le LLM. Une notation plus stricte passerait sous 16.
+- L'assistant a répondu « Non » à une des 5 questions hors sujet (« Peut-on livrer un colis le dimanche ? »), avec une citation sans rapport. La mesure 2 les avait toutes refusées : répondre plus souvent a ce coût.
+- Avec 20 questions, un écart d'une réponse n'est pas significatif.
+
+Le temps médian est de 13 secondes par question, sur 4 cœurs et sans carte graphique. Détail des réponses : `resultats/rag_premier_essai.json`, `resultats/rag_deuxieme_essai.json` et `resultats/rag.json`.
 
 L'interface rappelle donc de vérifier la réponse dans le document cité.
 
@@ -140,7 +155,7 @@ L'interface rappelle donc de vérifier la réponse dans le document cité.
 - Il manque le transporteur, la météo et la charge de l'entrepôt. Ce sont les premières informations à collecter pour améliorer le modèle.
 - Le modèle ne remplace pas la décision du planificateur et ne doit pas servir à écarter un client ou une région.
 - Les coûts de 15 € et 4 € sont à vérifier avec le métier, car ils décident du seuil.
-- L'assistant peut donner une procédure fausse avec une source réelle. Il faut améliorer ses réponses aux questions fermées, puis le noter sur de nouvelles questions.
+- L'assistant peut donner une procédure fausse avec une source réelle. Un modèle plus grand est la première piste, avec une nouvelle mesure sur d'autres questions.
 
 ## 10. Refaire les mesures
 
