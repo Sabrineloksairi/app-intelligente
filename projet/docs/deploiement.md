@@ -34,7 +34,7 @@ Les ports ne sont ouverts que sur la machine elle-même. Pour un accès depuis l
 
 ## Sur une autre machine, sans le code
 
-1. Publier l'image, depuis `main` : `git tag livrai-v0.2.0`, puis `git push origin livrai-v0.2.0`. GitHub Actions teste le projet et envoie l'image sur `ghcr.io/<compte>/livrai:v0.2.0`. Les tags `v*` sont ceux des TP.
+1. Publier l'image, depuis `main` : `git tag livrai-v1.0`, puis `git push origin livrai-v1.0`. GitHub Actions teste le projet et envoie l'image sur `ghcr.io/<compte>/livrai:v1.0`. Le tag `v1.0` marque le rendu du projet : il lance les workflows des TP, mais ne publie pas l'image de LivrAI.
 2. Copier sur la machine `deploy/compose.yaml`, `deploy/.env.example` (renommé `.env`, avec une vraie clé), `models/`, et `corpus/` pour l'assistant.
 3. Si l'image est privée, se connecter d'abord avec `docker login ghcr.io`.
 4. Lancer `docker compose up -d`. Pour revenir en arrière, remettre l'ancienne version dans `LIVRAI_IMAGE` et relancer.

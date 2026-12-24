@@ -1,5 +1,5 @@
 # Intégration continue du projet LivrAI : lint, tests, puis image Docker testée avec un modèle de démonstration.
-# Un tag livrai-v* (livrai-v0.2.0...) publie en plus l'image sur ghcr.io. Les tags v* sont ceux des TP.
+# Un tag livrai-v* (livrai-v1.0...) publie en plus l'image sur ghcr.io. Les tags v* sont ceux des TP.
 name: ci-projet
 
 on:
