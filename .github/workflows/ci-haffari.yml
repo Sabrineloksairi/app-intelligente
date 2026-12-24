@@ -1,14 +1,13 @@
 # Intégration continue de MaintAI (TP7).
 # GitHub ne lit ce fichier qu'à la racine du dépôt : .github/workflows/ci-haffari.yml
 # À chaque push sur main et à chaque pull request : lint, entraînement, tests, image Docker.
-# À chaque tag v* (v0.5.0, v0.5.1...) : l'image est en plus publiée sur ghcr.io.
+# Les tags v* ne déclenchent plus ce workflow (TP terminé) : ils servent aux TP suivants.
 
 name: ci-haffari
 
 on:
   push:
     branches: [main]
-    tags: ["v*"]
   pull_request:
 
 defaults:
