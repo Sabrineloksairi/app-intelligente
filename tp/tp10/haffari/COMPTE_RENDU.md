@@ -225,7 +225,7 @@ La page `/docs` affiche la version 1.0.0 et la nouvelle route `/v1/explain` :
 
 ![Page /docs, version 1.0.0](captures/01_docs_version_1.0.0.png)
 
-Le tag `v1.0.0` et l'image publiée sur `ghcr.io` : à faire après la fusion de la pull request.
+Le tag et l'image publiée sur `ghcr.io` : dans le dépôt du groupe, `v1.0.0` est le tag de Sabrine. Le mien s'appelle `v1.0.0-haffari` ; il publie l'image `ghcr.io/sabrineloksairi/maintai-haffari-tp10:v1.0.0-haffari` avec le workflow `ci-haffari-tp10`.
 
 ## 5. Décision : l'ADR 009 « le seuil par le coût »
 
@@ -244,7 +244,7 @@ Voir `docs/adr/009-seuil-par-le-cout.md`. Seuil retenu : **0,15**. Sur 1 000 rel
 - Commits : starter, puis un commit par sprint, puis le compte rendu.
 - Pull request : https://github.com/Sabrineloksairi/app-intelligente/pull/19
 - CI : verte sur le commit `faa253f`, 10 vérifications sur 10 (dont `ci-haffari-tp10/test`, avec ses 133 tests, et `ci-haffari-tp10/image`).
-- Tag `v1.0.0` : après la fusion.
+- Tag : `v1.0.0-haffari` (voir la section 4).
 
 ![Pull request #19 : toutes les vérifications sont vertes](captures/03_ci_verte.png)
 
