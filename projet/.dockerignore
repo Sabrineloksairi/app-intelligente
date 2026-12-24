@@ -1,0 +1,17 @@
+# Lourd, local ou secret : n'entre jamais dans l'image
+.venv/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+.dvc/
+.env
+data/
+models/
+logs/
+index/
+corpus/
+rag_eval/
+mlflow.db
+mlruns/
+tests/
+docs/
