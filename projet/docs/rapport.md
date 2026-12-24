@@ -1,7 +1,7 @@
 # Rapport – LivrAI : prédiction de retard de livraison
 
-Groupe : Sabrine Loksairi, Aya Haffari, Mohamed Amine Farih, Yasser Rais · Sujet 7
-Mesures du 23/12/2026, modèle entraîné à 19 h 56 (UTC) · Version à relire par le groupe
+Groupe : Sabrine Loksairi, Aya Haffari, Mohamed Amine Farih, Yasser Rais, Abderrahmane Elfarouki · Sujet 7
+Mesures du 23/12/2026, modèle entraîné à 19 h 56 (UTC)
 
 ## 1. Résumé
 
@@ -110,6 +110,7 @@ Ajouter le délai réel ou le statut de livraison donnerait un score presque par
 - **Interface (Streamlit)** : import du CSV du jour, liste triée par risque, boutons accepter et refuser.
 - **Tests** : 64 tests automatiques, dont un test de non-régression du score. Un seul a besoin du vrai CSV : il est sauté en CI. GitHub Actions les relance à chaque pull request, construit l'image Docker et vérifie que l'API répond.
 - **Déploiement** : Docker Compose, voir [deploiement.md](deploiement.md).
+- **MLflow dans Docker** (`docker compose --profile suivi up`) : testé une fois le 24/12/2026. La page affiche les entraînements, leurs réglages et leurs mesures. Les fichiers des modèles n'y sont pas accessibles, car MLflow a enregistré leur chemin sur le PC ; pour les voir, lancer `mlflow ui` sur le PC.
 
 ![Interface avec le modèle entraîné et des commandes d'exemple inventées](captures/interface.png)
 
@@ -117,7 +118,7 @@ Ajouter le délai réel ou le statut de livraison donnerait un score presque par
 
 L'assistant répond aux questions du planificateur à partir de 13 procédures fictives, écrites pour le projet. Il cherche les trois passages les plus proches, les donne à un LLM local (`qwen2.5:3b`, avec Ollama) et vérifie les sources citées. Aucune question ne sort de la machine.
 
-Une réponse compte si elle cite le bon document et donne la bonne information. Un contrôle automatique cherche les faits attendus, puis chaque réponse est relue, car ce contrôle laisse passer des erreurs. Cette relecture, faite avec Claude, reste à confirmer par le groupe. Chaque mesure porte sur 20 questions nouvelles, jamais utilisées pour régler l'assistant.
+Une réponse compte si elle cite le bon document et donne la bonne information. Un contrôle automatique cherche les faits attendus, puis chaque réponse est relue, car ce contrôle laisse passer des erreurs. Cette relecture a été faite avec Claude, puis vérifiée par le groupe. Chaque mesure porte sur 20 questions nouvelles, jamais utilisées pour régler l'assistant.
 
 | Mesure | Contrôle automatique | Après relecture | C5 (16 sur 20) |
 |---|---|---|---|
@@ -139,11 +140,11 @@ Dans les trois mesures, aucune réponse n'a été donnée sans source.
 **Limites de cette note.**
 
 - Trois de ces erreurs sont des procédures fausses, écrites avec assurance et avec une vraie source. C'est plus grave qu'un refus.
-- D'autres réponses justes contiennent un détail ajouté par le LLM. Une notation plus stricte passerait sous 16.
+- D'autres réponses justes contiennent un détail ajouté par le LLM. Exemple, la question 9 (« Que se passe-t-il si le client ne répond pas au message de retard ? ») : la réponse dit bien que la commande suit son cours après 24 heures. Mais elle ajoute que le service client « ne peut alors pas promettre de remboursement et ne peut pas résoudre la situation de manière proactive », ce que la procédure ne dit pas pour ce cas. **Notée strictement, cette réponse serait fausse : la note serait de 15 sur 20 et C5 ne serait pas atteint.**
 - L'assistant a répondu « Non » à une des 5 questions hors sujet (« Peut-on livrer un colis le dimanche ? »), avec une citation sans rapport. La mesure 2 les avait toutes refusées : répondre plus souvent a ce coût.
 - Avec 20 questions, un écart d'une réponse n'est pas significatif.
 
-Le temps médian est de 13 secondes par question, sur 4 cœurs et sans carte graphique. Détail des réponses : `resultats/rag_premier_essai.json`, `resultats/rag_deuxieme_essai.json` et `resultats/rag.json`.
+Le temps médian est de 13 secondes par question, sur 4 cœurs et sans carte graphique. Détail des réponses : `resultats/rag_premier_essai.json`, `resultats/rag_deuxieme_essai.json` et `resultats/rag.json`. Dans ce dernier, `correctes` (19) est le contrôle automatique et `correctes_apres_relecture` (16) est la note retenue ; les quatre erreurs y sont marquées.
 
 L'interface rappelle donc de vérifier la réponse dans le document cité.
 

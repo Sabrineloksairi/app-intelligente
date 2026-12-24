@@ -1,6 +1,6 @@
 # Étude de conception – LivrAI : prédiction de retard de livraison
 
-Groupe : Sabrine Loksairi, Aya Haffari, Mohamed Amine Farih, Yasser Rais · Version : finale · Date : 03/12/2026
+Groupe : Sabrine Loksairi, Aya Haffari, Mohamed Amine Farih, Yasser Rais, Abderrahmane Elfarouki · Version : finale · Date : 03/12/2026
 
 Sujet n° 7 : *Prédiction de retard de livraison* (composant ML obligatoire). Assistant RAG optionnel (bonus) : *Procédures logistiques*.
 
@@ -70,24 +70,24 @@ Sujet n° 7 : *Prédiction de retard de livraison* (composant ML obligatoire). A
 
 ## 5. Métriques, baseline et critères d'acceptation
 
-Toutes les valeurs ci-dessous sont **mesurées** sur l'ensemble de **test chronologique** : 24 369 commandes passées du 01/07/2017 au 31/01/2018, dont 55,1 % en retard. Les règles sont apprises sur l'ensemble d'entraînement (125 200 commandes de 2015 à 2016).
+Toutes les valeurs ci-dessous sont **mesurées** sur l'ensemble de **test chronologique** : 24 369 lignes de commande passées du 01/07/2017 au 31/01/2018, dont 55,1 % en retard. Les règles sont apprises sur l'ensemble d'entraînement (125 200 lignes de commande de 2015 et 2016).
 
 - **Baselines et leurs résultats** :
 
-| Baseline | Comment on la calcule | Rappel | Précision | F2 | FN | FP | Coût métier (15 € × FN + 4 € × FP) | Commandes signalées |
+| Baseline | Comment on la calcule | Rappel | Précision | F2 | FN | FP | Coût métier (15 € × FN + 4 € × FP) | Lignes signalées |
 |---|---|---|---|---|---|---|---|---|
 | **B1 – « Majorité par mode d'envoi »** | Taux de retard par `Shipping Mode` sur l'entraînement (First Class 95,6 %, Second Class 76,9 %, Same Day 43,9 %, Standard Class 38,2 %). On prédit « retard » si ce taux dépasse 50 %. | 0,545 | 0,849 | 0,587 | 6 117 | 1 302 | **96 963 €** | 35 % |
-| **B2 – « Tout est en retard »** | On signale toutes les commandes. | 1,000 | 0,551 | 0,860 | 0 | 10 939 | **43 756 €** | 100 % |
+| **B2 – « Tout est en retard »** | On signale toutes les lignes de commande. | 1,000 | 0,551 | 0,860 | 0 | 10 939 | **43 756 €** | 100 % |
 
-  - **Constat** : comme un retard raté coûte environ 4 fois plus qu'une fausse alerte, la baseline triviale B2 a un coût plus faible que la règle B1. Mais **B2 n'est pas utilisable** : signaler 100 % des commandes revient à n'en prioriser aucune, et le planificateur ne peut pas traiter toutes les commandes chaque matin.
-  - Le modèle doit donc **battre B2 sur le coût, tout en signalant moins de commandes**.
+  - **Constat** : comme un retard raté coûte environ 4 fois plus qu'une fausse alerte, la baseline triviale B2 a un coût plus faible que la règle B1. Mais **B2 n'est pas utilisable** : signaler 100 % des lignes de commande revient à n'en prioriser aucune, et le planificateur ne peut pas traiter toutes les commandes chaque matin.
+  - Le modèle doit donc **battre B2 sur le coût, tout en signalant moins de lignes de commande**.
 - **Métrique principale et pourquoi** : le **coût métier total** sur l'ensemble de test, égal à 15 € × FN + 4 € × FP.
   - Cette métrique traduit directement le coût des erreurs défini en section 2.
   - L'accuracy n'est pas retenue : elle traite les deux erreurs de la même façon.
   - Le F2 n'est pas retenu comme métrique principale : il est maximisé en signalant tout (0,860 pour B2).
-  - Métriques suivies en complément : rappel, précision, F2, ROC-AUC et **taux de commandes signalées**.
+  - Métriques suivies en complément : rappel, précision, F2, ROC-AUC et **taux de lignes de commande signalées**.
 - **Critères d'acceptation** (une métrique, un nombre, un jeu de données, une condition) :
-  1. **C1** : **coût métier < 43 756 €** (coût de B2) sur l'ensemble de **test chronologique**, **à condition que le taux de commandes signalées soit ≤ 60 %** (capacité de traitement du planificateur).
+  1. **C1** : **coût métier < 43 756 €** (coût de B2) sur l'ensemble de **test chronologique**, **à condition que le taux de lignes de commande signalées soit ≤ 60 %** (capacité de traitement du planificateur).
   2. **C2** : **rappel de la classe « retard » ≥ 0,80 et précision ≥ 0,70** sur le même ensemble de test, au seuil retenu. C'est mieux que B1 (rappel 0,545) et que B2 (précision 0,551).
   3. **C3** : **ROC-AUC ≥ 0,80** sur l'ensemble de test, pour vérifier que le modèle classe vraiment les commandes et ne se contente pas de reproduire la règle du mode d'envoi.
   4. **C4 (technique)** : **temps de réponse de l'API `/predict` < 300 ms** (95e centile) pour une commande, et **lot de 200 commandes < 5 s**, mesuré sur un conteneur Docker local.
@@ -232,11 +232,9 @@ Les sections 1 à 9 décrivent ce qui était prévu. Ce tableau liste ce qui a c
 | Routes `/predict`, `/predict/batch`, `/ask` | `/v1/predict`, `/v1/predict/batch`, `/v1/question`, et `/v1/decisions` pour accepter ou refuser | Routes versionnées. |
 | L'API charge le modèle « Production » du registre MLflow | L'API lit `models/model.joblib`. Le registre ne reçoit un modèle, avec l'alias `production`, que si C1, C2 et C3 sont atteints | Le modèle actuel n'est pas promu : le registre est vide. |
 | Test de non-régression du score : F2 ≥ seuil (section 7) | `tests/test_score.py` vérifie le F2 et le ROC-AUC, avec une baisse tolérée de 0,05. La CI le fait sur des données **inventées** ; le test sur le vrai CSV ne tourne que sur un PC qui a le fichier | Le CSV n'est pas dans Git. Le ROC-AUC est ajouté car le F2 monte dès qu'on signale plus de commandes. |
-| `docker compose up` lance aussi MLflow | MLflow est dans un profil à part (`--profile suivi`), écrit mais pas encore essayé | L'API n'en a pas besoin pour répondre. |
+| `docker compose up` lance aussi MLflow | MLflow est dans un profil à part (`--profile suivi`), testé une fois : les entraînements et leurs mesures s'affichent, pas les fichiers des modèles | L'API n'en a pas besoin pour répondre. |
 
 **Prévu une fois en service, pas encore fait** : la surveillance de la dérive et le réentraînement si le F2 baisse de plus de 0,05 (section 8, question 4).
-
-**À noter** : dans la section 5, « 24 369 commandes » et « 125 200 commandes » comptent des **lignes** de commande, comme dans la section 4. Les 24 369 lignes de test correspondent à 13 670 commandes.
 
 ---
 

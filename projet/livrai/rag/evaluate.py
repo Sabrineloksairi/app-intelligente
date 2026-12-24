@@ -2,7 +2,8 @@
 
 Une réponse compte si elle cite le bon document ET contient les faits attendus. Ce contrôle automatique
 laisse passer des réponses fausses : la note de C5 est celle de la relecture à la main de
-docs/resultats/rag.json (voir la section 8 du rapport).
+docs/resultats/rag.json (voir la section 8 du rapport). Relancer la mesure écrase ce fichier et la relecture
+qu'il contient (`correctes_apres_relecture`).
 
 Usage : python -m livrai.rag.evaluate                 les 20 questions de C5, puis les questions hors corpus
         python -m livrai.rag.evaluate --jeu reglage   les questions de réglage, sans rien écrire

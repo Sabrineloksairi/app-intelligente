@@ -1,6 +1,6 @@
 # ADR 002 – Assistant sur les procédures
 
-Date : 23/12/2026 · Statut : proposé, à relire par le groupe
+Date : 23/12/2026 · Statut : accepté par le groupe le 24/12/2026
 
 ## Contexte
 

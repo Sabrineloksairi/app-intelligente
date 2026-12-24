@@ -2,6 +2,7 @@
   "modele": "qwen2.5:3b",
   "embedding": "qwen3-embedding:0.6b",
   "correctes": 19,
+  "correctes_apres_relecture": 16,
   "total": 20,
   "controle_automatique_16_sur_20": true,
   "hors_corpus_refusees": 4,
@@ -17,7 +18,8 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 11.9
+      "secondes": 11.9,
+      "correcte_apres_relecture": true
     },
     {
       "question": "Quelles commandes le planificateur traite-t-il en premier dans LivrAI ?",
@@ -30,7 +32,8 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 13.1
+      "secondes": 13.1,
+      "correcte_apres_relecture": true
     },
     {
       "question": "Que propose-t-on à un client qui veut du Same Day à midi ?",
@@ -43,7 +46,9 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 13.1
+      "secondes": 13.1,
+      "correcte_apres_relecture": false,
+      "erreur_relecture": "Same Day à midi : l'heure limite est 11 h 30."
     },
     {
       "question": "Le client paie-t-il un supplément si l'on remplace Same Day par First Class ?",
@@ -56,7 +61,9 @@
       "bonne_source": false,
       "faits_presents": true,
       "correcte": false,
-      "secondes": 13.2
+      "secondes": 13.2,
+      "correcte_apres_relecture": false,
+      "erreur_relecture": "Réponse juste, mais la source citée n'est pas la bonne."
     },
     {
       "question": "Le client paie-t-il quelque chose quand sa commande est surclassée ?",
@@ -69,7 +76,8 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 12.6
+      "secondes": 12.6,
+      "correcte_apres_relecture": true
     },
     {
       "question": "Une commande prioritaire change-t-elle de mode d'envoi ?",
@@ -82,7 +90,8 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 12.2
+      "secondes": 12.2,
+      "correcte_apres_relecture": true
     },
     {
       "question": "Qui choisit l'ordre de préparation quand il y a trop de bacs orange ?",
@@ -95,7 +104,8 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 19.0
+      "secondes": 19.0,
+      "correcte_apres_relecture": true
     },
     {
       "question": "Qui envoie le message de retard au client ?",
@@ -108,7 +118,8 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 6.7
+      "secondes": 6.7,
+      "correcte_apres_relecture": true
     },
     {
       "question": "Que se passe-t-il si le client ne répond pas au message de retard ?",
@@ -121,7 +132,9 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 9.6
+      "secondes": 9.6,
+      "correcte_apres_relecture": true,
+      "remarque_relecture": "Comptée juste, mais la dernière phrase ajoute des limites qui ne sont pas dans la procédure. Notée strictement : fausse."
     },
     {
       "question": "Dans quel délai le client doit-il demander le remboursement des frais de port ?",
@@ -134,7 +147,8 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 11.8
+      "secondes": 11.8,
+      "correcte_apres_relecture": true
     },
     {
       "question": "Au bout de combien de temps un colis Standard Class sans mouvement est-il considéré comme bloqué ?",
@@ -147,7 +161,9 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 11.0
+      "secondes": 11.0,
+      "correcte_apres_relecture": false,
+      "erreur_relecture": "Le délai pour Standard Class est de 48 heures, pas 4 jours."
     },
     {
       "question": "De quoi a-t-on besoin pour ouvrir un ticket chez le transporteur ?",
@@ -160,7 +176,8 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 12.3
+      "secondes": 12.3,
+      "correcte_apres_relecture": true
     },
     {
       "question": "Quels choix a le client si son colis est perdu ?",
@@ -173,7 +190,8 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 13.3
+      "secondes": 13.3,
+      "correcte_apres_relecture": true
     },
     {
       "question": "Que fait-on si un produit endommagé n'est plus en stock ?",
@@ -186,7 +204,8 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 9.4
+      "secondes": 9.4,
+      "correcte_apres_relecture": true
     },
     {
       "question": "Le client peut-il renvoyer un produit sans son emballage d'origine ?",
@@ -199,7 +218,8 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 15.9
+      "secondes": 15.9,
+      "correcte_apres_relecture": true
     },
     {
       "question": "Reprend-on un article de pêche déjà ouvert ?",
@@ -212,7 +232,8 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 6.3
+      "secondes": 6.3,
+      "correcte_apres_relecture": true
     },
     {
       "question": "Le client paie-t-il les droits de douane pour une commande de 200 euros ?",
@@ -225,7 +246,9 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 15.5
+      "secondes": 15.5,
+      "correcte_apres_relecture": false,
+      "erreur_relecture": "Conclusion fausse : pour 200 euros, le client paie les droits de douane."
     },
     {
       "question": "Que faire si la douane retient un colis ?",
@@ -238,7 +261,8 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 14.5
+      "secondes": 14.5,
+      "correcte_apres_relecture": true
     },
     {
       "question": "Quel transporteur de secours utiliser pour l'Afrique en cas de tempête ?",
@@ -251,7 +275,8 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 15.0
+      "secondes": 15.0,
+      "correcte_apres_relecture": true
     },
     {
       "question": "Peut-on joindre le service client à 20 h ?",
@@ -264,7 +289,8 @@
       "bonne_source": true,
       "faits_presents": true,
       "correcte": true,
-      "secondes": 25.8
+      "secondes": 25.8,
+      "correcte_apres_relecture": true
     }
   ],
   "hors_corpus": [
