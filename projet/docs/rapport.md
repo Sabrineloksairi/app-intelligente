@@ -103,7 +103,33 @@ Pour trouver 80 % des retards, il faut signaler une partie des commandes Standar
 
 Ajouter le délai réel ou le statut de livraison donnerait un score presque parfait, mais le modèle serait inutilisable : ces informations n'existent pas encore quand le planificateur décide.
 
-## 7. Application
+## 7. Architecture et application
+
+```mermaid
+flowchart LR
+    CSV[(CSV DataCo<br/>suivi par DVC)] --> TRAIN[livrai.train<br/>baselines, modèle, seuils]
+    TRAIN --> MLF[(MLflow<br/>runs et registre)]
+    TRAIN --> MOD[(models/)]
+    MOD --> API[API FastAPI]
+    MOD --> CLI[livrai-predict]
+    UI[Interface Streamlit] -->|clé API| API
+    WEB[Page web] -->|clé API| API
+    API --> LOGS[(logs/<br/>prédictions, décisions)]
+    LOGS --> DRIFT[livrai.drift]
+    CSV --> DRIFT
+    API --> INDEX[(index des procédures)]
+    API -->|questions| OLLAMA[Ollama<br/>LLM et embeddings locaux]
+```
+
+Docker Compose lance l'API et l'interface. Ollama tourne à côté, sur la même machine. GitHub Actions teste le projet et publie l'image.
+
+Les décisions d'architecture sont écrites dans deux ADR :
+
+| ADR | Décision |
+|---|---|
+| [001](adr/001-modele-et-explication.md) | scikit-learn au lieu de LightGBM, explication par remplacement au lieu de SHAP, seuil choisi par le coût avec 60 % d'alertes au plus |
+| [002](adr/002-assistant-procedures.md) | Index numpy au lieu de ChromaDB, `qwen2.5:3b`, pas de réponse sans source, second essai après un refus |
+
 
 - **API (FastAPI)** : `/v1/predict` pour une commande, `/v1/predict/batch` pour 500 au maximum, `/v1/decisions` pour garder les choix du planificateur. Une clé est obligatoire (401 sans clé). Toute colonne inconnue ou interdite est refusée (422).
 - **Explication** : chaque prédiction donne les trois éléments les plus influents.
@@ -174,7 +200,37 @@ L'interface rappelle donc de vérifier la réponse dans le document cité.
 
 ![Réponse de l'assistant avec sa source](captures/assistant.png)
 
-## 10. Limites et suites
+## 10. Coût, risques et limites
+
+### Coût
+
+| Poste | Mesure |
+|---|---|
+| Entraînement | quelques secondes, sans carte graphique |
+| Prédiction | 44 ms pour une commande, 0,31 s pour un lot de 200 |
+| Mémoire de l'API au repos | environ 100 Mo |
+| Taille | 1,5 Mo pour le modèle, 1,1 Go pour l'image Docker |
+| Assistant | par question : 1 appel d'embedding, puis 1 appel au LLM, ou 2 après un refus ; 13 secondes en médiane |
+| Modèles de l'assistant | environ 2,5 Go à télécharger une fois |
+| Services payants | aucun : le LLM est local, donc aucun appel n'est facturé |
+
+Trier les commandes n'appelle jamais le LLM. Le coût des erreurs du modèle est dans la section 5.
+
+### Risques
+
+| Risque | Ce qui est fait | Ce qui reste |
+|---|---|---|
+| Retard non signalé (20 % des retards du test) | Seuil choisi par le coût, le planificateur décide | Une ligne en retard sur cinq n'est pas signalée |
+| Trop de fausses alertes (une sur trois) | Deux niveaux d'alerte, trois raisons affichées | Le planificateur peut finir par les ignorer |
+| Marché moins bien servi | Rappel mesuré par marché | 0,759 en Asie-Pacifique contre 0,816 en Europe |
+| Données qui changent | `livrai.drift` | Le contrôle est lancé à la main |
+| Procédure fausse donnée par l'assistant | Source obligatoire et vérifiée | 3 réponses fausses sur 20 |
+| Accès non autorisé | Clé obligatoire, CORS limité, ports ouverts sur la machine seulement | Une seule clé pour tous les planificateurs |
+| Données personnelles | Jamais lues, refusées par l'API | – |
+| Ordres cachés dans un document | Phrases suspectes retirées à l'indexation | Le filtre ne reconnaît que des tournures connues |
+
+### Limites et suites
+
 
 - Les données datent de 2015 à 2018 et viennent d'une seule entreprise. Elles semblent en partie simulées.
 - Il manque le transporteur, la météo et la charge de l'entrepôt. Ce sont les premières informations à collecter pour améliorer le modèle.
