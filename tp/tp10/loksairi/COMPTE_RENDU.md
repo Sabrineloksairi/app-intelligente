@@ -3,7 +3,7 @@
 **Groupe :** app-intelligente  ·  **Membre :** Sabrine Loksairi (`tp/tp10/loksairi`)  ·  **Date :** jeudi 24/12/2026, de 11 h 30 à 12 h 30
 
 > Travail individuel : tout le code de ce dossier est le mien, aucun code partagé avec les autres membres.
-> Captures dans `captures/` (01 à 08).
+> Captures dans `captures/` (01 à 10).
 
 ---
 
@@ -308,10 +308,11 @@ Le tag `v1.0.0` déclenche la publication de l'image par la CI :
   - `0879b79` TP10 loksairi sprint 2 : importance des variables, valeurs SHAP et route /v1/explain ;
   - `50e680d` TP10 loksairi sprint 3 : tests de comportement, fiche du modèle, version 1.0.0 ;
   - puis le commit de ce compte rendu.
-- **Pull request :** `tp10` → `main` sur https://github.com/Sabrineloksairi/app-intelligente/pulls, CI verte (lint ruff,
-  entraînement, 133 tests, image Docker), fusion par « Create a merge commit ».
-- **Tags :** `v1.0.0` (publie `ghcr.io/sabrineloksairi/maintai:v1.0.0`) et `tp10`, posés sur le commit de fusion après
-  vérification.
+- **Pull request :** #21 `tp10` → `main` (https://github.com/Sabrineloksairi/app-intelligente/pull/21), CI verte
+  (lint ruff, entraînement, 133 tests, image Docker), fusion par « Create a merge commit » (capture `09-ci-verte.png`).
+- **Tags :** `v1.0.0` et `tp10`, posés sur le commit de fusion `a81a67c` après vérification. Le run « ci » du tag
+  `v1.0.0` est vert et a publié l'image : `Image publiée : ghcr.io/sabrineloksairi/maintai:v1.0.0`
+  (capture `10-image-ghcr.png`).
 
 ## 8. Ce qui reste flou
 
