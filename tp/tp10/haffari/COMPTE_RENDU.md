@@ -18,7 +18,9 @@ Ensuite : `17 failed, 116 passed` après le sprint 1, `10 failed, 123 passed` ap
 
 ## 2. Sprint 1 : mesurer, puis choisir le seuil par le coût
 
-**Prédiction.** **À compléter par Aya** : le seuil le moins cher sera-t-il plus haut ou plus bas que 0,3, et pourquoi ?
+**Prédiction.** Je n'ai pas écrit de prédiction avant d'exécuter. Le raisonnement qu'on pouvait faire sans les mesures : **plus bas que 0,3**. Une panne ratée coûte 6,7 fois plus qu'une fausse alerte, donc il vaut mieux alerter même quand la probabilité est faible. Le calcul théorique donne 1 500 / (1 500 + 10 000) = 0,13.
+
+**Mesure :** 0,15, donc plus bas que 0,3 et proche du seuil théorique.
 
 Mes fonctions `matrice_confusion`, `metriques`, `cout`, `meilleur_seuil` et `seuil_theorique` :
 
@@ -101,7 +103,7 @@ Pour l'adopter : python -m maintai.train --threshold 0.15
 
 ## 3. Sprint 2 : expliquer le modèle
 
-**Prédiction.** **À compléter par Aya** : dans quel ordre les quatre variables compteront-elles ?
+**Prédiction.** Je n'ai pas écrit de prédiction avant d'exécuter. La règle de `maintai/dataset.py` permettait de trouver l'ordre : il faut multiplier chaque coefficient par l'écart-type de sa variable. Le calcul est dans le tableau plus bas, et il donne **vibration, température, charge, heures**.
 
 Sortie de `python -m maintai.explain` :
 
@@ -239,4 +241,6 @@ Voir `docs/adr/009-seuil-par-le-cout.md`. Seuil retenu : **0,15**. Sur 1 000 rel
 
 ## 8. Ce qui reste flou
 
-**À compléter par Aya**
+- **Le choix du seuil sur le jeu de test.** On a choisi 0,15 et mesuré son coût sur les mêmes 1 000 relevés. Faudrait-il un troisième jeu de données, réservé au choix du seuil ? Le seuil resterait-il 0,15 avec une autre graine ?
+- **Les coûts.** 10 000 DH et 1 500 DH sont donnés par l'énoncé. Dans un vrai atelier, comment les estimer, et que faire si une panne ne coûte pas la même chose sur toutes les machines ?
+- **Trop de fausses alertes.** Une alerte sur deux est fausse. Le calcul du coût ne compte pas le risque que les équipes finissent par ne plus les regarder.
