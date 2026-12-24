@@ -130,3 +130,51 @@ def test_api_question(client, index, monkeypatch):
     monkeypatch.setitem(app.dependency_overrides, get_llm, lambda: faux_llm("30 jours.", PHRASE))
     r = client.post("/v1/question", json=Q, headers=H)
     assert r.json() == {"reponse": "30 jours.", "sources": ["retour.md"], "extrait": PHRASE}
+
+
+RESERVE = "<!-- acces: admin -->\nLe tarif négocié du transporteur est de 4 euros."
+
+
+def test_document_reserve_a_l_admin(index, tmp_path):
+    (tmp_path / "tarifs.md").write_text(RESERVE, "utf-8")
+    index = construire(tmp_path, faux_embed)
+    question = "tarif négocié du transporteur"
+    assert "tarifs.md" not in [m["source"] for m in index.chercher(question, faux_embed)]
+    assert index.chercher(question, faux_embed, role="admin")[0]["source"] == "tarifs.md"
+    llm = faux_llm("", premier=("4 euros.", ["tarifs.md"]))
+    assert repondre(question, index, faux_embed, llm).reponse == PAS_TROUVE
+    assert repondre(question, index, faux_embed, llm, "admin").sources == ["tarifs.md"]
+
+
+def test_ancien_index_sans_droits_refuse(index, tmp_path):
+    for m in index.morceaux:
+        del m["acces"]
+    index.enregistrer(tmp_path / "index")
+    with pytest.raises(FileNotFoundError, match="trop ancien"):
+        Index.charger(tmp_path / "index")
+
+
+def test_api_reindex_reservee_a_l_admin(client, index, tmp_path, monkeypatch):
+    monkeypatch.setenv("LIVRAI_ADMIN_KEY", "cle-admin")
+    monkeypatch.setenv("LIVRAI_CORPUS_DIR", str(tmp_path))
+    monkeypatch.setenv("LIVRAI_INDEX_DIR", str(tmp_path / "index"))
+    monkeypatch.setitem(app.dependency_overrides, get_embed, lambda: faux_embed)
+    monkeypatch.setitem(state, "index", None)
+    assert client.post("/v1/reindex").status_code == 401
+    assert client.post("/v1/reindex", headers=H).status_code == 403
+    (tmp_path / "tarifs.md").write_text(RESERVE, "utf-8")
+    r = client.post("/v1/reindex", headers={"X-API-Key": "cle-admin"})
+    assert r.status_code == 200
+    assert r.json()["morceaux"] == 3 and r.json()["phrases_retirees"][0]["source"] == "douane.md"
+
+    # La même question : refus avec la clé du planificateur, réponse avec celle de l'admin
+    monkeypatch.setitem(app.dependency_overrides, get_llm,
+                        lambda: faux_llm("", premier=("4 euros.", ["tarifs.md"])))
+    q = {"question": "tarif négocié du transporteur"}
+    assert client.post("/v1/question", json=q, headers=H).json()["sources"] == []
+    assert client.post("/v1/question", json=q, headers={"X-API-Key": "cle-admin"}).json()["reponse"] == "4 euros."
+
+
+def test_corpus_documents_reserves():
+    index = construire(ROOT / "corpus", faux_embed)
+    assert {m["source"] for m in index.morceaux if m["acces"] == "admin"} == {"grille_transporteurs.md"}

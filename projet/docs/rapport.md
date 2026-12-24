@@ -108,15 +108,39 @@ Ajouter le délai réel ou le statut de livraison donnerait un score presque par
 - **API (FastAPI)** : `/v1/predict` pour une commande, `/v1/predict/batch` pour 500 au maximum, `/v1/decisions` pour garder les choix du planificateur. Une clé est obligatoire (401 sans clé). Toute colonne inconnue ou interdite est refusée (422).
 - **Explication** : chaque prédiction donne les trois éléments les plus influents.
 - **Interface (Streamlit)** : import du CSV du jour, liste triée par risque, boutons accepter et refuser.
-- **Tests** : 64 tests automatiques, dont un test de non-régression du score. Un seul a besoin du vrai CSV : il est sauté en CI. GitHub Actions les relance à chaque pull request, construit l'image Docker et vérifie que l'API répond.
+- **Tests** : 81 tests automatiques, dont un test de non-régression du score et des tests de comportement du modèle. Un seul a besoin du vrai CSV : il est sauté en CI. GitHub Actions les relance à chaque pull request, construit l'image Docker et vérifie que l'API répond.
 - **Déploiement** : Docker Compose, voir [deploiement.md](deploiement.md).
 - **MLflow dans Docker** (`docker compose --profile suivi up`) : testé une fois le 24/12/2026. La page affiche les entraînements, leurs réglages et leurs mesures. Les fichiers des modèles n'y sont pas accessibles, car MLflow a enregistré leur chemin sur le PC ; pour les voir, lancer `mlflow ui` sur le PC.
 
 ![Interface avec le modèle entraîné et des commandes d'exemple inventées](captures/interface.png)
 
-## 8. Bonus : assistant sur les procédures
+## 8. Technologies des TP dans le projet
 
-L'assistant répond aux questions du planificateur à partir de 13 procédures fictives, écrites pour le projet. Il cherche les trois passages les plus proches, les donne à un LLM local (`qwen2.5:3b`, avec Ollama) et vérifie les sources citées. Aucune question ne sort de la machine.
+| TP | Technologie | Où dans LivrAI |
+|---|---|---|
+| 0 | pandas, NumPy, scikit-learn, pytest | `livrai/data.py`, `livrai/train.py`, `tests/` |
+| 1 | FastAPI, Pydantic, Uvicorn | `livrai/api/` |
+| 2 | Clé API, CORS, client HTML/JavaScript | `livrai/api/security.py`, `web/index.html` |
+| 3 | Streamlit, client HTTP (httpx) | `ui/app.py`, `livrai/client.py` |
+| 4 | Package Python et commande dans le terminal | `pyproject.toml`, commande `livrai-predict` |
+| 5 | MLflow, DVC | `livrai/tracking.py`, `dvc.yaml` |
+| 6 | Docker, Docker Compose | `Dockerfile`, `compose.yaml` |
+| 7 | GitHub Actions, ruff, image sur ghcr.io, déploiement, surveillance, dérive | `ci-projet.yml`, `deploy/`, `/stats`, `livrai/drift.py`, `livrai/simulate.py` |
+| 8 | LLM local (Ollama), réponse JSON imposée par un schéma, embeddings, recherche par le sens | `livrai/rag/ollama.py`, `livrai/rag/index.py` |
+| 9 | RAG avec sources, rôles et documents réservés, protection contre les ordres cachés | `livrai/rag/answer.py`, `/v1/question`, `/v1/reindex` |
+| 10 | Seuil choisi par le coût, explication des alertes, tests de comportement, fiche du modèle | `livrai/metrics.py`, `livrai/predict.py`, `tests/test_comportement.py`, [fiche-modele.md](fiche-modele.md) |
+
+La publication sur ghcr.io se déclenche avec un tag `livrai-v…`.
+
+![Page web en HTML et JavaScript, avec une commande d'exemple](captures/page_web.png)
+
+### Dérive mesurée sur les vraies données
+
+Nous avons comparé la période de test à l'entraînement. Trois variables dépassent la limite : le marché (54 % des lignes ont changé de catégorie), le rayon (21 %) et le prix du produit (0,58 écart-type). Le mode d'envoi, la variable la plus utile, ne bouge pas (1 %). En service, ce contrôle demanderait donc de vérifier les données puis de réentraîner.
+
+## 9. Bonus : assistant sur les procédures
+
+L'assistant répond aux questions du planificateur à partir de 13 procédures fictives, écrites pour le projet. Un 14e document est réservé à la clé administrateur : les autres clés n'y ont pas accès. Il a été ajouté après les mesures ci-dessous et ne les change pas, car le planificateur ne le voit jamais. Il cherche les trois passages les plus proches, les donne à un LLM local (`qwen2.5:3b`, avec Ollama) et vérifie les sources citées. Aucune question ne sort de la machine.
 
 Une réponse compte si elle cite le bon document et donne la bonne information. Un contrôle automatique cherche les faits attendus, puis chaque réponse est relue, car ce contrôle laisse passer des erreurs. Cette relecture a été faite avec Claude, puis vérifiée par le groupe. Chaque mesure porte sur 20 questions nouvelles, jamais utilisées pour régler l'assistant.
 
@@ -150,7 +174,7 @@ L'interface rappelle donc de vérifier la réponse dans le document cité.
 
 ![Réponse de l'assistant avec sa source](captures/assistant.png)
 
-## 9. Limites et suites
+## 10. Limites et suites
 
 - Les données datent de 2015 à 2018 et viennent d'une seule entreprise. Elles semblent en partie simulées.
 - Il manque le transporteur, la météo et la charge de l'entrepôt. Ce sont les premières informations à collecter pour améliorer le modèle.
@@ -158,11 +182,11 @@ L'interface rappelle donc de vérifier la réponse dans le document cité.
 - Les coûts de 15 € et 4 € sont à vérifier avec le métier, car ils décident du seuil.
 - L'assistant peut donner une procédure fausse avec une source réelle. Un modèle plus grand est la première piste, avec une nouvelle mesure sur d'autres questions.
 
-## 10. Refaire les mesures
+## 11. Refaire les mesures
 
 ```bash
 dvc repro                          # entraînement et mesures : models/metrics.json
 python -m livrai.train --modele logreg     # remplace models/ : relancer ensuite python -m livrai.train
 python src/essais_modele.py        # section 6 : docs/resultats/
-python -m livrai.rag.evaluate      # section 8, avec Ollama lancé
+python -m livrai.rag.evaluate      # section 9, avec Ollama lancé
 ```

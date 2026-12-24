@@ -55,19 +55,33 @@ uvicorn livrai.api.main:app --reload --env-file .env
 python -m streamlit run ui/app.py
 ```
 
+Dans le terminal, sans API ni navigateur (après `pip install -e .`) :
+
+```bash
+livrai-predict exemples/commandes_du_jour.csv
+```
+
+La page web `web/index.html` estime une commande isolée. La servir sur le port 5500, le seul autorisé par CORS, puis ouvrir http://localhost:5500 :
+
+```bash
+python -m http.server 5500 -d web
+```
+
 L'interface accepte `exemples/commandes_du_jour.csv` (données inventées). Déploiement complet : [docs/deploiement.md](docs/deploiement.md).
 
 | Route | Clé `X-API-Key` | Rôle |
 |---|---|---|
 | `GET /health` | non | état de l'API et du modèle |
+| `GET /stats` | non | nombre de requêtes, erreurs et durée moyenne |
 | `POST /v1/predict` | oui | une commande |
 | `POST /v1/predict/batch` | oui | 500 commandes au maximum |
 | `POST /v1/decisions` | oui | garder la décision du planificateur |
 | `POST /v1/question` | oui | bonus : une question sur les procédures |
+| `POST /v1/reindex` | administrateur | relire `corpus/` sans redémarrer l'API |
 
 ## Assistant sur les procédures (bonus)
 
-L'onglet « Procédures » répond à partir des 13 documents fictifs de `corpus/` et cite ses sources. Il faut [Ollama](https://ollama.com), lancé sur le PC. Le reste de l'application fonctionne sans lui.
+L'onglet « Procédures » répond à partir des documents fictifs de `corpus/` et cite ses sources. Il faut [Ollama](https://ollama.com), lancé sur le PC. Le reste de l'application fonctionne sans lui.
 
 ```bash
 ollama pull qwen2.5:3b
@@ -77,7 +91,15 @@ python -m livrai.rag.answer "Que faire si un colis First Class est bloqué ?"
 python -m livrai.rag.evaluate              # critère C5
 ```
 
-Un autre modèle se choisit avec `LIVRAI_LLM_MODEL` dans `.env`.
+Un autre modèle se choisit avec `LIVRAI_LLM_MODEL` dans `.env`. Un document qui commence par `<!-- acces: admin -->` n'est lisible qu'avec la clé `LIVRAI_ADMIN_KEY`.
+
+## Surveiller
+
+```bash
+curl http://localhost:8000/stats
+python -m livrai.drift                     # commandes reçues comparées à l'entraînement (--demo : données inventées)
+LIVRAI_API_KEY=... python -m livrai.simulate --mode "First Class"     # provoquer une dérive, pour essayer
+```
 
 ## Tester
 
@@ -90,11 +112,13 @@ pytest                                     # sans le vrai CSV
 
 ```
 livrai/     config, data (préparation), metrics (coût, seuil, critères), train, tracking (MLflow),
-            predict (action et explication), api/, rag/ (assistant), client, bench (critère C4), demo (données inventées)
-ui/         interface Streamlit
+            predict (action et explication), api/, rag/ (assistant), client, bench (critère C4), demo (données inventées),
+            cli (commande livrai-predict), drift (dérive), simulate (commandes d'essai)
+ui/         interface Streamlit · web/ : page HTML/JavaScript
+deploy/     Compose pour une autre machine, avec l'image publiée
 src/        scripts d'analyse : baselines de la conception, essais d'amélioration du modèle
 corpus/     procédures logistiques fictives · rag_eval/ : questions de test
-docs/       conception, rapport, déploiement, décisions (adr/), résultats des essais
+docs/       conception, rapport, fiche du modèle, déploiement, décisions (adr/), résultats des essais
 ```
 
 Données : Constante, F., Silva, F., Pereira, A. (2019). *DataCo SMART SUPPLY CHAIN FOR BIG DATA ANALYSIS*. Mendeley Data, V5. doi:10.17632/8gx2fvg2k6.5 – licence CC BY 4.0.

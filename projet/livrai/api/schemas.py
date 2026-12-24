@@ -102,6 +102,11 @@ class HealthOut(BaseModel):
     donnees_modele: str | None = Field(description="Les données d'entraînement (démonstration ou DataCo)")
 
 
+class ReindexOut(BaseModel):
+    morceaux: int
+    phrases_retirees: list[dict] = Field(description="Phrases suspectes retirées des documents, à relire")
+
+
 def en_tableau(commandes: list[Commande]) -> pd.DataFrame:
     """Les commandes de l'API, sous les noms de colonnes du modèle."""
     df = pd.DataFrame([c.model_dump(include=set(COLONNES)) for c in commandes])

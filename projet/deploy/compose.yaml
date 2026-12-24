@@ -1,0 +1,31 @@
+# LivrAI sur une autre machine : ni Python ni code source, seulement Docker et l'image publiée par la CI.
+# Dans ce dossier : ce fichier, un .env (copié de .env.example), models/, et corpus/ pour l'assistant.
+# Lancer : docker compose up -d      Changer de version : modifier LIVRAI_IMAGE dans .env, puis relancer
+services:
+  api:
+    image: ${LIVRAI_IMAGE:?indiquez LIVRAI_IMAGE dans .env}
+    env_file: .env
+    environment:
+      LIVRAI_LLM_URL: http://host.docker.internal:11434
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - ./models:/app/models:ro
+      - ./logs:/app/logs
+      - ./corpus:/app/corpus:ro
+      - ./index:/app/index
+    restart: unless-stopped
+
+  ui:
+    image: ${LIVRAI_IMAGE:?indiquez LIVRAI_IMAGE dans .env}
+    command: ["python", "-m", "streamlit", "run", "ui/app.py",
+              "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
+    environment:
+      LIVRAI_API_URL: http://api:8000
+    ports: ["127.0.0.1:8501:8501"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8501/_stcore/health')"]
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped

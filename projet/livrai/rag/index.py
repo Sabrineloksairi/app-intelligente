@@ -22,6 +22,10 @@ SUSPECT = re.compile(r"(ignore|oublie)\w*\s+(toutes\s+|tes\s+|les\s+|vos\s+)*(co
                      re.IGNORECASE)
 
 
+# Un document réservé commence par cette ligne ; sans elle, tout le monde peut le lire
+ACCES = re.compile(r"\A\s*<!--\s*acces:\s*admin\s*-->")
+
+
 def normaliser(v: np.ndarray) -> np.ndarray:
     return v / np.linalg.norm(v, axis=1, keepdims=True)
 
@@ -42,7 +46,7 @@ def decouper(texte: str, taille: int = TAILLE, chevauchement: int = CHEVAUCHEMEN
 
 @dataclass
 class Index:
-    morceaux: list[dict]                     # {"source": "procedure_retour.md", "texte": "..."}
+    morceaux: list[dict]                     # {"source": "procedure_retour.md", "acces": "tous", "texte": "..."}
     vecteurs: np.ndarray                     # une ligne de longueur 1 par morceau
     retirees: list[dict] = field(default_factory=list)
 
@@ -54,20 +58,26 @@ class Index:
     @classmethod
     def charger(cls, dossier: Path) -> "Index":
         """Lève FileNotFoundError si l'index n'a pas encore été construit."""
-        return cls(json.loads((dossier / "morceaux.json").read_text("utf-8")), np.load(dossier / "vecteurs.npy"))
+        morceaux = json.loads((dossier / "morceaux.json").read_text("utf-8"))
+        if any("acces" not in m for m in morceaux):
+            raise FileNotFoundError(f"L'index de {dossier} est trop ancien : relancez python -m livrai.rag.index")
+        return cls(morceaux, np.load(dossier / "vecteurs.npy"))
 
-    def chercher(self, question: str, embed: Embedder, k: int = 3) -> list[dict]:
-        """Les k morceaux les plus proches de la question, avec leur cosinus."""
+    def chercher(self, question: str, embed: Embedder, k: int = 3, role: str = "planificateur") -> list[dict]:
+        """Les k morceaux les plus proches de la question, parmi ceux que le rôle peut lire."""
         scores = self.vecteurs @ normaliser(embed([question]))[0]
-        return [self.morceaux[i] | {"score": float(scores[i])} for i in np.argsort(-scores)[:k]]
+        lisibles = [i for i in np.argsort(-scores) if role == "admin" or self.morceaux[i]["acces"] == "tous"]
+        return [self.morceaux[i] | {"score": float(scores[i])} for i in lisibles[:k]]
 
 
 def construire(dossier: Path, embed: Embedder) -> Index:
     morceaux, retirees = [], []
     for chemin in sorted(dossier.glob("*.md")):
-        propre, suspectes = retirer_injections(chemin.read_text("utf-8"))
+        texte = chemin.read_text("utf-8")
+        acces = "admin" if ACCES.match(texte) else "tous"
+        propre, suspectes = retirer_injections(ACCES.sub("", texte))
         retirees += [{"source": chemin.name, "phrase": p} for p in suspectes]
-        morceaux += [{"source": chemin.name, "texte": m} for m in decouper(propre)]
+        morceaux += [{"source": chemin.name, "acces": acces, "texte": m} for m in decouper(propre)]
     if not morceaux:
         raise FileNotFoundError(f"Aucun document .md dans {dossier}")
     return Index(morceaux, normaliser(embed([m["texte"] for m in morceaux])), retirees)

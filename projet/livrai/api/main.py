@@ -16,17 +16,19 @@ from livrai.api.schemas import (
     LotOut,
     Prediction,
     QuestionIn,
+    ReindexOut,
     en_tableau,
 )
-from livrai.api.security import exiger_cle
+from livrai.api.security import Role, exiger_admin, exiger_cle
 from livrai.config import get_settings
-from livrai.monitoring import journaliser, logger
+from livrai.monitoring import Compteurs, journaliser, logger
 from livrai.predict import Predictor
 from livrai.rag import answer
-from livrai.rag.index import Embedder, Index
+from livrai.rag.index import Embedder, Index, construire
 from livrai.rag.ollama import generer, vecteurs
 
 state: dict = {}
+compteurs = Compteurs()
 
 
 @asynccontextmanager
@@ -63,6 +65,7 @@ async def journal_requetes(request: Request, call_next):
     debut = time.perf_counter()
     reponse = await call_next(request)
     ms = (time.perf_counter() - debut) * 1000
+    compteurs.ajouter(reponse.status_code, ms)
     logger.info("%s %s %d %.1f ms", request.method, request.url.path, reponse.status_code, ms)
     return reponse
 
@@ -87,6 +90,12 @@ def health() -> HealthOut:
     p = state.get("predictor")
     return HealthOut(status="ok", modele_charge=p is not None,
                      procedures_indexees=state.get("index") is not None, donnees_modele=p.donnees if p else None)
+
+
+@app.get("/stats")
+def stats() -> dict:
+    """Compteurs depuis le démarrage : requêtes, erreurs 5xx, durée moyenne."""
+    return compteurs.resume()
 
 
 router = APIRouter(prefix="/v1", dependencies=[Depends(exiger_cle)])
@@ -120,16 +129,32 @@ def get_llm() -> answer.LLM:
     return generer
 
 
+Embed = Annotated[Embedder, Depends(get_embed)]
+
+
 @router.post("/question", response_model=answer.Reponse)
-def question(q: QuestionIn, embed: Annotated[Embedder, Depends(get_embed)],
+def question(q: QuestionIn, role: Role, embed: Embed,
              llm: Annotated[answer.LLM, Depends(get_llm)]) -> answer.Reponse:
-    """Bonus : une réponse tirée des procédures, avec ses sources, ou un refus."""
+    """Bonus : une réponse tirée des procédures que ce rôle peut lire, avec ses sources, ou un refus."""
     if state.get("index") is None:
         raise HTTPException(503, "Pas d'index : lancez python -m livrai.rag.index puis redémarrez l'API")
     try:
-        return answer.repondre(q.question, state["index"], embed, llm)
+        return answer.repondre(q.question, state["index"], embed, llm, role)
     except httpx.HTTPError as e:
         raise HTTPException(503, "Ollama ne répond pas : est-il lancé, avec ses deux modèles ?") from e
+
+
+@router.post("/reindex", response_model=ReindexOut, dependencies=[Depends(exiger_admin)])
+def reindex(embed: Embed) -> ReindexOut:
+    """Relit corpus/ et remplace l'index, sans redémarrer l'API. Réservé à l'administrateur."""
+    s = get_settings()
+    try:
+        index = construire(s.corpus_dir, embed)
+    except httpx.HTTPError as e:
+        raise HTTPException(503, "Ollama ne répond pas : l'ancien index est gardé") from e
+    index.enregistrer(s.index_dir)
+    state["index"] = index
+    return ReindexOut(morceaux=len(index.morceaux), phrases_retirees=index.retirees)
 
 
 app.include_router(router)

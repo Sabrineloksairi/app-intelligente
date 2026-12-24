@@ -32,9 +32,16 @@ curl http://localhost:8000/health       # "modele_charge": true
 
 Les ports ne sont ouverts que sur la machine elle-même. Pour un accès depuis le réseau, passer par un serveur HTTPS devant l'API et l'interface.
 
+## Sur une autre machine, sans le code
+
+1. Publier l'image, depuis `main` : `git tag livrai-v0.2.0`, puis `git push origin livrai-v0.2.0`. GitHub Actions teste le projet et envoie l'image sur `ghcr.io/<compte>/livrai:v0.2.0`. Les tags `v*` sont ceux des TP.
+2. Copier sur la machine `deploy/compose.yaml`, `deploy/.env.example` (renommé `.env`, avec une vraie clé), `models/`, et `corpus/` pour l'assistant.
+3. Si l'image est privée, se connecter d'abord avec `docker login ghcr.io`.
+4. Lancer `docker compose up -d`. Pour revenir en arrière, remettre l'ancienne version dans `LIVRAI_IMAGE` et relancer.
+
 ## Assistant sur les procédures (facultatif)
 
-Installer Ollama sur la machine, télécharger les deux modèles et construire l'index (voir le [README](../README.md)), puis `docker compose restart api`. `/health` doit indiquer `"procedures_indexees": true`. Sous Linux, Ollama doit accepter les connexions des conteneurs : le lancer avec `OLLAMA_HOST=0.0.0.0` et bloquer le port 11434 depuis l'extérieur avec le pare-feu.
+Installer Ollama sur la machine, télécharger les deux modèles et construire l'index (voir le [README](../README.md)), puis `docker compose restart api`. Avec `LIVRAI_ADMIN_KEY` dans `.env`, `POST /v1/reindex` reconstruit l'index sans redémarrage. `/health` doit indiquer `"procedures_indexees": true`. Sous Linux, Ollama doit accepter les connexions des conteneurs : le lancer avec `OLLAMA_HOST=0.0.0.0` et bloquer le port 11434 depuis l'extérieur avec le pare-feu.
 
 ## Mettre à jour le modèle
 
@@ -51,4 +58,6 @@ Installer Ollama sur la machine, télécharger les deux modèles et construire l
 
 - `docker compose logs -f api` : une ligne par requête, avec le code et la durée.
 - `logs/predictions.jsonl` et `logs/decisions.jsonl` : prédictions et décisions du planificateur, sans donnée personnelle.
+- `curl http://localhost:8000/stats` : nombre de requêtes, erreurs et durée moyenne depuis le démarrage.
+- `python -m livrai.drift` : signale une dérive des commandes reçues. À lancer sur un PC qui a le CSV d'entraînement, avec le dossier `logs/` de l'API.
 - `docker compose down` : tout arrêter. Les modèles et les journaux restent sur le disque.
