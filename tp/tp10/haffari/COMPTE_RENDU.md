@@ -177,6 +177,8 @@ Un relevé envoyé à `POST /v1/explain`, et la réponse :
 {"probabilite":0.2237,"base":-3.728,"contributions":{"vibration_mm_s":2.214,"temperature_c":0.842,"load_pct":-0.819,"runtime_hours":0.246}}
 ```
 
+![Réponse de /v1/explain dans /docs](captures/02_explain_reponse.png)
+
 `/v1/predict` rend la même probabilité (0,2237) et `"alert": true`. Avec l'ancien seuil de 0,30, cette machine n'aurait pas été signalée.
 
 **Ce que je dirais au chef d'équipe :** « Le modèle estime à 22 % le risque de panne de cette machine, surtout à cause de sa vibration, plus forte que la moyenne ; sa charge assez faible réduit un peu le risque. Contrôlez d'abord la vibration. »
@@ -218,6 +220,10 @@ Les fichiers de `tests/` par niveau :
 `conftest.py` ne contient pas de tests : il prépare le modèle entraîné et le client utilisés par les autres fichiers.
 
 La fiche `docs/model_card.md` est remplie (`tests/test_model_card.py` passe) : **oui**.
+
+La page `/docs` affiche la version 1.0.0 et la nouvelle route `/v1/explain` :
+
+![Page /docs, version 1.0.0](captures/01_docs_version_1.0.0.png)
 
 Le tag `v1.0.0` et l'image publiée sur `ghcr.io` : à faire après la fusion de la pull request.
 
