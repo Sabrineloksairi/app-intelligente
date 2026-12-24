@@ -1,5 +1,7 @@
 # Fiche du modèle LivrAI
 
+Version : 1.0.0
+
 | | |
 |---|---|
 | **Rôle** | Estimer le risque de retard d'une commande avant son expédition |

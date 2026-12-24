@@ -3,7 +3,7 @@
 services:
   api:
     build: .
-    image: livrai:0.2.0
+    image: livrai:1.0.0
     env_file: .env
     environment:
       LIVRAI_LLM_URL: http://host.docker.internal:11434   # Ollama tourne sur le PC, pas dans le conteneur
@@ -16,7 +16,7 @@ services:
       - ./index:/app/index               # réécrit par /v1/reindex
 
   ui:
-    image: livrai:0.2.0
+    image: livrai:1.0.0
     command: ["python", "-m", "streamlit", "run", "ui/app.py",
               "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
     environment:
