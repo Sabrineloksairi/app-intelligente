@@ -113,7 +113,7 @@ pytest                                     # sans le vrai CSV
 ```
 livrai/     config, data (préparation), metrics (coût, seuil, critères), train, tracking (MLflow),
             predict (action et explication), api/, rag/ (assistant), client, bench (critère C4), demo (données inventées),
-            cli (commande livrai-predict), drift (dérive), simulate (commandes d'essai)
+            cli (commande livrai-predict), drift (dérive), importance (variables qui comptent), simulate (commandes d'essai)
 ui/         interface Streamlit · web/ : page HTML/JavaScript
 deploy/     Compose pour une autre machine, avec l'image publiée
 src/        scripts d'analyse : baselines de la conception, essais d'amélioration du modèle

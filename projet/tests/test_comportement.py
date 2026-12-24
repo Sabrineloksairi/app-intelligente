@@ -3,7 +3,9 @@ import pytest
 
 from livrai.api.schemas import EXEMPLE, Commande, en_tableau
 from livrai.config import get_settings
-from livrai.predict import Predictor
+from livrai.data import decouper
+from livrai.importance import importances
+from livrai.predict import GROUPES, Predictor
 
 DELAIS = {"Standard Class": 4, "Second Class": 2, "First Class": 1, "Same Day": 0}
 
@@ -33,3 +35,9 @@ def test_un_centime_ne_fait_pas_basculer_le_risque(risque):
 
 def test_valeurs_jamais_vues_acceptees(risque):
     assert 0 <= risque(pays="Pays inconnu", region="Région inconnue", categorie="Nouveau rayon") <= 1
+
+
+def test_le_mode_d_envoi_compte_le_plus(entraine, commandes):
+    baisses = importances(Predictor.load(get_settings()).modele, decouper(commandes).test, repetitions=2)
+    assert next(iter(baisses)) == "mode d'envoi"
+    assert set(baisses) == set(GROUPES)

@@ -108,7 +108,7 @@ Ajouter le délai réel ou le statut de livraison donnerait un score presque par
 - **API (FastAPI)** : `/v1/predict` pour une commande, `/v1/predict/batch` pour 500 au maximum, `/v1/decisions` pour garder les choix du planificateur. Une clé est obligatoire (401 sans clé). Toute colonne inconnue ou interdite est refusée (422).
 - **Explication** : chaque prédiction donne les trois éléments les plus influents.
 - **Interface (Streamlit)** : import du CSV du jour, liste triée par risque, boutons accepter et refuser.
-- **Tests** : 81 tests automatiques, dont un test de non-régression du score et des tests de comportement du modèle. Un seul a besoin du vrai CSV : il est sauté en CI. GitHub Actions les relance à chaque pull request, construit l'image Docker et vérifie que l'API répond.
+- **Tests** : 82 tests automatiques, dont un test de non-régression du score et des tests de comportement du modèle. Un seul a besoin du vrai CSV : il est sauté en CI. GitHub Actions les relance à chaque pull request, construit l'image Docker et vérifie que l'API répond.
 - **Déploiement** : Docker Compose, voir [deploiement.md](deploiement.md).
 - **MLflow dans Docker** (`docker compose --profile suivi up`) : testé une fois le 24/12/2026. La page affiche les entraînements, leurs réglages et leurs mesures. Les fichiers des modèles n'y sont pas accessibles, car MLflow a enregistré leur chemin sur le PC ; pour les voir, lancer `mlflow ui` sur le PC.
 
@@ -128,7 +128,7 @@ Ajouter le délai réel ou le statut de livraison donnerait un score presque par
 | 7 | GitHub Actions, ruff, image sur ghcr.io, déploiement, surveillance, dérive | `ci-projet.yml`, `deploy/`, `/stats`, `livrai/drift.py`, `livrai/simulate.py` |
 | 8 | LLM local (Ollama), réponse JSON imposée par un schéma, embeddings, recherche par le sens | `livrai/rag/ollama.py`, `livrai/rag/index.py` |
 | 9 | RAG avec sources, rôles et documents réservés, protection contre les ordres cachés | `livrai/rag/answer.py`, `/v1/question`, `/v1/reindex` |
-| 10 | Seuil choisi par le coût, explication des alertes, tests de comportement, fiche du modèle | `livrai/metrics.py`, `livrai/predict.py`, `tests/test_comportement.py`, [fiche-modele.md](fiche-modele.md) |
+| 10 | Seuil choisi par le coût, explication d'une alerte, importance des variables, tests de comportement, fiche du modèle | `livrai/metrics.py`, `livrai/predict.py`, `livrai/importance.py`, `tests/test_comportement.py`, [fiche-modele.md](fiche-modele.md) |
 
 La publication sur ghcr.io se déclenche avec un tag `livrai-v…`.
 

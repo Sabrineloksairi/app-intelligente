@@ -28,6 +28,19 @@ Le modèle fait mieux que la règle par mode d'envoi (96 963 €), mais « tout 
 - « Prioriser » : le seuil qui coûte le moins cher sur la validation, à 15 € par retard raté et 4 € par fausse alerte, avec 60 % de lignes signalées au plus.
 - « Prévenir le client » : le seuil à partir duquel 85 % des alertes de la validation sont justes.
 
+## Ce qui compte pour le modèle
+
+Baisse du ROC-AUC sur le test quand on mélange un groupe de variables (`python -m livrai.importance`) :
+
+| Groupe | Baisse |
+|---|---|
+| Mode d'envoi et délai promis | 0,255 |
+| Heure | 0,046 |
+| Paiement | 0,015 |
+| Chacun des sept autres | 0,002 au plus |
+
+Le modèle repose donc surtout sur le mode d'envoi, et la destination ne compte presque pas.
+
 ## Limites connues
 
 - En Second Class et en Standard Class, le modèle classe à peine mieux que le hasard (ROC-AUC de 0,55 et 0,53).
