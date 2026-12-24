@@ -237,6 +237,7 @@ Voir `docs/adr/009-seuil-par-le-cout.md`. Seuil retenu : **0,15**. Sur 1 000 rel
 - Dépôt du groupe, dossier `tp/tp10/haffari/`, workflow `ci-haffari-tp10.yml`, branche `tp10-haffari`.
 - Commits : starter, puis un commit par sprint, puis le compte rendu.
 - Pull request : https://github.com/Sabrineloksairi/app-intelligente/pull/19
+- CI : verte sur le commit `ee7e44e` (cinq workflows, dont `ci-haffari-tp10` avec ses 133 tests et la construction de l'image).
 - Tag `v1.0.0` : après la fusion.
 
 ## 8. Ce qui reste flou
