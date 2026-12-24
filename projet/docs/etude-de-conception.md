@@ -223,7 +223,7 @@ Les sections 1 à 9 décrivent ce qui était prévu. Ce tableau liste ce qui a c
 |---|---|---|
 | **LightGBM** (sections 3, 6 et 7) | `HistGradientBoostingClassifier` de scikit-learn | Même famille de modèle, une dépendance en moins ([ADR 001](adr/001-modele-et-explication.md)). |
 | **SHAP** (`TreeExplainer`) | On remplace chaque groupe de variables par celui de 20 commandes de référence et on mesure l'effet sur la probabilité | Plus simple à expliquer, mais moins exact que SHAP ([ADR 001](adr/001-modele-et-explication.md)). |
-| **ChromaDB** et **sentence-transformers** | Index numpy et embeddings `qwen3-embedding:0.6b` par Ollama | Le corpus ne compte que 13 procédures ([ADR 002](adr/002-assistant-procedures.md)). |
+| **ChromaDB** et **sentence-transformers** | Index numpy et embeddings `qwen3-embedding:0.6b` par Ollama | Le corpus ne compte que 14 documents ([ADR 002](adr/002-assistant-procedures.md)). |
 | Corpus dans `docs/rag/` | Dossier `corpus/` | Séparé de la documentation du projet. |
 | LLM `llama3.2:3b` ou `mistral` | `qwen2.5:3b`, toujours en local. Ollama tourne sur le PC, hors de Docker | [ADR 002](adr/002-assistant-procedures.md) |
 | `src/data/prepare.py`, `src/models/train.py` et `evaluate.py`, `data/processed` | Paquet `livrai/` (`data.py`, `train.py`, `metrics.py`), sans fichiers intermédiaires | Un seul paquet partagé par l'entraînement et l'API. |
@@ -234,7 +234,9 @@ Les sections 1 à 9 décrivent ce qui était prévu. Ce tableau liste ce qui a c
 | Test de non-régression du score : F2 ≥ seuil (section 7) | `tests/test_score.py` vérifie le F2 et le ROC-AUC, avec une baisse tolérée de 0,05. La CI le fait sur des données **inventées** ; le test sur le vrai CSV ne tourne que sur un PC qui a le fichier | Le CSV n'est pas dans Git. Le ROC-AUC est ajouté car le F2 monte dès qu'on signale plus de commandes. |
 | `docker compose up` lance aussi MLflow | MLflow est dans un profil à part (`--profile suivi`), testé une fois : les entraînements et leurs mesures s'affichent, pas les fichiers des modèles | L'API n'en a pas besoin pour répondre. |
 
-**Prévu une fois en service, pas encore fait** : la surveillance de la dérive et le réentraînement si le F2 baisse de plus de 0,05 (section 8, question 4).
+**Surveillance de la dérive** (section 8, question 4) : `python -m livrai.drift` compare les commandes reçues et le taux d'alerte à ceux de l'entraînement et de la validation. Le réentraînement n'est pas automatique : une personne le décide.
+
+**Ajouté pour reprendre toutes les technologies des TP** : page web HTML/JavaScript, commande `livrai-predict`, compteurs `/stats`, clé administrateur et réindexation, image publiée par la CI, fiche du modèle. Le tableau complet est dans la section 8 du [rapport](rapport.md).
 
 ---
 

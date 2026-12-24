@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LivrAI : une commande</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 32px auto; padding: 0 16px; color: #1f2933; }
+  form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 16px; }
+  label { display: block; font-size: 14px; }
+  input, select { width: 100%; padding: 7px; margin-top: 4px; box-sizing: border-box; font: inherit; }
+  button { grid-column: 1 / -1; padding: 10px; font: inherit; cursor: pointer; }
+  #resultat { margin-top: 20px; padding: 12px 16px; border-radius: 6px; }
+  #resultat:empty { display: none; }
+  #resultat p { margin: 4px 0; }
+  .ok { background: #e6f4ea; } .alerte { background: #fde7e7; } .erreur { background: #fff4e5; }
+</style>
+</head>
+<body>
+<h1>LivrAI</h1>
+<p>Le risque de retard d'une commande, avant son expédition. Le planificateur décide.</p>
+<form id="commande">
+  <label>URL de l'API <input id="url" value="http://localhost:8000" required></label>
+  <label>Clé API <input id="cle" type="password" required></label>
+  <label>Mode d'envoi <select name="mode_envoi">
+    <option>Standard Class</option><option>Second Class</option><option>First Class</option><option>Same Day</option>
+  </select></label>
+  <label>Date et heure de la commande <input name="date_commande" type="datetime-local" value="2018-01-31T08:30" required></label>
+  <label>Marché <select name="marche">
+    <option>Europe</option><option>Pacific Asia</option><option>LATAM</option><option>USCA</option><option>Africa</option>
+  </select></label>
+  <label>Région <input name="region" value="Western Europe" maxlength="80" required></label>
+  <label>Pays <input name="pays" value="Francia" maxlength="80" required></label>
+  <label>Catégorie <input name="categorie" value="Cleats" maxlength="80" required></label>
+  <label>Rayon <input name="departement" value="Apparel" maxlength="80" required></label>
+  <label>Client <select name="segment_client">
+    <option>Consumer</option><option>Corporate</option><option>Home Office</option>
+  </select></label>
+  <label>Paiement <select name="paiement">
+    <option>DEBIT</option><option>TRANSFER</option><option>PAYMENT</option><option>CASH</option>
+  </select></label>
+  <label>Quantité <input name="quantite" type="number" min="1" max="1000" value="2" required></label>
+  <label>Prix du produit <input name="prix_produit" type="number" min="0" step="0.01" value="59.99" required></label>
+  <label>Remise (de 0 à 1) <input name="taux_remise" type="number" min="0" max="1" step="0.01" value="0.05" required></label>
+  <button>Estimer le risque</button>
+</form>
+<div id="resultat" role="status"></div>
+<script>
+const DELAIS = { "Standard Class": 4, "Second Class": 2, "First Class": 1, "Same Day": 0 };
+const NOMBRES = ["quantite", "prix_produit", "taux_remise"];
+
+// textContent, jamais innerHTML : un texte reçu ne peut pas devenir du code dans la page
+function afficher(classe, lignes) {
+  const zone = document.getElementById("resultat");
+  zone.className = classe;
+  zone.replaceChildren(...lignes.map(texte => {
+    const p = document.createElement("p");
+    p.textContent = texte;
+    return p;
+  }));
+}
+
+document.getElementById("commande").addEventListener("submit", async (evenement) => {
+  evenement.preventDefault();
+  const commande = Object.fromEntries(new FormData(evenement.target));
+  for (const champ of NOMBRES) commande[champ] = Number(commande[champ]);
+  commande.delai_promis_jours = DELAIS[commande.mode_envoi];
+  try {
+    const reponse = await fetch(`${document.getElementById("url").value}/v1/predict`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-API-Key": document.getElementById("cle").value },
+      body: JSON.stringify(commande),
+    });
+    const corps = await reponse.json();
+    if (!reponse.ok) {
+      afficher("erreur", [`Erreur ${reponse.status} : ${JSON.stringify(corps.detail)}`]);
+      return;
+    }
+    afficher(corps.alerte ? "alerte" : "ok", [
+      `Risque de retard : ${Math.round(corps.probabilite * 100)} %`,
+      `Action proposée : ${corps.action}`,
+      "Ce qui compte le plus : " + corps.facteurs
+        .map(f => `${f.variable} (${f.effet >= 0 ? "+" : ""}${Math.round(f.effet * 100)} points)`).join(", "),
+    ]);
+  } catch (erreur) {
+    afficher("erreur", ["API injoignable : serveur arrêté, ou adresse de cette page refusée par CORS."]);
+  }
+});
+</script>
+</body>
+</html>

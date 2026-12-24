@@ -104,9 +104,10 @@ def second_essai(question: str, trouves: list[dict], llm: LLM) -> Reponse | None
     return Reponse(reponse=rep.reponse, sources=sources, extrait=citation)
 
 
-def repondre(question: str, index: Index, embed: Embedder = vecteurs, llm: LLM = generer) -> Reponse:
+def repondre(question: str, index: Index, embed: Embedder = vecteurs, llm: LLM = generer,
+             role: str = "planificateur") -> Reponse:
     """Chercher, demander au LLM, vérifier ses sources. Sans source valable en deux essais : refus."""
-    trouves = [m for m in index.chercher(question, embed) if m["score"] >= SCORE_MIN]
+    trouves = [m for m in index.chercher(question, embed, role=role) if m["score"] >= SCORE_MIN]
     if trouves:                              # sinon rien n'est proche : le LLM n'est pas appelé
         for essai in (premier_essai, second_essai):
             try:

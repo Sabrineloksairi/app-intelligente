@@ -1,9 +1,11 @@
 # Intégration continue du projet LivrAI : lint, tests, puis image Docker testée avec un modèle de démonstration.
+# Un tag livrai-v* (livrai-v0.2.0...) publie en plus l'image sur ghcr.io. Les tags v* sont ceux des TP.
 name: ci-projet
 
 on:
   push:
     branches: [main]
+    tags: ["livrai-v*"]
     paths: ["projet/**", ".github/workflows/ci-projet.yml"]
   pull_request:
     paths: ["projet/**", ".github/workflows/ci-projet.yml"]
@@ -52,3 +54,22 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:8000/v1/predict)" = 401
       - if: always()
         run: docker compose logs && docker compose down
+
+  publier:
+    needs: image
+    if: startsWith(github.ref, 'refs/tags/livrai-v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Construire et publier l'image, sans modèle ni clé
+        env:
+          JETON: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/livrai:${GITHUB_REF_NAME#livrai-}
+          echo "$JETON" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+          echo "Image publiée : $IMAGE" >> "$GITHUB_STEP_SUMMARY"

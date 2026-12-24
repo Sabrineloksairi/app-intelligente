@@ -1,15 +1,30 @@
-"""Authentification par clé API, dans l'en-tête X-API-Key."""
+"""Authentification par clé API, dans l'en-tête X-API-Key, et rôles : planificateur ou admin."""
 import secrets
+from typing import Annotated
 
-from fastapi import Header, HTTPException
+from fastapi import Depends, Header, HTTPException
 
 from livrai.config import get_settings
 
 
-def exiger_cle(x_api_key: str | None = Header(default=None)) -> None:
-    attendue = get_settings().api_key
-    if attendue is None:
+def exiger_cle(x_api_key: str | None = Header(default=None)) -> str:
+    """Refuse la requête si la clé est absente ou fausse ; sinon rend le rôle de la clé."""
+    s = get_settings()
+    if s.api_key is None:
         raise HTTPException(500, "LIVRAI_API_KEY n'est pas configurée sur le serveur")
-    # en octets : compare_digest refuse les textes qui ne sont pas en ASCII
-    if x_api_key is None or not secrets.compare_digest(x_api_key.encode(), attendue.encode()):
-        raise HTTPException(401, "Clé API absente ou invalide")
+    if x_api_key is not None:
+        # en octets : compare_digest refuse les textes qui ne sont pas en ASCII
+        recue = x_api_key.encode()
+        if s.admin_key is not None and secrets.compare_digest(recue, s.admin_key.encode()):
+            return "admin"
+        if secrets.compare_digest(recue, s.api_key.encode()):
+            return "planificateur"
+    raise HTTPException(401, "Clé API absente ou invalide")
+
+
+Role = Annotated[str, Depends(exiger_cle)]
+
+
+def exiger_admin(role: Role) -> None:
+    if role != "admin":
+        raise HTTPException(403, "Réservé à l'administrateur")

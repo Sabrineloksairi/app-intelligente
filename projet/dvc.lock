@@ -9,8 +9,8 @@ stages:
       size: 95910149
     - path: livrai/config.py
       hash: md5
-      md5: f0de8fa37e610ba6d144ac98c0376ecc
-      size: 4098
+      md5: 26e1110ef025918b1b6293abba1b375c
+      size: 4254
     - path: livrai/data.py
       hash: md5
       md5: d1a5b2b92fa49f6ee21602735f7fca59

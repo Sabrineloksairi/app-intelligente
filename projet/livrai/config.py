@@ -53,6 +53,7 @@ class Settings:
     models_dir: Path
     log_dir: Path
     api_key: str | None = None
+    admin_key: str | None = None     # documents réservés et réindexation
     cors_origins: tuple[str, ...] = ()
     # Bonus RAG : les procédures, et Ollama en local
     corpus_dir: Path = ROOT / "corpus"
@@ -84,12 +85,13 @@ class Settings:
 
 def get_settings() -> Settings:
     """Lit l'environnement à chaque appel, pour que les tests puissent le modifier."""
-    origines = os.getenv("LIVRAI_CORS_ORIGINS", "http://localhost:8501")
+    origines = os.getenv("LIVRAI_CORS_ORIGINS", "http://localhost:5500,http://127.0.0.1:5500")
     return Settings(
         data_path=Path(os.getenv("LIVRAI_DATA_PATH", str(ROOT / "data" / "DataCoSupplyChainDataset.csv"))),
         models_dir=Path(os.getenv("LIVRAI_MODELS_DIR", str(ROOT / "models"))),
         log_dir=Path(os.getenv("LIVRAI_LOG_DIR", str(ROOT / "logs"))),
         api_key=os.getenv("LIVRAI_API_KEY") or None,
+        admin_key=os.getenv("LIVRAI_ADMIN_KEY") or None,
         cors_origins=tuple(o.strip() for o in origines.split(",") if o.strip()),
         corpus_dir=Path(os.getenv("LIVRAI_CORPUS_DIR", str(ROOT / "corpus"))),
         index_dir=Path(os.getenv("LIVRAI_INDEX_DIR", str(ROOT / "index"))),

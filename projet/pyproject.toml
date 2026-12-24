@@ -8,6 +8,9 @@ dynamic = ["version"]
 description = "Prédiction de retard de livraison"
 requires-python = ">=3.11"
 
+[project.scripts]
+livrai-predict = "livrai.cli:main"
+
 [tool.setuptools.dynamic]
 version = {attr = "livrai.__version__"}
 
