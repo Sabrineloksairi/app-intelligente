@@ -1,0 +1,151 @@
+Order Id,Shipping Mode,Days for shipment (scheduled),Market,Order Region,Order Country,Category Name,Department Name,Product Price,Customer Segment,Type,Order Item Quantity,Order Item Discount Rate,order date (DateOrders)
+1,Standard Class,4,Europe,Western Europe,Francia,Fishing,Fan Shop,399.98,Consumer,TRANSFER,3,0.0,01/31/2018 21:45
+2,Same Day,0,Africa,North Africa,Marruecos,Fishing,Fan Shop,399.98,Corporate,DEBIT,3,0.1,01/31/2018 06:39
+3,Standard Class,4,LATAM,South America,Brasil,Electronics,Footwear,45.0,Consumer,CASH,1,0.1,01/31/2018 10:43
+4,First Class,1,LATAM,Central America,México,Men's Footwear,Apparel,129.99,Corporate,DEBIT,4,0.2,01/31/2018 13:12
+5,Standard Class,4,USCA,West of USA,Estados Unidos,Men's Footwear,Apparel,129.99,Corporate,PAYMENT,3,0.05,01/31/2018 11:46
+6,Standard Class,4,LATAM,Central America,México,Cleats,Apparel,59.99,Corporate,CASH,4,0.05,01/31/2018 13:22
+7,First Class,1,Pacific Asia,Southeast Asia,Indonesia,Cleats,Apparel,59.99,Consumer,TRANSFER,4,0.0,01/31/2018 19:20
+8,Standard Class,4,USCA,West of USA,Estados Unidos,Cleats,Apparel,59.99,Corporate,CASH,3,0.1,01/31/2018 11:58
+9,Standard Class,4,USCA,West of USA,Estados Unidos,Men's Footwear,Apparel,129.99,Home Office,CASH,2,0.05,01/31/2018 08:06
+10,Standard Class,4,Europe,Western Europe,Francia,Cleats,Apparel,59.99,Home Office,DEBIT,5,0.2,01/31/2018 10:11
+11,Second Class,2,Africa,North Africa,Marruecos,Fishing,Fan Shop,399.98,Consumer,DEBIT,4,0.05,01/31/2018 19:04
+12,Standard Class,4,USCA,West of USA,Estados Unidos,Cleats,Apparel,59.99,Consumer,DEBIT,5,0.0,01/31/2018 13:49
+13,Standard Class,4,Pacific Asia,Southeast Asia,Indonesia,Fishing,Fan Shop,399.98,Corporate,DEBIT,4,0.05,01/31/2018 11:07
+14,Second Class,2,Europe,Northern Europe,Reino Unido,Fishing,Fan Shop,399.98,Corporate,TRANSFER,5,0.2,01/31/2018 23:11
+15,Standard Class,4,Africa,North Africa,Marruecos,Men's Footwear,Apparel,129.99,Consumer,DEBIT,5,0.0,01/31/2018 06:05
+16,Standard Class,4,LATAM,Central America,México,Men's Footwear,Apparel,129.99,Home Office,DEBIT,3,0.0,01/31/2018 10:59
+17,Standard Class,4,Africa,North Africa,Marruecos,Electronics,Footwear,45.0,Consumer,PAYMENT,5,0.0,01/31/2018 23:00
+18,Standard Class,4,Europe,Northern Europe,Reino Unido,Electronics,Footwear,45.0,Consumer,PAYMENT,4,0.2,01/31/2018 20:05
+19,Standard Class,4,Europe,Western Europe,Francia,Men's Footwear,Apparel,129.99,Home Office,CASH,4,0.1,01/31/2018 13:48
+20,Standard Class,4,USCA,West of USA,Estados Unidos,Electronics,Footwear,45.0,Consumer,TRANSFER,3,0.1,01/31/2018 01:20
+21,Second Class,2,Pacific Asia,Southeast Asia,Indonesia,Cleats,Apparel,59.99,Home Office,TRANSFER,2,0.05,01/31/2018 13:22
+22,Standard Class,4,LATAM,Central America,México,Electronics,Footwear,45.0,Home Office,PAYMENT,2,0.2,01/31/2018 09:15
+23,Standard Class,4,Africa,North Africa,Marruecos,Men's Footwear,Apparel,129.99,Consumer,PAYMENT,1,0.0,01/31/2018 23:14
+24,Same Day,0,Africa,North Africa,Marruecos,Fishing,Fan Shop,399.98,Home Office,CASH,4,0.05,01/31/2018 13:27
+25,Same Day,0,Europe,Western Europe,Francia,Fishing,Fan Shop,399.98,Corporate,PAYMENT,5,0.0,01/31/2018 13:47
+26,Second Class,2,Pacific Asia,Southeast Asia,Indonesia,Electronics,Footwear,45.0,Home Office,CASH,5,0.05,01/31/2018 14:53
+27,Standard Class,4,USCA,West of USA,Estados Unidos,Men's Footwear,Apparel,129.99,Home Office,DEBIT,3,0.05,01/31/2018 09:47
+28,Standard Class,4,Pacific Asia,Southeast Asia,Indonesia,Electronics,Footwear,45.0,Consumer,CASH,5,0.2,01/31/2018 06:00
+29,Standard Class,4,Pacific Asia,Southeast Asia,Indonesia,Electronics,Footwear,45.0,Corporate,TRANSFER,4,0.1,01/31/2018 12:16
+30,Same Day,0,LATAM,South America,Brasil,Cleats,Apparel,59.99,Home Office,CASH,2,0.0,01/31/2018 09:34
+31,Standard Class,4,LATAM,South America,Brasil,Cleats,Apparel,59.99,Home Office,DEBIT,4,0.0,01/31/2018 19:55
+32,Standard Class,4,LATAM,Central America,México,Cleats,Apparel,59.99,Home Office,PAYMENT,2,0.0,01/31/2018 22:43
+33,Second Class,2,Europe,Northern Europe,Reino Unido,Fishing,Fan Shop,399.98,Home Office,PAYMENT,5,0.1,01/31/2018 11:11
+34,Second Class,2,LATAM,Central America,México,Men's Footwear,Apparel,129.99,Home Office,PAYMENT,4,0.2,01/31/2018 15:34
+35,Second Class,2,Pacific Asia,Southeast Asia,Indonesia,Cleats,Apparel,59.99,Consumer,DEBIT,4,0.0,01/31/2018 04:40
+36,First Class,1,Africa,North Africa,Marruecos,Cleats,Apparel,59.99,Home Office,DEBIT,4,0.2,01/31/2018 14:02
+37,Standard Class,4,Africa,North Africa,Marruecos,Electronics,Footwear,45.0,Consumer,DEBIT,5,0.2,01/31/2018 03:41
+38,Standard Class,4,Europe,Northern Europe,Reino Unido,Fishing,Fan Shop,399.98,Home Office,DEBIT,5,0.0,01/31/2018 01:34
+39,Standard Class,4,Europe,Western Europe,Francia,Cleats,Apparel,59.99,Home Office,PAYMENT,3,0.0,01/31/2018 04:55
+40,Standard Class,4,Africa,North Africa,Marruecos,Men's Footwear,Apparel,129.99,Home Office,PAYMENT,1,0.2,01/31/2018 01:15
+41,Second Class,2,Pacific Asia,Southeast Asia,Indonesia,Fishing,Fan Shop,399.98,Home Office,TRANSFER,5,0.2,01/31/2018 20:43
+42,First Class,1,USCA,West of USA,Estados Unidos,Men's Footwear,Apparel,129.99,Corporate,CASH,5,0.05,01/31/2018 05:04
+43,Standard Class,4,USCA,West of USA,Estados Unidos,Electronics,Footwear,45.0,Corporate,TRANSFER,3,0.0,01/31/2018 21:55
+44,Standard Class,4,LATAM,Central America,México,Men's Footwear,Apparel,129.99,Home Office,TRANSFER,3,0.2,01/31/2018 03:18
+45,First Class,1,Africa,North Africa,Marruecos,Fishing,Fan Shop,399.98,Consumer,DEBIT,2,0.1,01/31/2018 16:06
+46,Standard Class,4,Pacific Asia,Southeast Asia,Indonesia,Cleats,Apparel,59.99,Corporate,DEBIT,2,0.2,01/31/2018 23:36
+47,Standard Class,4,Pacific Asia,Southeast Asia,Indonesia,Electronics,Footwear,45.0,Home Office,CASH,5,0.0,01/31/2018 02:39
+48,Second Class,2,LATAM,Central America,México,Fishing,Fan Shop,399.98,Consumer,DEBIT,2,0.0,01/31/2018 00:03
+49,Standard Class,4,LATAM,Central America,México,Fishing,Fan Shop,399.98,Home Office,DEBIT,1,0.1,01/31/2018 06:48
+50,First Class,1,LATAM,Central America,México,Fishing,Fan Shop,399.98,Consumer,CASH,5,0.0,01/31/2018 08:46
+51,Second Class,2,Pacific Asia,Southeast Asia,Indonesia,Cleats,Apparel,59.99,Home Office,CASH,5,0.05,01/31/2018 11:40
+52,Second Class,2,LATAM,South America,Brasil,Fishing,Fan Shop,399.98,Home Office,DEBIT,5,0.05,01/31/2018 01:24
+53,Standard Class,4,Europe,Western Europe,Francia,Men's Footwear,Apparel,129.99,Corporate,PAYMENT,3,0.2,01/31/2018 01:39
+54,First Class,1,Europe,Western Europe,Francia,Cleats,Apparel,59.99,Home Office,DEBIT,1,0.2,01/31/2018 15:21
+55,Standard Class,4,Europe,Northern Europe,Reino Unido,Cleats,Apparel,59.99,Corporate,PAYMENT,5,0.05,01/31/2018 02:09
+56,Standard Class,4,LATAM,South America,Brasil,Men's Footwear,Apparel,129.99,Consumer,TRANSFER,2,0.2,01/31/2018 01:07
+57,First Class,1,Pacific Asia,Southeast Asia,Indonesia,Fishing,Fan Shop,399.98,Corporate,TRANSFER,4,0.2,01/31/2018 09:11
+58,First Class,1,Africa,North Africa,Marruecos,Fishing,Fan Shop,399.98,Home Office,PAYMENT,4,0.05,01/31/2018 01:38
+59,First Class,1,USCA,West of USA,Estados Unidos,Cleats,Apparel,59.99,Consumer,CASH,5,0.2,01/31/2018 03:31
+60,Standard Class,4,Europe,Northern Europe,Reino Unido,Cleats,Apparel,59.99,Consumer,CASH,1,0.2,01/31/2018 01:55
+61,Standard Class,4,LATAM,South America,Brasil,Men's Footwear,Apparel,129.99,Home Office,DEBIT,5,0.1,01/31/2018 11:38
+62,Standard Class,4,USCA,West of USA,Estados Unidos,Men's Footwear,Apparel,129.99,Corporate,DEBIT,1,0.05,01/31/2018 06:31
+63,Second Class,2,Africa,North Africa,Marruecos,Cleats,Apparel,59.99,Corporate,CASH,1,0.0,01/31/2018 19:57
+64,Second Class,2,LATAM,South America,Brasil,Cleats,Apparel,59.99,Corporate,PAYMENT,1,0.05,01/31/2018 13:49
+65,First Class,1,USCA,West of USA,Estados Unidos,Men's Footwear,Apparel,129.99,Home Office,TRANSFER,2,0.2,01/31/2018 07:59
+66,Standard Class,4,Europe,Northern Europe,Reino Unido,Cleats,Apparel,59.99,Consumer,PAYMENT,5,0.0,01/31/2018 19:19
+67,Standard Class,4,LATAM,South America,Brasil,Cleats,Apparel,59.99,Corporate,CASH,5,0.05,01/31/2018 04:47
+68,Second Class,2,Africa,North Africa,Marruecos,Cleats,Apparel,59.99,Consumer,TRANSFER,2,0.2,01/31/2018 06:24
+69,First Class,1,LATAM,Central America,México,Men's Footwear,Apparel,129.99,Consumer,DEBIT,4,0.1,01/31/2018 03:21
+70,Same Day,0,Europe,Western Europe,Francia,Men's Footwear,Apparel,129.99,Consumer,PAYMENT,2,0.2,01/31/2018 06:47
+71,Standard Class,4,USCA,West of USA,Estados Unidos,Cleats,Apparel,59.99,Consumer,CASH,5,0.0,01/31/2018 09:49
+72,Standard Class,4,LATAM,Central America,México,Men's Footwear,Apparel,129.99,Consumer,CASH,4,0.05,01/31/2018 19:47
+73,First Class,1,LATAM,South America,Brasil,Electronics,Footwear,45.0,Corporate,PAYMENT,3,0.2,01/31/2018 08:40
+74,Standard Class,4,Africa,North Africa,Marruecos,Electronics,Footwear,45.0,Consumer,DEBIT,2,0.05,01/31/2018 17:54
+75,Standard Class,4,LATAM,Central America,México,Cleats,Apparel,59.99,Consumer,TRANSFER,1,0.2,01/31/2018 20:17
+76,Standard Class,4,Europe,Northern Europe,Reino Unido,Men's Footwear,Apparel,129.99,Consumer,TRANSFER,4,0.2,01/31/2018 03:02
+77,Second Class,2,Europe,Northern Europe,Reino Unido,Fishing,Fan Shop,399.98,Consumer,PAYMENT,3,0.05,01/31/2018 17:28
+78,First Class,1,USCA,West of USA,Estados Unidos,Cleats,Apparel,59.99,Home Office,DEBIT,2,0.05,01/31/2018 19:21
+79,First Class,1,Europe,Northern Europe,Reino Unido,Fishing,Fan Shop,399.98,Home Office,DEBIT,5,0.05,01/31/2018 08:27
+80,First Class,1,Pacific Asia,Southeast Asia,Indonesia,Electronics,Footwear,45.0,Corporate,PAYMENT,2,0.0,01/31/2018 19:57
+81,Second Class,2,Europe,Northern Europe,Reino Unido,Electronics,Footwear,45.0,Corporate,DEBIT,1,0.0,01/31/2018 19:21
+82,Standard Class,4,USCA,West of USA,Estados Unidos,Cleats,Apparel,59.99,Consumer,CASH,2,0.05,01/31/2018 04:16
+83,Second Class,2,USCA,West of USA,Estados Unidos,Men's Footwear,Apparel,129.99,Corporate,TRANSFER,3,0.05,01/31/2018 03:52
+84,Standard Class,4,Pacific Asia,Southeast Asia,Indonesia,Cleats,Apparel,59.99,Corporate,CASH,1,0.1,01/31/2018 15:02
+85,First Class,1,LATAM,Central America,México,Fishing,Fan Shop,399.98,Corporate,DEBIT,2,0.0,01/31/2018 10:03
+86,Standard Class,4,LATAM,Central America,México,Electronics,Footwear,45.0,Corporate,TRANSFER,1,0.2,01/31/2018 04:43
+87,First Class,1,Africa,North Africa,Marruecos,Electronics,Footwear,45.0,Corporate,CASH,5,0.0,01/31/2018 23:23
+88,Standard Class,4,USCA,West of USA,Estados Unidos,Electronics,Footwear,45.0,Corporate,TRANSFER,5,0.0,01/31/2018 05:50
+89,Standard Class,4,LATAM,Central America,México,Electronics,Footwear,45.0,Consumer,DEBIT,3,0.2,01/31/2018 04:08
+90,Standard Class,4,Europe,Western Europe,Francia,Men's Footwear,Apparel,129.99,Consumer,PAYMENT,5,0.2,01/31/2018 11:51
+91,Second Class,2,Europe,Western Europe,Francia,Electronics,Footwear,45.0,Consumer,PAYMENT,5,0.05,01/31/2018 08:45
+92,Standard Class,4,LATAM,South America,Brasil,Cleats,Apparel,59.99,Corporate,TRANSFER,3,0.1,01/31/2018 12:31
+93,Standard Class,4,LATAM,South America,Brasil,Cleats,Apparel,59.99,Corporate,CASH,5,0.0,01/31/2018 07:45
+94,Standard Class,4,LATAM,Central America,México,Men's Footwear,Apparel,129.99,Home Office,DEBIT,4,0.0,01/31/2018 11:29
+95,Standard Class,4,Africa,North Africa,Marruecos,Men's Footwear,Apparel,129.99,Corporate,PAYMENT,4,0.0,01/31/2018 11:08
+96,Standard Class,4,LATAM,South America,Brasil,Men's Footwear,Apparel,129.99,Corporate,PAYMENT,5,0.2,01/31/2018 12:59
+97,Standard Class,4,USCA,West of USA,Estados Unidos,Men's Footwear,Apparel,129.99,Home Office,CASH,2,0.2,01/31/2018 21:50
+98,Second Class,2,Europe,Western Europe,Francia,Electronics,Footwear,45.0,Corporate,CASH,2,0.2,01/31/2018 05:06
+99,Standard Class,4,LATAM,Central America,México,Men's Footwear,Apparel,129.99,Corporate,CASH,3,0.2,01/31/2018 10:00
+100,Second Class,2,Europe,Northern Europe,Reino Unido,Men's Footwear,Apparel,129.99,Home Office,CASH,4,0.2,01/31/2018 18:41
+101,Second Class,2,Europe,Northern Europe,Reino Unido,Fishing,Fan Shop,399.98,Corporate,DEBIT,4,0.1,01/31/2018 21:48
+102,Standard Class,4,LATAM,South America,Brasil,Cleats,Apparel,59.99,Consumer,CASH,4,0.0,01/31/2018 06:40
+103,First Class,1,Europe,Western Europe,Francia,Electronics,Footwear,45.0,Home Office,DEBIT,4,0.1,01/31/2018 22:46
+104,Second Class,2,LATAM,Central America,México,Electronics,Footwear,45.0,Home Office,TRANSFER,1,0.05,01/31/2018 21:54
+105,First Class,1,Pacific Asia,Southeast Asia,Indonesia,Cleats,Apparel,59.99,Consumer,TRANSFER,2,0.2,01/31/2018 06:40
+106,Standard Class,4,USCA,West of USA,Estados Unidos,Fishing,Fan Shop,399.98,Corporate,TRANSFER,1,0.1,01/31/2018 12:21
+107,Standard Class,4,LATAM,South America,Brasil,Electronics,Footwear,45.0,Corporate,DEBIT,5,0.05,01/31/2018 17:07
+108,Standard Class,4,Pacific Asia,Southeast Asia,Indonesia,Cleats,Apparel,59.99,Home Office,DEBIT,4,0.2,01/31/2018 07:17
+109,Same Day,0,LATAM,Central America,México,Cleats,Apparel,59.99,Corporate,TRANSFER,3,0.1,01/31/2018 05:19
+110,Standard Class,4,Africa,North Africa,Marruecos,Cleats,Apparel,59.99,Corporate,TRANSFER,4,0.1,01/31/2018 04:11
+111,Standard Class,4,Europe,Northern Europe,Reino Unido,Electronics,Footwear,45.0,Corporate,DEBIT,1,0.05,01/31/2018 11:11
+112,Standard Class,4,USCA,West of USA,Estados Unidos,Men's Footwear,Apparel,129.99,Corporate,CASH,1,0.0,01/31/2018 11:38
+113,Standard Class,4,Europe,Western Europe,Francia,Electronics,Footwear,45.0,Corporate,DEBIT,4,0.0,01/31/2018 17:21
+114,Second Class,2,Pacific Asia,Southeast Asia,Indonesia,Cleats,Apparel,59.99,Corporate,DEBIT,5,0.2,01/31/2018 09:01
+115,Second Class,2,Europe,Northern Europe,Reino Unido,Fishing,Fan Shop,399.98,Consumer,CASH,4,0.0,01/31/2018 11:47
+116,Standard Class,4,LATAM,Central America,México,Fishing,Fan Shop,399.98,Home Office,CASH,5,0.2,01/31/2018 14:57
+117,Standard Class,4,LATAM,Central America,México,Fishing,Fan Shop,399.98,Home Office,CASH,3,0.0,01/31/2018 17:50
+118,Standard Class,4,USCA,West of USA,Estados Unidos,Fishing,Fan Shop,399.98,Home Office,PAYMENT,2,0.05,01/31/2018 11:57
+119,Second Class,2,USCA,West of USA,Estados Unidos,Cleats,Apparel,59.99,Consumer,PAYMENT,3,0.05,01/31/2018 04:23
+120,Standard Class,4,Europe,Northern Europe,Reino Unido,Cleats,Apparel,59.99,Corporate,DEBIT,2,0.0,01/31/2018 00:53
+121,Standard Class,4,LATAM,South America,Brasil,Fishing,Fan Shop,399.98,Consumer,CASH,2,0.2,01/31/2018 12:01
+122,First Class,1,Europe,Western Europe,Francia,Electronics,Footwear,45.0,Home Office,PAYMENT,1,0.2,01/31/2018 19:59
+123,Second Class,2,Africa,North Africa,Marruecos,Electronics,Footwear,45.0,Corporate,CASH,5,0.1,01/31/2018 13:45
+124,Standard Class,4,Africa,North Africa,Marruecos,Electronics,Footwear,45.0,Home Office,CASH,3,0.1,01/31/2018 01:14
+125,Standard Class,4,LATAM,Central America,México,Men's Footwear,Apparel,129.99,Corporate,CASH,3,0.1,01/31/2018 02:28
+126,Standard Class,4,LATAM,South America,Brasil,Electronics,Footwear,45.0,Home Office,CASH,1,0.2,01/31/2018 19:51
+127,Standard Class,4,LATAM,South America,Brasil,Cleats,Apparel,59.99,Consumer,DEBIT,5,0.2,01/31/2018 07:27
+128,Standard Class,4,USCA,West of USA,Estados Unidos,Fishing,Fan Shop,399.98,Home Office,DEBIT,3,0.0,01/31/2018 19:30
+129,Standard Class,4,Europe,Western Europe,Francia,Fishing,Fan Shop,399.98,Corporate,PAYMENT,3,0.05,01/31/2018 03:58
+130,Standard Class,4,LATAM,South America,Brasil,Fishing,Fan Shop,399.98,Consumer,CASH,4,0.05,01/31/2018 22:10
+131,Standard Class,4,USCA,West of USA,Estados Unidos,Electronics,Footwear,45.0,Corporate,CASH,1,0.1,01/31/2018 04:10
+132,Standard Class,4,Pacific Asia,Southeast Asia,Indonesia,Cleats,Apparel,59.99,Home Office,CASH,3,0.05,01/31/2018 15:56
+133,Same Day,0,LATAM,South America,Brasil,Electronics,Footwear,45.0,Consumer,CASH,4,0.1,01/31/2018 10:43
+134,Second Class,2,Europe,Western Europe,Francia,Cleats,Apparel,59.99,Corporate,DEBIT,1,0.0,01/31/2018 03:51
+135,Second Class,2,Africa,North Africa,Marruecos,Men's Footwear,Apparel,129.99,Home Office,CASH,4,0.1,01/31/2018 08:03
+136,Second Class,2,Europe,Northern Europe,Reino Unido,Cleats,Apparel,59.99,Corporate,TRANSFER,4,0.1,01/31/2018 10:36
+137,Standard Class,4,LATAM,Central America,México,Cleats,Apparel,59.99,Consumer,DEBIT,5,0.1,01/31/2018 05:26
+138,First Class,1,Pacific Asia,Southeast Asia,Indonesia,Electronics,Footwear,45.0,Consumer,CASH,4,0.05,01/31/2018 10:32
+139,Second Class,2,LATAM,South America,Brasil,Men's Footwear,Apparel,129.99,Home Office,PAYMENT,2,0.0,01/31/2018 02:55
+140,Standard Class,4,LATAM,South America,Brasil,Fishing,Fan Shop,399.98,Home Office,TRANSFER,1,0.0,01/31/2018 15:10
+141,Standard Class,4,Pacific Asia,Southeast Asia,Indonesia,Electronics,Footwear,45.0,Home Office,TRANSFER,5,0.05,01/31/2018 22:53
+142,Standard Class,4,Europe,Northern Europe,Reino Unido,Electronics,Footwear,45.0,Corporate,TRANSFER,3,0.0,01/31/2018 09:08
+143,Standard Class,4,Europe,Western Europe,Francia,Cleats,Apparel,59.99,Consumer,PAYMENT,4,0.0,01/31/2018 10:49
+144,Standard Class,4,Africa,North Africa,Marruecos,Men's Footwear,Apparel,129.99,Home Office,PAYMENT,5,0.2,01/31/2018 16:12
+145,Standard Class,4,USCA,West of USA,Estados Unidos,Electronics,Footwear,45.0,Home Office,TRANSFER,3,0.2,01/31/2018 22:23
+146,Second Class,2,Europe,Northern Europe,Reino Unido,Electronics,Footwear,45.0,Consumer,DEBIT,1,0.1,01/31/2018 04:53
+147,Standard Class,4,Pacific Asia,Southeast Asia,Indonesia,Men's Footwear,Apparel,129.99,Consumer,TRANSFER,3,0.0,01/31/2018 03:44
+148,Second Class,2,LATAM,South America,Brasil,Cleats,Apparel,59.99,Corporate,TRANSFER,5,0.0,01/31/2018 08:28
+149,Standard Class,4,USCA,West of USA,Estados Unidos,Fishing,Fan Shop,399.98,Consumer,CASH,1,0.2,01/31/2018 22:58
+150,Standard Class,4,Europe,Northern Europe,Reino Unido,Cleats,Apparel,59.99,Corporate,TRANSFER,5,0.1,01/31/2018 13:02

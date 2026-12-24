@@ -1,6 +1,6 @@
 # Étude de conception – LivrAI : prédiction de retard de livraison
 
-Groupe : Sabrine Loksairi, Aya Haffari, Mohamed Amine Farih, Yasser Rais · Version : finale · Date : 03/12/2026
+Groupe : Sabrine Loksairi, Aya Haffari, Mohamed Amine Farih, Yasser Rais, Abderrahmane Elfarouki · Version : finale · Date : 03/12/2026
 
 Sujet n° 7 : *Prédiction de retard de livraison* (composant ML obligatoire). Assistant RAG optionnel (bonus) : *Procédures logistiques*.
 
@@ -44,7 +44,7 @@ Sujet n° 7 : *Prédiction de retard de livraison* (composant ML obligatoire). A
 |---|---|---|
 | **SP1 – Ne garder que les informations disponibles au moment de la décision** (supprimer les colonnes connues seulement après l'expédition : délai réel, statut de livraison, date d'expédition) | **Règles** : liste fixe de colonnes autorisées, vérifiée par un test automatique | C'est déjà l'approche la plus simple. Une règle explicite suffit et elle est vérifiable. |
 | **SP2 – Estimer la probabilité de retard d'une commande** à partir du mode d'envoi, du délai promis, du marché, de la région, de la catégorie, du jour et du mois de commande, de la quantité, du mode de paiement… | **ML** : classification binaire sur données tabulaires (régression logistique comme référence, puis gradient boosting de type LightGBM ou XGBoost) | Une **règle** du type « First Class = retard » capte une partie du signal, mais pas les **interactions** (mode × délai promis × région × période). Le ML apprend ces interactions à partir d'environ 180 000 commandes passées, et la baseline (section 5) permet de vérifier le gain. Le **DL** n'est pas justifié : les données sont tabulaires et de taille moyenne, et le gradient boosting y est en général au moins aussi bon, plus rapide et plus explicable. |
-| **SP3 – Transformer la probabilité en action** (rien / prioriser / prévenir le client) | **Règles** : seuils sur la probabilité, choisis sur la validation pour minimiser le coût total (FN × 15 € + FP × 4 €) | Un seuil est simple, réglable par le métier et auditable. Un modèle ne serait pas plus utile ici. |
+| **SP3 – Transformer la probabilité en action** (rien / prioriser / prévenir le client) | **Règles** : seuils sur la probabilité, choisis sur l'ensemble de validation pour minimiser le coût total (FN × 15 € + FP × 4 €), avec au plus 60 % de commandes signalées | Un seuil est simple, réglable par le métier et auditable. Un modèle ne serait pas plus utile ici. |
 | **SP4 – Expliquer la prédiction au planificateur** (« pourquoi cette commande est à risque ? ») | **ML** : importance des variables et valeurs SHAP du modèle de SP2 | Sans explication, le planificateur ne peut ni faire confiance à la prédiction ni la contester. Les valeurs SHAP viennent directement du modèle, sans LLM. |
 | **SP5 (bonus) – Répondre aux questions du planificateur sur les procédures logistiques** (« quelle est la procédure si un colis First Class est bloqué ? », « délai maximal avant remboursement ? ») | **RAG** : recherche dans un corpus de procédures logistiques fictives, réponse générée par un LLM **avec citation des sources** | Une **recherche par mots-clés** ne comprend pas les questions en langage naturel, et la réponse reste éparpillée dans plusieurs documents. Un **LLM seul** inventerait des procédures (hallucination) et ne citerait aucune source. Le RAG ancre la réponse dans les documents de l'entreprise et montre d'où elle vient. |
 
@@ -52,37 +52,48 @@ Sujet n° 7 : *Prédiction de retard de livraison* (composant ML obligatoire). A
 
 | Jeu de données | Source et licence | Volume | Données personnelles ? |
 |---|---|---|---|
-| **DataCo Smart Supply Chain for Big Data Analysis** – fichier `DataCoSupplyChainDataset.csv` + dictionnaire `DescriptionDataCoSupplyChain.csv` | Mendeley Data, DOI [10.17632/8gx2fvg2k6.5](https://data.mendeley.com/datasets/8gx2fvg2k6/5) (aussi sur Kaggle). Licence **CC BY 4.0** : réutilisation autorisée, **citation obligatoire** des auteurs (Constante, Silva, Pereira, 2019) | Environ **180 500 commandes**, **53 colonnes**, environ 90 Mo, commandes de 2015 à 2018 | **Oui** : `Customer Fname`, `Customer Lname`, `Customer Email` et `Customer Password` (masqués dans la source), `Customer Street`, `Customer Zipcode`, `Customer City`, `Latitude`/`Longitude`, `Customer Id`. **Toutes supprimées** avant l'entraînement (voir section 8). |
+| **DataCo Smart Supply Chain for Big Data Analysis** – fichier `DataCoSupplyChainDataset.csv` + dictionnaire `DescriptionDataCoSupplyChain.csv` | Mendeley Data, DOI [10.17632/8gx2fvg2k6.5](https://data.mendeley.com/datasets/8gx2fvg2k6/5) (aussi sur Kaggle). Licence **CC BY 4.0** : réutilisation autorisée, **citation obligatoire** des auteurs (Constante, Silva, Pereira, 2019) | **180 519 lignes de commande**, **53 colonnes**, 96 Mo, commandes du 01/01/2015 au 31/01/2018 | **Oui** : `Customer Fname`, `Customer Lname`, `Customer Email` et `Customer Password` (masqués dans la source), `Customer Street`, `Customer Zipcode`, `Customer City`, `Latitude`/`Longitude`, `Customer Id`. **Toutes supprimées** avant l'entraînement (voir section 8). |
 | **Corpus RAG (bonus)** : procédures logistiques fictives (`docs/rag/*.md`) | Rédigé par le groupe, aucune donnée réelle. Licence : interne au projet | 10 à 15 documents courts (expédition, retards, surclassement, remboursement, litiges transporteur) | Non |
 
 **Colonnes utiles** (connues au moment de la commande) : `Shipping Mode`, `Days for shipment (scheduled)`, `Market`, `Order Region`, `Order Country`, `Category Name`, `Department Name`, `Customer Segment`, `Type` (paiement), `Order Item Quantity`, `Product Price`, `Order Item Discount Rate`, `order date (DateOrders)` (d'où l'on tire le jour de la semaine, le mois et la proximité d'un jour férié).
 
-**Cible** : `Late_delivery_risk` (1 = livrée après la date prévue, 0 = à l'heure ou en avance). Environ 55 % de retards : les deux classes sont donc à peu près équilibrées.
+**Cible** : `Late_delivery_risk` (1 = livrée après la date prévue, 0 = à l'heure ou en avance). 54,8 % de retards : les deux classes sont donc à peu près équilibrées.
 
 **Colonnes exclues pour fuite de données** (connues seulement après l'expédition) : `Days for shipping (real)`, `Delivery Status`, `shipping date (DateOrders)`, `Order Status`. Elles « contiennent » la réponse. Un modèle qui les utilise obtient un score excellent mais inutilisable en production. Un test automatique vérifie leur absence (SP1).
 
 **Découpage** : **chronologique** sur la date de commande, comme dans l'exercice de la série temporelle de la séance 2. Un découpage aléatoire mélangerait passé et futur et surestimerait le score.
-- entraînement : commandes jusqu'à fin 2016 ;
-- validation : premier semestre 2017 ;
-- test : à partir de juillet 2017, jamais utilisé pour les réglages.
+- entraînement : commandes de 2015 et 2016 (125 200 lignes) ;
+- validation : premier semestre 2017 (30 950 lignes) ;
+- test : du 01/07/2017 au 31/01/2018 (24 369 lignes), jamais utilisé pour les réglages.
 
 **Versionnement** : le CSV brut n'est **pas** commité dans Git. Il est suivi par **DVC** (`data/raw/DataCoSupplyChainDataset.csv.dvc`).
 
 ## 5. Métriques, baseline et critères d'acceptation
 
-- **Baseline et son résultat** : **règle « majorité par mode d'envoi »**. Pour chaque `Shipping Mode`, on prédit la classe la plus fréquente observée sur l'ensemble d'entraînement (par exemple *First Class* → retard). Elle se calcule en une ligne (`groupby('Shipping Mode')['Late_delivery_risk'].mean() > 0.5`) et s'évalue sur l'ensemble de **test chronologique**.
-  - Résultat sur le test : **F2 = [à reporter après exécution de `src/baseline.py`]**, rappel = […], précision = [...].
-  - On reporte aussi une seconde baseline triviale : « tout est en retard », qui donne un rappel de 1 mais une précision d'environ 0,55.
-- **Métrique principale et pourquoi** : **F2-score sur la classe « retard »**.
-  - Le F2 donne **2 fois plus de poids au rappel qu'à la précision**, ce qui reflète le coût des erreurs de la section 2 : un retard raté (FN, environ 15 €) coûte environ 3 fois plus qu'une fausse alerte (FP, environ 4 €).
+Toutes les valeurs ci-dessous sont **mesurées** sur l'ensemble de **test chronologique** : 24 369 lignes de commande passées du 01/07/2017 au 31/01/2018, dont 55,1 % en retard. Les règles sont apprises sur l'ensemble d'entraînement (125 200 lignes de commande de 2015 et 2016).
+
+- **Baselines et leurs résultats** :
+
+| Baseline | Comment on la calcule | Rappel | Précision | F2 | FN | FP | Coût métier (15 € × FN + 4 € × FP) | Lignes signalées |
+|---|---|---|---|---|---|---|---|---|
+| **B1 – « Majorité par mode d'envoi »** | Taux de retard par `Shipping Mode` sur l'entraînement (First Class 95,6 %, Second Class 76,9 %, Same Day 43,9 %, Standard Class 38,2 %). On prédit « retard » si ce taux dépasse 50 %. | 0,545 | 0,849 | 0,587 | 6 117 | 1 302 | **96 963 €** | 35 % |
+| **B2 – « Tout est en retard »** | On signale toutes les lignes de commande. | 1,000 | 0,551 | 0,860 | 0 | 10 939 | **43 756 €** | 100 % |
+
+  - **Constat** : comme un retard raté coûte environ 4 fois plus qu'une fausse alerte, la baseline triviale B2 a un coût plus faible que la règle B1. Mais **B2 n'est pas utilisable** : signaler 100 % des lignes de commande revient à n'en prioriser aucune, et le planificateur ne peut pas traiter toutes les commandes chaque matin.
+  - Le modèle doit donc **battre B2 sur le coût, tout en signalant moins de lignes de commande**.
+- **Métrique principale et pourquoi** : le **coût métier total** sur l'ensemble de test, égal à 15 € × FN + 4 € × FP.
+  - Cette métrique traduit directement le coût des erreurs défini en section 2.
   - L'accuracy n'est pas retenue : elle traite les deux erreurs de la même façon.
-  - Métriques suivies en complément : rappel, précision, ROC-AUC et **coût métier total** = 15 € × FN + 4 € × FP sur l'ensemble de test.
+  - Le F2 n'est pas retenu comme métrique principale : il est maximisé en signalant tout (0,860 pour B2).
+  - Métriques suivies en complément : rappel, précision, F2, ROC-AUC et **taux de lignes de commande signalées**.
 - **Critères d'acceptation** (une métrique, un nombre, un jeu de données, une condition) :
-  1. **C1** : **F2 ≥ baseline « mode d'envoi » + 0,05** sur l'ensemble de **test chronologique** (commandes à partir de 07/2017).
-  2. **C2** : **rappel de la classe « retard » ≥ 0,80 avec une précision ≥ 0,70** sur le même ensemble de test, au seuil retenu.
-  3. **C3** : **coût métier total ≤ 85 % du coût de la baseline** sur l'ensemble de test.
+  1. **C1** : **coût métier < 43 756 €** (coût de B2) sur l'ensemble de **test chronologique**, **à condition que le taux de lignes de commande signalées soit ≤ 60 %** (capacité de traitement du planificateur).
+  2. **C2** : **rappel de la classe « retard » ≥ 0,80 et précision ≥ 0,70** sur le même ensemble de test, au seuil retenu. C'est mieux que B1 (rappel 0,545) et que B2 (précision 0,551).
+  3. **C3** : **ROC-AUC ≥ 0,80** sur l'ensemble de test, pour vérifier que le modèle classe vraiment les commandes et ne se contente pas de reproduire la règle du mode d'envoi.
   4. **C4 (technique)** : **temps de réponse de l'API `/predict` < 300 ms** (95e centile) pour une commande, et **lot de 200 commandes < 5 s**, mesuré sur un conteneur Docker local.
   5. **C5 (bonus RAG)** : sur un jeu de **20 questions de test** écrites par le groupe, **au moins 16 réponses correctes avec la bonne source citée**, et **0 réponse sans source**.
+
+  Le script `src/baseline.py` recalcule ces deux baselines.
 
   Si C1, C2 ou C3 n'est pas atteint, le modèle n'est **pas** promu en « Production » dans le registre MLflow.
 
@@ -130,7 +141,7 @@ flowchart LR
 | Besoin | Outil | Justification |
 |---|---|---|
 | Préparer les données tabulaires | **pandas** | Standard pour environ 180 000 lignes en mémoire, déjà utilisé en TP. |
-| Modèle de classification | **scikit-learn** (baseline, régression logistique, pipeline d'encodage) + **LightGBM** | Le gradient boosting donne de bons résultats sur des données tabulaires mixtes (catégories et nombres) et s'entraîne en quelques secondes. scikit-learn fournit le pipeline reproductible et les métriques (F2 via `fbeta_score`). |
+| Modèle de classification | **scikit-learn** (baseline, régression logistique, pipeline d'encodage) + **LightGBM** | Le gradient boosting donne de bons résultats sur des données tabulaires mixtes (catégories et nombres) et s'entraîne en quelques secondes. scikit-learn fournit le pipeline reproductible et les métriques (rappel, précision, F2, ROC-AUC). |
 | Expliquer les prédictions | **SHAP** (`TreeExplainer`) | Explication par commande, exacte et rapide sur les modèles à base d'arbres (SP4). |
 | Suivre les expériences et versionner le modèle | **MLflow** (tracking + Model Registry) | Exigé par le sujet. Garde paramètres, métriques et artefacts. L'API charge le modèle au stade « Production » sans modifier le code. |
 | Versionner les données | **DVC** | Exigé par le sujet. Le CSV (environ 90 Mo) ne va pas dans Git. `dvc repro` rejoue la chaîne prepare → train → evaluate. |
@@ -171,7 +182,7 @@ Pas entièrement :
 
 **5. Quelle erreur coûte le plus, et à qui ?**
 Le **faux négatif** (environ 15 € contre environ 4 €). Il pèse sur le **client**, puis sur le **service client** et sur la réputation de l'entreprise.
-→ **Mesure** : métrique F2, critère de rappel ≥ 0,80 et seuil réglé sur le coût métier.
+→ **Mesure** : coût métier comme métrique principale, critère de rappel ≥ 0,80 et seuil réglé sur ce coût.
 
 **6. Qui valide les décisions, et peut les corriger ?**
 Le **planificateur des expéditions** valide chaque action proposée. Le système **recommande** : il ne surclasse rien et n'envoie aucun message client automatiquement. Le planificateur peut ignorer ou modifier chaque recommandation. Le responsable logistique valide les seuils et la promotion d'un nouveau modèle en « Production » dans MLflow.
@@ -193,7 +204,7 @@ Le **planificateur des expéditions** valide chaque action proposée. Le systèm
 - Les données sont **semi-synthétiques et anciennes** (2015 à 2018). Le score obtenu ne garantit pas la performance sur de vraies commandes actuelles.
 - La cible `Late_delivery_risk` est **binaire** : le système ne prédit pas *de combien de jours* une commande sera en retard.
 - Il manque des **facteurs externes** importants : météo, transporteur réel, grèves, jours fériés locaux, charge de l'entrepôt.
-- Le retard est fortement lié au mode d'envoi. Le gain du ML par rapport à la baseline peut donc rester limité, et c'est le critère C1 qui le dira.
+- Le retard est fortement lié au mode d'envoi. La règle par mode d'envoi atteint déjà une précision de 0,849. Le gain du ML par rapport aux baselines peut donc rester limité, et ce sont les critères C1 à C3 qui le diront.
 - Le RAG ne connaît que les procédures **fictives** rédigées par le groupe.
 
 **Hors périmètre** :
@@ -203,6 +214,27 @@ Le **planificateur des expéditions** valide chaque action proposée. Le systèm
 - Pas de suivi de colis en temps réel ni de connexion à un vrai système (ERP, WMS).
 - Pas de profilage ni de notation des clients.
 - Pas de déploiement sur un cloud public : déploiement local avec Docker Compose et procédure documentée.
+
+## 10. Écarts entre la conception et la réalisation
+
+Les sections 1 à 9 décrivent ce qui était prévu. Ce tableau liste ce qui a changé dans le code (décembre 2026). Les résultats sont dans [rapport.md](rapport.md).
+
+| Prévu | Réalisé | Pourquoi |
+|---|---|---|
+| **LightGBM** (sections 3, 6 et 7) | `HistGradientBoostingClassifier` de scikit-learn | Même famille de modèle, une dépendance en moins ([ADR 001](adr/001-modele-et-explication.md)). |
+| **SHAP** (`TreeExplainer`) | On remplace chaque groupe de variables par celui de 20 commandes de référence et on mesure l'effet sur la probabilité | Plus simple à expliquer, mais moins exact que SHAP ([ADR 001](adr/001-modele-et-explication.md)). |
+| **ChromaDB** et **sentence-transformers** | Index numpy et embeddings `qwen3-embedding:0.6b` par Ollama | Le corpus ne compte que 13 procédures ([ADR 002](adr/002-assistant-procedures.md)). |
+| Corpus dans `docs/rag/` | Dossier `corpus/` | Séparé de la documentation du projet. |
+| LLM `llama3.2:3b` ou `mistral` | `qwen2.5:3b`, toujours en local. Ollama tourne sur le PC, hors de Docker | [ADR 002](adr/002-assistant-procedures.md) |
+| `src/data/prepare.py`, `src/models/train.py` et `evaluate.py`, `data/processed` | Paquet `livrai/` (`data.py`, `train.py`, `metrics.py`), sans fichiers intermédiaires | Un seul paquet partagé par l'entraînement et l'API. |
+| `dvc repro` en trois étapes | Une seule étape, qui prépare, entraîne et évalue | Suit le choix précédent. |
+| Variable « proximité d'un jour férié » (section 4) | Jour de la semaine, mois et heure de la commande | L'heure compte beaucoup en Same Day ; les jours fériés dépendent du pays et n'ont pas été ajoutés. |
+| Routes `/predict`, `/predict/batch`, `/ask` | `/v1/predict`, `/v1/predict/batch`, `/v1/question`, et `/v1/decisions` pour accepter ou refuser | Routes versionnées. |
+| L'API charge le modèle « Production » du registre MLflow | L'API lit `models/model.joblib`. Le registre ne reçoit un modèle, avec l'alias `production`, que si C1, C2 et C3 sont atteints | Le modèle actuel n'est pas promu : le registre est vide. |
+| Test de non-régression du score : F2 ≥ seuil (section 7) | `tests/test_score.py` vérifie le F2 et le ROC-AUC, avec une baisse tolérée de 0,05. La CI le fait sur des données **inventées** ; le test sur le vrai CSV ne tourne que sur un PC qui a le fichier | Le CSV n'est pas dans Git. Le ROC-AUC est ajouté car le F2 monte dès qu'on signale plus de commandes. |
+| `docker compose up` lance aussi MLflow | MLflow est dans un profil à part (`--profile suivi`), testé une fois : les entraînements et leurs mesures s'affichent, pas les fichiers des modèles | L'API n'en a pas besoin pour répondre. |
+
+**Prévu une fois en service, pas encore fait** : la surveillance de la dérive et le réentraînement si le F2 baisse de plus de 0,05 (section 8, question 4).
 
 ---
 

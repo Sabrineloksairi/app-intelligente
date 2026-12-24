@@ -1,0 +1,15 @@
+# dvc repro : rejoue l'entraînement si les données ou le code ont changé
+stages:
+  entrainer:
+    cmd: python -m livrai.train
+    deps:
+      - data/DataCoSupplyChainDataset.csv
+      - livrai/config.py
+      - livrai/data.py
+      - livrai/metrics.py
+      - livrai/train.py
+    outs:
+      - models/model.joblib
+      - models/model_info.json
+    metrics:
+      - models/metrics.json

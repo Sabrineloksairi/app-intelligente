@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+data/*.csv
+models/
+logs/
+index/
+mlflow.db
+mlruns/
+mlartifacts/
+*.egg-info/
+!*.dvc

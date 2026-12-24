@@ -1,0 +1,38 @@
+schema: '2.0'
+stages:
+  entrainer:
+    cmd: python -m livrai.train
+    deps:
+    - path: data/DataCoSupplyChainDataset.csv
+      hash: md5
+      md5: 354eb3cd362619ef120ca2201337ae92
+      size: 95910149
+    - path: livrai/config.py
+      hash: md5
+      md5: f0de8fa37e610ba6d144ac98c0376ecc
+      size: 4098
+    - path: livrai/data.py
+      hash: md5
+      md5: d1a5b2b92fa49f6ee21602735f7fca59
+      size: 2844
+    - path: livrai/metrics.py
+      hash: md5
+      md5: 887a25a13d3397eaff20837e73ac72f0
+      size: 3514
+    - path: livrai/train.py
+      hash: md5
+      md5: f1c96fd5d88a70f93f13cc073ba8bcb3
+      size: 6516
+    outs:
+    - path: models/metrics.json
+      hash: md5
+      md5: 891ec4f661c7204413d3af723542828d
+      size: 1222
+    - path: models/model.joblib
+      hash: md5
+      md5: 207b0b700b7a5af117d4e59e2450520c
+      size: 1469343
+    - path: models/model_info.json
+      hash: md5
+      md5: 47d59838ccd512ba2fa2d13d8b7005f4
+      size: 620
